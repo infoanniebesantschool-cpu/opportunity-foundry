@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, MessageCircle, Phone } from "lucide-react";
-import { org, whatsappLink } from "@/content/site";
+import { primaryPhoneHref, whatsappLink } from "@/content/site";
 import { track } from "@/lib/analytics";
 
 export function MobileCtaBar() {
@@ -25,7 +25,7 @@ export function MobileCtaBar() {
           WhatsApp
         </a>
         <a
-          href={`tel:${org.phones[0].replace(/\s/g, "")}`}
+          href={primaryPhoneHref}
           className={`${base} text-foreground`}
           onClick={() => track("phone_click", { source: "mobile_bar" })}
         >

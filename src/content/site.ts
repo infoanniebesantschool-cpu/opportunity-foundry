@@ -71,6 +71,9 @@ export const org = {
   mapQuery: "Dr Annie Besant Special School, Malakhedi Road, Narmadapuram, Madhya Pradesh 461001",
 };
 
+export const primaryPhone = org.phones[0] as string;
+export const primaryPhoneHref = `tel:${primaryPhone.replace(/\s/g, "")}`;
+
 export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(org.mapQuery)}&output=embed`;
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(org.mapQuery)}`;
 export const whatsappLink = (msg = "Hello, I would like to know more about Annie Besant School.") =>

@@ -3,7 +3,7 @@ import { Menu, Heart, Phone } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { org } from "@/content/site";
+import { primaryPhoneHref } from "@/content/site";
 
 const nav = [
   { to: "/about", label: "About" },
@@ -118,7 +118,7 @@ export function Header() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline" className="mt-2">
-                  <a href={`tel:${org.phones[0].replace(/\s/g, "")}`}>
+                  <a href={primaryPhoneHref}>
                     <Phone aria-hidden="true" />
                     Call the office
                   </a>
