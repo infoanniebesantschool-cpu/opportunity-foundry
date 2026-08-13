@@ -3,7 +3,7 @@ import { Menu, Heart, Phone } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { primaryPhoneHref } from "@/content/site";
+import { org, primaryPhoneHref } from "@/content/site";
 
 const nav = [
   { to: "/about", label: "About" },
