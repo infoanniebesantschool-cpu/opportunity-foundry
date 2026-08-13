@@ -12,8 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as GetInvolvedRouteImport } from './routes/get-involved'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as DonateIndexRouteImport } from './routes/donate.index'
+import { Route as DonateSuccessRouteImport } from './routes/donate.success'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ProgramsIndexRouteImport } from './routes/programs.index'
@@ -36,6 +40,16 @@ const EventsRoute = EventsRouteImport.update({
   path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GetInvolvedRoute = GetInvolvedRouteImport.update({
+  id: '/get-involved',
+  path: '/get-involved',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImpactRoute = ImpactRouteImport.update({
   id: '/impact',
   path: '/impact',
@@ -44,6 +58,16 @@ const ImpactRoute = ImpactRouteImport.update({
 const WhatWeDoRoute = WhatWeDoRouteImport.update({
   id: '/what-we-do',
   path: '/what-we-do',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateIndexRoute = DonateIndexRouteImport.update({
+  id: '/donate/',
+  path: '/donate/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateSuccessRoute = DonateSuccessRouteImport.update({
+  id: '/donate/success',
+  path: '/donate/success',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsIndexRoute = NewsIndexRouteImport.update({
@@ -81,11 +105,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
+  '/get-involved': typeof GetInvolvedRoute
   '/impact': typeof ImpactRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/stories/': typeof StoriesIndexRoute
@@ -94,11 +122,15 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
+  '/get-involved': typeof GetInvolvedRoute
   '/impact': typeof ImpactRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/donate': typeof DonateIndexRoute
   '/news': typeof NewsIndexRoute
   '/programs': typeof ProgramsIndexRoute
   '/stories': typeof StoriesIndexRoute
@@ -108,11 +140,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
+  '/get-involved': typeof GetInvolvedRoute
   '/impact': typeof ImpactRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/stories/': typeof StoriesIndexRoute
@@ -123,11 +159,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/events'
+    | '/gallery'
+    | '/get-involved'
     | '/impact'
     | '/what-we-do'
+    | '/donate/success'
     | '/news/$slug'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/donate/'
     | '/news/'
     | '/programs/'
     | '/stories/'
@@ -136,11 +176,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/events'
+    | '/gallery'
+    | '/get-involved'
     | '/impact'
     | '/what-we-do'
+    | '/donate/success'
     | '/news/$slug'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/donate'
     | '/news'
     | '/programs'
     | '/stories'
@@ -149,11 +193,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/events'
+    | '/gallery'
+    | '/get-involved'
     | '/impact'
     | '/what-we-do'
+    | '/donate/success'
     | '/news/$slug'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/donate/'
     | '/news/'
     | '/programs/'
     | '/stories/'
@@ -163,11 +211,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   EventsRoute: typeof EventsRoute
+  GalleryRoute: typeof GalleryRoute
+  GetInvolvedRoute: typeof GetInvolvedRoute
   ImpactRoute: typeof ImpactRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
+  DonateSuccessRoute: typeof DonateSuccessRoute
   NewsSlugRoute: typeof NewsSlugRoute
   ProgramsSlugRoute: typeof ProgramsSlugRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
+  DonateIndexRoute: typeof DonateIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
   ProgramsIndexRoute: typeof ProgramsIndexRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
@@ -196,6 +248,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/get-involved': {
+      id: '/get-involved'
+      path: '/get-involved'
+      fullPath: '/get-involved'
+      preLoaderRoute: typeof GetInvolvedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/impact': {
       id: '/impact'
       path: '/impact'
@@ -208,6 +274,20 @@ declare module '@tanstack/react-router' {
       path: '/what-we-do'
       fullPath: '/what-we-do'
       preLoaderRoute: typeof WhatWeDoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate/': {
+      id: '/donate/'
+      path: '/donate'
+      fullPath: '/donate/'
+      preLoaderRoute: typeof DonateIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate/success': {
+      id: '/donate/success'
+      path: '/donate/success'
+      fullPath: '/donate/success'
+      preLoaderRoute: typeof DonateSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news/': {
@@ -259,11 +339,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   EventsRoute: EventsRoute,
+  GalleryRoute: GalleryRoute,
+  GetInvolvedRoute: GetInvolvedRoute,
   ImpactRoute: ImpactRoute,
   WhatWeDoRoute: WhatWeDoRoute,
+  DonateSuccessRoute: DonateSuccessRoute,
   NewsSlugRoute: NewsSlugRoute,
   ProgramsSlugRoute: ProgramsSlugRoute,
   StoriesSlugRoute: StoriesSlugRoute,
+  DonateIndexRoute: DonateIndexRoute,
   NewsIndexRoute: NewsIndexRoute,
   ProgramsIndexRoute: ProgramsIndexRoute,
   StoriesIndexRoute: StoriesIndexRoute,
