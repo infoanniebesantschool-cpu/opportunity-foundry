@@ -21,7 +21,7 @@ export const Route = createFileRoute("/csr")({
     ],
     links: [{ rel: "canonical", href: "/csr" }],
   }),
-  component: Csr;
+  component: Csr,
 });
 
 const whyPartner = [
