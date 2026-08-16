@@ -94,7 +94,7 @@ function Volunteer() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
-              event="volunteer_submit"
+              event="volunteer_application"
               submitLabel="Send volunteer application"
               successTitle="Thank you for offering your time."
               successBody={`Please also call ${org.phones[0]} or message the office on WhatsApp so the team can arrange a conversation.`}

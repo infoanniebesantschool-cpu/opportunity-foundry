@@ -102,7 +102,7 @@ function GiveInKind() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
-              event="in_kind_submit"
+              event="in_kind_enquiry"
               submitLabel="Send in-kind offer"
               successTitle="Thank you — the office will be in touch."
               successBody={`Please also call ${org.phones[0]} to confirm what can be used and arrange delivery or collection.`}

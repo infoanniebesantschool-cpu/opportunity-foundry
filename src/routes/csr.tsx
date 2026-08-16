@@ -147,7 +147,7 @@ function Csr() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
-              event="csr_enquiry_submit"
+              event="csr_enquiry"
               submitLabel="Send partnership enquiry"
               successTitle="Thank you — your enquiry has been noted."
               successBody={`Please also email ${org.emails[0]} or call ${org.phones[0]} so the director can respond to you directly.`}
