@@ -11,11 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CampaignsRouteImport } from './routes/campaigns'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CsrRouteImport } from './routes/csr'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GetInvolvedRouteImport } from './routes/get-involved'
+import { Route as GiveInKindRouteImport } from './routes/give-in-kind'
 import { Route as ImpactRouteImport } from './routes/impact'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as TransparencyRouteImport } from './routes/transparency'
+import { Route as VolunteerRouteImport } from './routes/volunteer'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as CampaignSlugRouteImport } from './routes/campaign.$slug'
 import { Route as DonateIndexRouteImport } from './routes/donate.index'
 import { Route as DonateSuccessRouteImport } from './routes/donate.success'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -35,6 +44,21 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CampaignsRoute = CampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CsrRoute = CsrRouteImport.update({
+  id: '/csr',
+  path: '/csr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
@@ -50,14 +74,44 @@ const GetInvolvedRoute = GetInvolvedRouteImport.update({
   path: '/get-involved',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GiveInKindRoute = GiveInKindRouteImport.update({
+  id: '/give-in-kind',
+  path: '/give-in-kind',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImpactRoute = ImpactRouteImport.update({
   id: '/impact',
   path: '/impact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransparencyRoute = TransparencyRouteImport.update({
+  id: '/transparency',
+  path: '/transparency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VolunteerRoute = VolunteerRouteImport.update({
+  id: '/volunteer',
+  path: '/volunteer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhatWeDoRoute = WhatWeDoRouteImport.update({
   id: '/what-we-do',
   path: '/what-we-do',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampaignSlugRoute = CampaignSlugRouteImport.update({
+  id: '/campaign/$slug',
+  path: '/campaign/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DonateIndexRoute = DonateIndexRouteImport.update({
@@ -104,11 +158,20 @@ const StoriesSlugRoute = StoriesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/campaigns': typeof CampaignsRoute
+  '/contact': typeof ContactRoute
+  '/csr': typeof CsrRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
   '/get-involved': typeof GetInvolvedRoute
+  '/give-in-kind': typeof GiveInKindRoute
   '/impact': typeof ImpactRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/transparency': typeof TransparencyRoute
+  '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
@@ -121,11 +184,20 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/campaigns': typeof CampaignsRoute
+  '/contact': typeof ContactRoute
+  '/csr': typeof CsrRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
   '/get-involved': typeof GetInvolvedRoute
+  '/give-in-kind': typeof GiveInKindRoute
   '/impact': typeof ImpactRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/transparency': typeof TransparencyRoute
+  '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
@@ -139,11 +211,20 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/campaigns': typeof CampaignsRoute
+  '/contact': typeof ContactRoute
+  '/csr': typeof CsrRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
   '/get-involved': typeof GetInvolvedRoute
+  '/give-in-kind': typeof GiveInKindRoute
   '/impact': typeof ImpactRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/transparency': typeof TransparencyRoute
+  '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
@@ -158,11 +239,20 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/campaigns'
+    | '/contact'
+    | '/csr'
     | '/events'
     | '/gallery'
     | '/get-involved'
+    | '/give-in-kind'
     | '/impact'
+    | '/privacy'
+    | '/resources'
+    | '/transparency'
+    | '/volunteer'
     | '/what-we-do'
+    | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
     | '/programs/$slug'
@@ -175,11 +265,20 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/campaigns'
+    | '/contact'
+    | '/csr'
     | '/events'
     | '/gallery'
     | '/get-involved'
+    | '/give-in-kind'
     | '/impact'
+    | '/privacy'
+    | '/resources'
+    | '/transparency'
+    | '/volunteer'
     | '/what-we-do'
+    | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
     | '/programs/$slug'
@@ -192,11 +291,20 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/campaigns'
+    | '/contact'
+    | '/csr'
     | '/events'
     | '/gallery'
     | '/get-involved'
+    | '/give-in-kind'
     | '/impact'
+    | '/privacy'
+    | '/resources'
+    | '/transparency'
+    | '/volunteer'
     | '/what-we-do'
+    | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
     | '/programs/$slug'
@@ -210,11 +318,20 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CampaignsRoute: typeof CampaignsRoute
+  ContactRoute: typeof ContactRoute
+  CsrRoute: typeof CsrRoute
   EventsRoute: typeof EventsRoute
   GalleryRoute: typeof GalleryRoute
   GetInvolvedRoute: typeof GetInvolvedRoute
+  GiveInKindRoute: typeof GiveInKindRoute
   ImpactRoute: typeof ImpactRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResourcesRoute: typeof ResourcesRoute
+  TransparencyRoute: typeof TransparencyRoute
+  VolunteerRoute: typeof VolunteerRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
+  CampaignSlugRoute: typeof CampaignSlugRoute
   DonateSuccessRoute: typeof DonateSuccessRoute
   NewsSlugRoute: typeof NewsSlugRoute
   ProgramsSlugRoute: typeof ProgramsSlugRoute
@@ -241,6 +358,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/campaigns': {
+      id: '/campaigns'
+      path: '/campaigns'
+      fullPath: '/campaigns'
+      preLoaderRoute: typeof CampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/csr': {
+      id: '/csr'
+      path: '/csr'
+      fullPath: '/csr'
+      preLoaderRoute: typeof CsrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events': {
       id: '/events'
       path: '/events'
@@ -262,6 +400,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GetInvolvedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/give-in-kind': {
+      id: '/give-in-kind'
+      path: '/give-in-kind'
+      fullPath: '/give-in-kind'
+      preLoaderRoute: typeof GiveInKindRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/impact': {
       id: '/impact'
       path: '/impact'
@@ -269,11 +414,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImpactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transparency': {
+      id: '/transparency'
+      path: '/transparency'
+      fullPath: '/transparency'
+      preLoaderRoute: typeof TransparencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/volunteer': {
+      id: '/volunteer'
+      path: '/volunteer'
+      fullPath: '/volunteer'
+      preLoaderRoute: typeof VolunteerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/what-we-do': {
       id: '/what-we-do'
       path: '/what-we-do'
       fullPath: '/what-we-do'
       preLoaderRoute: typeof WhatWeDoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campaign/$slug': {
+      id: '/campaign/$slug'
+      path: '/campaign/$slug'
+      fullPath: '/campaign/$slug'
+      preLoaderRoute: typeof CampaignSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/donate/': {
@@ -338,11 +518,20 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CampaignsRoute: CampaignsRoute,
+  ContactRoute: ContactRoute,
+  CsrRoute: CsrRoute,
   EventsRoute: EventsRoute,
   GalleryRoute: GalleryRoute,
   GetInvolvedRoute: GetInvolvedRoute,
+  GiveInKindRoute: GiveInKindRoute,
   ImpactRoute: ImpactRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResourcesRoute: ResourcesRoute,
+  TransparencyRoute: TransparencyRoute,
+  VolunteerRoute: VolunteerRoute,
   WhatWeDoRoute: WhatWeDoRoute,
+  CampaignSlugRoute: CampaignSlugRoute,
   DonateSuccessRoute: DonateSuccessRoute,
   NewsSlugRoute: NewsSlugRoute,
   ProgramsSlugRoute: ProgramsSlugRoute,

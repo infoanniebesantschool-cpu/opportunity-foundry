@@ -47,10 +47,10 @@ function Donate() {
 
   function validateDonor() {
     const e: Record<string, string> = {};
-    if (!donor.name.trim()) e.name = "Name is required";
-    if (!z.string().email().safeParse(donor.email.trim()).success) e.email = "Enter a valid email address";
-    if (!/^[0-9+\-\s()]{7,20}$/.test(donor.phone.trim())) e.phone = "Enter a valid mobile number";
-    if (donor.pan.trim() && !/^[A-Za-z]{5}[0-9]{4}[A-Za-z]$/.test(donor.pan.trim())) e.pan = "Enter a valid PAN (e.g. ABCDE1234F)";
+    if (!donor.name.trim()) e['name'] = "Name is required";
+    if (!z.string().email().safeParse(donor.email.trim()).success) e['email'] = "Enter a valid email address";
+    if (!/^[0-9+\-\s()]{7,20}$/.test(donor.phone.trim())) e['phone'] = "Enter a valid mobile number";
+    if (donor.pan.trim() && !/^[A-Za-z]{5}[0-9]{4}[A-Za-z]$/.test(donor.pan.trim())) e['pan'] = "Enter a valid PAN (e.g. ABCDE1234F)";
     setErrors(e);
     return Object.keys(e).length === 0;
   }
