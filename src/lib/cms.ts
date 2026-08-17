@@ -1,0 +1,149 @@
+/**
+ * CMS data layer.
+ *
+ * Content is stored in the Lovable Cloud database (cms_* tables) and edited in
+ * the /admin area. Rows are mapped back onto the same shapes the site
+ * components already use, so pages need no structural changes.
+ *
+ * Images: editors upload into the private `cms-media` bucket and we store the
+ * object path. Public pages read them through /api/public/media/<path>.
+ * Rows seeded from the original site have no upload yet, so we fall back to the
+ * bundled photograph with the matching slug.
+ */
+
+import { supabase } from "@/integrations/supabase/client";
+import {
+  events as staticEvents,
+  gallery as staticGallery,
+  images,
+  news as staticNews,
+  pillars as staticPillars,
+  stories as staticStories,
+  type EventItem,
+  type GalleryItem,
+  type NewsItem,
+  type Pillar,
+  type Story,
+} from "@/content/site";
+
+export type CmsPage = {
+  slug: string;
+  title: string;
+  seo_title: string | null;
+  seo_description: string | null;
+  hero_eyebrow: string | null;
+  hero_title: string | null;
+  hero_lead: string | null;
+};
+
+export const mediaUrl = (path: string | null | undefined) =>
+  path ? (path.startsWith("http") ? path : `/api/public/media/${path.replace(/^\/+/, "")}`) : null;
+
+const fallbackImage = (slug: string, kind: "program" | "story" | "event" | "gallery") => {
+  if (kind === "program") return staticPillars.find((p) => p.slug === slug)?.image ?? images.campus;
+  if (kind === "story") return staticStories.find((s) => s.slug === slug)?.image ?? images.campus;
+  if (kind === "event") return staticEvents.find((e) => e.slug === slug)?.image ?? images.campus;
+  return staticGallery[0]?.src ?? images.campus;
+};
+
+const galleryFallback = (caption: string) =>
+  staticGallery.find((g) => g.caption === caption)?.src ?? images.campus;
+
+export async function getPage(slug: string): Promise<CmsPage | null> {
+  const { data } = await supabase
+    .from("cms_pages")
+    .select("slug,title,seo_title,seo_description,hero_eyebrow,hero_title,hero_lead")
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
+  return (data as CmsPage | null) ?? null;
+}
+
+export async function getPrograms(): Promise<Pillar[]> {
+  const { data } = await supabase
+    .from("cms_programs")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true });
+  if (!data?.length) return staticPillars;
+  return data.map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    short: r.short,
+    body: r.body ?? [],
+    serves: r.serves,
+    activities: r.activities ?? [],
+    skills: r.skills ?? [],
+    image: mediaUrl(r.image_url) ?? fallbackImage(r.slug, "program"),
+    imageAlt: r.image_alt,
+  }));
+}
+
+export async function getStories(): Promise<Story[]> {
+  const { data } = await supabase
+    .from("cms_stories")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true });
+  if (!data?.length) return staticStories;
+  return data.map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    summary: r.summary,
+    body: r.body ?? [],
+    image: mediaUrl(r.image_url) ?? fallbackImage(r.slug, "story"),
+    imageAlt: r.image_alt,
+    consent: "published-by-organisation" as const,
+  }));
+}
+
+export async function getNews(): Promise<NewsItem[]> {
+  const { data } = await supabase
+    .from("cms_news")
+    .select("*")
+    .eq("published", true)
+    .order("published_at", { ascending: false });
+  if (!data?.length) return staticNews;
+  return data.map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    date: r.published_at,
+    category: r.category,
+    summary: r.summary,
+    body: r.body ?? [],
+  }));
+}
+
+export async function getEvents(): Promise<EventItem[]> {
+  const { data } = await supabase
+    .from("cms_events")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true });
+  if (!data?.length) return staticEvents;
+  return data.map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    date: r.event_date,
+    recurrence: r.recurrence,
+    category: r.category,
+    description: r.description,
+    image: mediaUrl(r.image_url) ?? fallbackImage(r.slug, "event"),
+    imageAlt: r.image_alt,
+  }));
+}
+
+export async function getGallery(): Promise<GalleryItem[]> {
+  const { data } = await supabase
+    .from("cms_gallery")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true });
+  if (!data?.length) return staticGallery;
+  return data.map((r) => ({
+    src: mediaUrl(r.image_url) ?? galleryFallback(r.caption),
+    alt: r.alt,
+    caption: r.caption,
+    category: r.category,
+  }));
+}

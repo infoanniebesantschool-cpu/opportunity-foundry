@@ -1,0 +1,10 @@
+import { pillars, news, stories, events, gallery } from "../src/content/site";
+const q = (v: unknown) => v === null || v === undefined ? "null" : `'${String(v).replace(/'/g, "''")}'`;
+const arr = (a: string[]) => `ARRAY[${a.map(q).join(",")}]::text[]`;
+const out: string[] = [];
+pillars.forEach((p, i) => out.push(`insert into public.cms_programs (slug,title,short,body,serves,activities,skills,image_alt,sort_order,published) values (${q(p.slug)},${q(p.title)},${q(p.short)},${arr(p.body)},${q(p.serves)},${arr(p.activities)},${arr(p.skills)},${q(p.imageAlt)},${i},true);`));
+news.forEach((n) => out.push(`insert into public.cms_news (slug,title,published_at,category,summary,body,published) values (${q(n.slug)},${q(n.title)},${q(n.date)}::date,${q(n.category)},${q(n.summary)},${arr(n.body)},true);`));
+stories.forEach((s, i) => out.push(`insert into public.cms_stories (slug,title,summary,body,image_alt,sort_order,published) values (${q(s.slug)},${q(s.title)},${q(s.summary)},${arr(s.body)},${q(s.imageAlt)},${i},true);`));
+events.forEach((e, i) => out.push(`insert into public.cms_events (slug,title,event_date,recurrence,category,description,image_alt,sort_order,published) values (${q(e.slug)},${q(e.title)},${e.date ? `${q(e.date)}::date` : "null"},${q(e.recurrence)},${q(e.category)},${q(e.description)},${q(e.imageAlt)},${i},true);`));
+gallery.forEach((g, i) => out.push(`insert into public.cms_gallery (slug,alt,caption,category,sort_order,published) values (${q(g.caption.slice(0,40).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))},${q(g.alt)},${q(g.caption)},${q(g.category)},${i},true);`));
+console.log(out.join("\n"));
