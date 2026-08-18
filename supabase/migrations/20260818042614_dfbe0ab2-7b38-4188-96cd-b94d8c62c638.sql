@@ -1,0 +1,1 @@
+update public.cms_programs set image_url = null where slug = 'special-education' and image_url like '%test.png';
