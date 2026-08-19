@@ -1,10 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { news } from "@/content/site";
+import { getNews } from "@/lib/cms";
 
 export const Route = createFileRoute("/news/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const news = await getNews();
     const item = news.find((n) => n.slug === params.slug);
     if (!item) throw notFound();
     return { item };
