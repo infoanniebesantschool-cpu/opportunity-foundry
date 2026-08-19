@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { PageHero, Section } from "@/components/site/primitives";
+import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { ProgramCard } from "@/components/site/cards";
-import { pillars } from "@/content/site";
+import { getPrograms } from "@/lib/cms";
 
 const title = "Programs | Special Education, Residential Care & Vocational Training";
 const description =
   "Our programs: special education, Samarth Vihar residential facility, rehabilitation and awareness, vocational and work skills, Sangeet Academy and educator development.";
 
 export const Route = createFileRoute("/programs/")({
+  loader: async () => ({ pillars: await getPrograms() }),
   head: () => ({
     meta: [
       { title },
@@ -19,10 +20,16 @@ export const Route = createFileRoute("/programs/")({
     ],
     links: [{ rel: "canonical", href: "/programs" }],
   }),
+  errorComponent: () => (
+    <Section>
+      <InfoNote>Programs could not be loaded right now. Please refresh the page.</InfoNote>
+    </Section>
+  ),
   component: Programs,
 });
 
 function Programs() {
+  const { pillars } = Route.useLoaderData();
   return (
     <>
       <PageHero
@@ -40,11 +47,15 @@ function Programs() {
       </PageHero>
 
       <Section>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((p) => (
-            <ProgramCard key={p.slug} pillar={p} />
-          ))}
-        </div>
+        {pillars.length === 0 ? (
+          <InfoNote>No programs have been published yet.</InfoNote>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {pillars.map((p) => (
+              <ProgramCard key={p.slug} pillar={p} />
+            ))}
+          </div>
+        )}
       </Section>
     </>
   );
