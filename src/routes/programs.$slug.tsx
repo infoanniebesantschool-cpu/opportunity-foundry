@@ -43,8 +43,7 @@ function ProgramNotFound() {
 }
 
 function ProgramDetail() {
-  const { pillar } = Route.useLoaderData();
-  const others = pillars.filter((p) => p.slug !== pillar.slug).slice(0, 3);
+  const { pillar, others } = Route.useLoaderData();
 
   return (
     <>
