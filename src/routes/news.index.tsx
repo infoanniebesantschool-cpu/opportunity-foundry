@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { NewsCard } from "@/components/site/cards";
-import { news } from "@/content/site";
+import { getNews } from "@/lib/cms";
 
 const title = "News & Announcements | Annie Besant School";
 const description =
   "Announcements, admissions information, project updates and organisational news from Dr. Annie Besant Special (ID) School, Narmadapuram.";
 
 export const Route = createFileRoute("/news/")({
+  loader: async () => ({ news: await getNews() }),
   head: () => ({
     meta: [
       { title },
@@ -18,10 +19,16 @@ export const Route = createFileRoute("/news/")({
     ],
     links: [{ rel: "canonical", href: "/news" }],
   }),
+  errorComponent: () => (
+    <Section>
+      <InfoNote>News could not be loaded right now. Please refresh the page.</InfoNote>
+    </Section>
+  ),
   component: News,
 });
 
 function News() {
+  const { news } = Route.useLoaderData();
   const sorted = [...news].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
