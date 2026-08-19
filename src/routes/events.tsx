@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { EventCard } from "@/components/site/cards";
-import { events } from "@/content/site";
+import { getEvents } from "@/lib/cms";
 
 const title = "Events & Activities | Annie Besant School, Narmadapuram";
 const description =
   "Music examinations, cultural programmes, community awareness camps and festival product stalls run by Dr. Annie Besant Special (ID) School.";
 
 export const Route = createFileRoute("/events")({
+  loader: async () => ({ events: await getEvents() }),
   head: () => ({
     meta: [
       { title },
@@ -18,10 +19,16 @@ export const Route = createFileRoute("/events")({
     ],
     links: [{ rel: "canonical", href: "/events" }],
   }),
+  errorComponent: () => (
+    <Section>
+      <InfoNote>Events could not be loaded right now. Please refresh the page.</InfoNote>
+    </Section>
+  ),
   component: Events,
 });
 
 function Events() {
+  const { events } = Route.useLoaderData();
   return (
     <>
       <PageHero

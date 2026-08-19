@@ -2,13 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { ProgramCard } from "@/components/site/cards";
-import { pillars } from "@/content/site";
+import { getPrograms } from "@/lib/cms";
 
 export const Route = createFileRoute("/programs/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const pillars = await getPrograms();
     const pillar = pillars.find((p) => p.slug === params.slug);
     if (!pillar) throw notFound();
-    return { pillar };
+    return { pillar, others: pillars.filter((p) => p.slug !== params.slug).slice(0, 3) };
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
@@ -42,8 +43,7 @@ function ProgramNotFound() {
 }
 
 function ProgramDetail() {
-  const { pillar } = Route.useLoaderData();
-  const others = pillars.filter((p) => p.slug !== pillar.slug).slice(0, 3);
+  const { pillar, others } = Route.useLoaderData();
 
   return (
     <>
