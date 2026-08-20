@@ -13,7 +13,7 @@ import { CollectionManager, type Field } from "@/components/admin/CollectionMana
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Content admin | Annie Besant School" },
+      { title: "Content admin | Dr. Annie Besant Special (MR) School" },
       { name: "description", content: "Staff area for editing website content." },
       { name: "robots", content: "noindex, nofollow" },
     ],

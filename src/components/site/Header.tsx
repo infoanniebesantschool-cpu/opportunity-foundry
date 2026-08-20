@@ -30,7 +30,7 @@ function Wordmark() {
 
       <span className="leading-tight">
         <span className="block font-display text-[0.95rem] font-semibold text-foreground sm:text-base">
-          Dr. Annie Besant Special (ID) School
+          Dr. Annie Besant Special (MR) School
         </span>
         <span className="block text-[0.7rem] tracking-wide text-muted-foreground">
           Narmadapuram, Madhya Pradesh · Est. 2002

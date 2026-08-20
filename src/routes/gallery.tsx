@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { getGallery } from "@/lib/cms";
 
-const title = "Gallery | Annie Besant School, Narmadapuram";
+const title = "Gallery | Dr. Annie Besant Special (MR) School, Narmadapuram";
 const description =
-  "Photographs of learning, skill development, vocational work and the campus at Dr. Annie Besant Special (ID) School.";
+  "Photographs of learning, skill development, vocational work and the campus at Dr. Annie Besant Special (MR) School.";
 
 export const Route = createFileRoute("/gallery")({
   loader: async () => ({ gallery: await getGallery() }),

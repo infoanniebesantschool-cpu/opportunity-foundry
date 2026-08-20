@@ -4,7 +4,7 @@ import { InfoNote, PageHero, Section, SectionHeading, StatCard } from "@/compone
 import { StoryCard } from "@/components/site/cards";
 import { facts, stories } from "@/content/site";
 
-const title = "Impact | Annie Besant School, Narmadapuram";
+const title = "Impact | Dr. Annie Besant Special (MR) School, Narmadapuram";
 const description =
   "Impact is more than a number. Skills learned, confidence built, work produced and sold, and families brought into the process — with only verified figures published.";
 

@@ -7,7 +7,7 @@ import { inKindItems, org, whatsappLink } from "@/content/site";
 
 const title = "Give in Kind | Materials, equipment and expertise";
 const description =
-  "Donate materials, equipment, waste cloth, assistive devices or professional services to Dr. Annie Besant Special (ID) School, Narmadapuram.";
+  "Donate materials, equipment, waste cloth, assistive devices or professional services to Dr. Annie Besant Special (MR) School, Narmadapuram.";
 
 export const Route = createFileRoute("/give-in-kind")({
   head: () => ({
@@ -38,7 +38,7 @@ function GiveInKind() {
         </Button>
         <Button asChild variant="outline" size="lg">
           <a
-            href={whatsappLink("Hello, I would like to donate materials or equipment to Annie Besant School.")}
+            href={whatsappLink("Hello, I would like to donate materials or equipment to Dr. Annie Besant Special (MR) School.")}
             target="_blank"
             rel="noreferrer noopener"
           >

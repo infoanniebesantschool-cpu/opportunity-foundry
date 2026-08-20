@@ -18,8 +18,8 @@ import flowers from "@/assets/flowers.jpg";
 export const images = { heroHandloom, incense, music, crafts, classroom, campus, flowers };
 
 export const org = {
-  name: "Dr. Annie Besant Special (ID) School",
-  shortName: "Annie Besant School",
+  name: "Dr. Annie Besant Special (MR) School",
+  shortName: "Dr. Annie Besant Special (MR) School",
   legalName: "Dr. Anni Besant Special Samiti",
   tagline: "Ability. Opportunity. Independence.",
   summary:
@@ -76,7 +76,7 @@ export const primaryPhoneHref = `tel:${primaryPhone.replace(/\s/g, "")}`;
 
 export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(org.mapQuery)}&output=embed`;
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(org.mapQuery)}`;
-export const whatsappLink = (msg = "Hello, I would like to know more about Annie Besant School.") =>
+export const whatsappLink = (msg = "Hello, I would like to know more about Dr. Annie Besant Special (MR) School.") =>
   `https://wa.me/${org.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 export type Pillar = {
@@ -223,12 +223,12 @@ export const timeline = [
   { year: "1985", text: "Dr. Annie Besant Hr. Sec. School established." },
   { year: "2000", text: "Dr. Annie Besant Sangeet Academy established, affiliated to Prayag Sangeet Samiti, Allahabad." },
   { year: "2001", text: "Annual door-to-door surveys begin in interior villages to identify children needing support." },
-  { year: "2002", text: "Dr. Annie Besant Special (ID) School established." },
+  { year: "2002", text: "Dr. Annie Besant Special (MR) School established." },
   { year: "2003", text: "Registration granted by the Department of Social Justice." },
   { year: "2005", text: "Foundation course in special education (FC SE-DE) started, affiliated to Bhoj University." },
   { year: "2005", text: "Temporary closing of the Hr. Sec. School to focus on special education." },
   { year: "2007", text: "Samarth Vihar Avasiyay Vidyalaya — residential boarding facility — established." },
-  { year: "2009", text: "Silver Jubilee of Dr. Annie Besant School, Hoshangabad." },
+  { year: "2009", text: "Silver Jubilee of Dr. Dr. Annie Besant Special (MR) School, Hoshangabad." },
   { year: "2009", text: "Association with ARUNIM for marketing and business development of products." },
   { year: "2013", text: "Projects begin: paper bags, bamboo handicraft, rakhi and Diwali diyas." },
   { year: "2014", text: "Temple flower collection and incense stick making begins." },
@@ -761,7 +761,7 @@ export const donationAmounts = [500, 1000, 2500, 5000, 10000, 25000];
 
 export const faqs = [
   {
-    q: "Who does Annie Besant School support?",
+    q: "Who does Dr. Annie Besant Special (MR) School support?",
     a: "Children and young people with intellectual and developmental disabilities, primarily from lower-income families in and around Narmadapuram, Madhya Pradesh.",
   },
   {
