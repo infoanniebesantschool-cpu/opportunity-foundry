@@ -6,7 +6,7 @@ import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/p
 import { mapsEmbed, mapsLink, org, whatsappLink } from "@/content/site";
 import { track } from "@/lib/analytics";
 
-const title = "Contact | Visit, call or write to Annie Besant School";
+const title = "Contact | Visit, call or write to Dr. Annie Besant Special (MR) School";
 const description =
   "Reach Dr. Annie Besant Special (ID) School in Narmadapuram, Madhya Pradesh — phone, WhatsApp, email, campus address and an enquiry form for families, donors and partners.";
 

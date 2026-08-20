@@ -18,7 +18,7 @@ export const Route = createFileRoute("/donate/success")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Thank you for standing with us | Annie Besant School" },
+      { title: "Thank you for standing with us | Dr. Annie Besant Special (MR) School" },
       { name: "description", content: "Confirmation of your contribution to Dr. Annie Besant Special (ID) School." },
       { name: "robots", content: "noindex" },
     ],
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/donate/success")({
 });
 
 const shareText =
-  "I've supported Annie Besant School's work toward education and skill development for people with intellectual disabilities. Learn more about their work and how you can support it.";
+  "I've supported Dr. Annie Besant Special (MR) School's work toward education and skill development for people with intellectual disabilities. Learn more about their work and how you can support it.";
 
 function Success() {
   const s = Route.useSearch();
@@ -39,7 +39,7 @@ function Success() {
     { icon: Facebook, label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
     { icon: Linkedin, label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
     { icon: Twitter, label: "X", href: `https://twitter.com/intent/tweet?text=${enc(shareText)}&url=${enc(url)}` },
-    { icon: Mail, label: "Email", href: `mailto:?subject=${enc("Annie Besant School")}&body=${enc(`${shareText} ${url}`)}` },
+    { icon: Mail, label: "Email", href: `mailto:?subject=${enc("Dr. Annie Besant Special (MR) School")}&body=${enc(`${shareText} ${url}`)}` },
   ];
 
   return (
@@ -90,7 +90,7 @@ function Success() {
       </div>
 
       <div className="mx-auto mt-12 max-w-2xl rounded-lg border border-border bg-sand p-7 text-center">
-        <h2 className="font-display text-xl text-foreground">Share Annie Besant School</h2>
+        <h2 className="font-display text-xl text-foreground">Share Dr. Annie Besant Special (MR) School</h2>
         <p className="mt-2 text-sm text-muted-foreground">Telling one more person is worth a great deal here.</p>
         <ul className="mt-5 flex flex-wrap justify-center gap-2">
           {shares.map((sh) => (

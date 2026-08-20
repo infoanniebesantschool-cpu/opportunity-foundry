@@ -6,7 +6,7 @@ import { CampaignCard, NewsCard, ProgramCard, StoryCard } from "@/components/sit
 import { approach, campaigns, facts, images, news, org, pillars, stories } from "@/content/site";
 import { track } from "@/lib/analytics";
 
-const title = "Annie Besant School | Special Education & Skill Development, Narmadapuram";
+const title = "Dr. Annie Besant Special (MR) School | Special Education & Skill Development, Narmadapuram";
 const description =
   "Dr. Annie Besant Special (ID) School, Narmadapuram: education, rehabilitation and vocational skill development for children and young people with intellectual disabilities since 2002.";
 

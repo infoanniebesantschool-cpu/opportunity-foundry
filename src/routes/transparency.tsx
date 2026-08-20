@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { InfoNote, PageHero, Section, SectionHeading, StatCard } from "@/components/site/primitives";
 import { facts, org, resources, staffRoles } from "@/content/site";
 
-const title = "Transparency & Governance | Annie Besant School";
+const title = "Transparency & Governance | Dr. Annie Besant Special (MR) School";
 const construct = "";
 const description =
   "Registration, 80G status, banking details, staffing and published documents for Dr. Anni Besant Special Samiti, Narmadapuram — stated plainly, with nothing invented.";

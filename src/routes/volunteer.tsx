@@ -4,7 +4,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { org, volunteerRoles, whatsappLink } from "@/content/site";
 
-const title = "Volunteer | Give time and skills at Annie Besant School";
+const title = "Volunteer | Give time and skills at Dr. Annie Besant Special (MR) School";
 const description =
   "Volunteer with Dr. Annie Besant Special (ID) School in Narmadapuram — classroom support, vocational workshops, music and art, professional expertise or product marketing.";
 
@@ -43,7 +43,7 @@ function Volunteer() {
           <a href="#volunteer-form">Apply to volunteer</a>
         </Button>
         <Button asChild variant="outline" size="lg">
-          <a href={whatsappLink("Hello, I would like to volunteer at Annie Besant School.")} target="_blank" rel="noreferrer noopener">
+          <a href={whatsappLink("Hello, I would like to volunteer at Dr. Annie Besant Special (MR) School.")} target="_blank" rel="noreferrer noopener">
             Ask on WhatsApp
           </a>
         </Button>

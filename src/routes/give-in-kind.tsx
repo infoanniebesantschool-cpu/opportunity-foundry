@@ -38,7 +38,7 @@ function GiveInKind() {
         </Button>
         <Button asChild variant="outline" size="lg">
           <a
-            href={whatsappLink("Hello, I would like to donate materials or equipment to Annie Besant School.")}
+            href={whatsappLink("Hello, I would like to donate materials or equipment to Dr. Annie Besant Special (MR) School.")}
             target="_blank"
             rel="noreferrer noopener"
           >
