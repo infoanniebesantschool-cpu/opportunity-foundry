@@ -18,7 +18,7 @@ import flowers from "@/assets/flowers.jpg";
 export const images = { heroHandloom, incense, music, crafts, classroom, campus, flowers };
 
 export const org = {
-  name: "Dr. Annie Besant Special (ID) School",
+  name: "Dr. Annie Besant Special (MR) School",
   shortName: "Dr. Annie Besant Special (MR) School",
   legalName: "Dr. Anni Besant Special Samiti",
   tagline: "Ability. Opportunity. Independence.",
@@ -223,7 +223,7 @@ export const timeline = [
   { year: "1985", text: "Dr. Annie Besant Hr. Sec. School established." },
   { year: "2000", text: "Dr. Annie Besant Sangeet Academy established, affiliated to Prayag Sangeet Samiti, Allahabad." },
   { year: "2001", text: "Annual door-to-door surveys begin in interior villages to identify children needing support." },
-  { year: "2002", text: "Dr. Annie Besant Special (ID) School established." },
+  { year: "2002", text: "Dr. Annie Besant Special (MR) School established." },
   { year: "2003", text: "Registration granted by the Department of Social Justice." },
   { year: "2005", text: "Foundation course in special education (FC SE-DE) started, affiliated to Bhoj University." },
   { year: "2005", text: "Temporary closing of the Hr. Sec. School to focus on special education." },

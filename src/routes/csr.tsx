@@ -7,7 +7,7 @@ import { csrProjects, org } from "@/content/site";
 
 const title = "CSR & Partnerships | Fund disability inclusion in Narmadapuram";
 const description =
-  "Partner with Dr. Annie Besant Special (ID) School on vocational training, transport, residential care and educator development — with clear objectives, impact and reporting.";
+  "Partner with Dr. Annie Besant Special (MR) School on vocational training, transport, residential care and educator development — with clear objectives, impact and reporting.";
 
 export const Route = createFileRoute("/csr")({
   head: () => ({

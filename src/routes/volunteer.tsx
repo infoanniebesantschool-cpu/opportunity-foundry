@@ -6,7 +6,7 @@ import { org, volunteerRoles, whatsappLink } from "@/content/site";
 
 const title = "Volunteer | Give time and skills at Dr. Annie Besant Special (MR) School";
 const description =
-  "Volunteer with Dr. Annie Besant Special (ID) School in Narmadapuram — classroom support, vocational workshops, music and art, professional expertise or product marketing.";
+  "Volunteer with Dr. Annie Besant Special (MR) School in Narmadapuram — classroom support, vocational workshops, music and art, professional expertise or product marketing.";
 
 export const Route = createFileRoute("/volunteer")({
   head: () => ({

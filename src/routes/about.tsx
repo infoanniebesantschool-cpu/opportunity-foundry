@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { approach, images, org, staffRoles, timeline } from "@/content/site";
 
-const title = "About Us | Dr. Annie Besant Special (ID) School, Narmadapuram";
+const title = "About Us | Dr. Annie Besant Special (MR) School, Narmadapuram";
 const description =
   "Our story since 1985, the founding of the special school in 2002, our mission, values, approach and the milestones along the way.";
 

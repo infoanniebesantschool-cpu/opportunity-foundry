@@ -4,7 +4,7 @@ import { org } from "@/content/site";
 
 const title = "Privacy & Photo Consent | Dr. Annie Besant Special (MR) School";
 const description =
-  "How Dr. Annie Besant Special (ID) School handles personal information, learner photographs and stories — and how to request a change or removal.";
+  "How Dr. Annie Besant Special (MR) School handles personal information, learner photographs and stories — and how to request a change or removal.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({

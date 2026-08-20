@@ -11,7 +11,7 @@ import { track } from "@/lib/analytics";
 
 const title = "Donate | Help Create Opportunities, Skills and Independence";
 const description =
-  "Support education, care and vocational skills for children and young people with intellectual disabilities at Dr. Annie Besant Special (ID) School, Narmadapuram.";
+  "Support education, care and vocational skills for children and young people with intellectual disabilities at Dr. Annie Besant Special (MR) School, Narmadapuram.";
 
 const searchSchema = z.object({ purpose: z.string().optional() });
 

@@ -7,7 +7,7 @@ import { inKindItems, org, whatsappLink } from "@/content/site";
 
 const title = "Give in Kind | Materials, equipment and expertise";
 const description =
-  "Donate materials, equipment, waste cloth, assistive devices or professional services to Dr. Annie Besant Special (ID) School, Narmadapuram.";
+  "Donate materials, equipment, waste cloth, assistive devices or professional services to Dr. Annie Besant Special (MR) School, Narmadapuram.";
 
 export const Route = createFileRoute("/give-in-kind")({
   head: () => ({

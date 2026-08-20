@@ -19,7 +19,7 @@ export const Route = createFileRoute("/donate/success")({
   head: () => ({
     meta: [
       { title: "Thank you for standing with us | Dr. Annie Besant Special (MR) School" },
-      { name: "description", content: "Confirmation of your contribution to Dr. Annie Besant Special (ID) School." },
+      { name: "description", content: "Confirmation of your contribution to Dr. Annie Besant Special (MR) School." },
       { name: "robots", content: "noindex" },
     ],
   }),
