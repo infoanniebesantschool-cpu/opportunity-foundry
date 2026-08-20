@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { org, primaryPhoneHref } from "@/content/site";
+import logoAsset from "@/assets/annie-besant-logo.jpg.asset.json";
+
 
 const nav = [
   { to: "/about", label: "About" },
@@ -18,12 +20,14 @@ const nav = [
 function Wordmark() {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label={`${org.shortName} — home`}>
-      <span
-        aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-sm bg-primary font-display text-lg font-semibold text-primary-foreground"
-      >
-        AB
-      </span>
+      <img
+        src={logoAsset.url}
+        alt={`${org.shortName} logo`}
+        width={40}
+        height={40}
+        className="size-10 shrink-0 rounded-sm object-contain"
+      />
+
       <span className="leading-tight">
         <span className="block font-display text-[0.95rem] font-semibold text-foreground sm:text-base">
           Dr. Annie Besant Special (ID) School
