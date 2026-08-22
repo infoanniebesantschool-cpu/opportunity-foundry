@@ -270,10 +270,31 @@ function SignIn() {
             {mode === "in" ? "Sign in" : "Create account"}
           </Button>
         </form>
-        <Button variant="ghost" className="mt-3 w-full" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+        <Button
+          variant="link"
+          className="mt-3 w-full"
+          disabled={busy}
+          onClick={async () => {
+            if (!email) {
+              toast.error("Enter your email first, then tap reset.");
+              return;
+            }
+            setBusy(true);
+            const { error } = await supabase.auth.resetPasswordForEmail(email, {
+              redirectTo: `${window.location.origin}/admin/reset`,
+            });
+            setBusy(false);
+            if (error) toast.error(error.message);
+            else toast.success("Password reset link sent — check your inbox.");
+          }}
+        >
+          Forgot password? Send reset link
+        </Button>
+        <Button variant="ghost" className="mt-1 w-full" onClick={() => setMode(mode === "in" ? "up" : "in")}>
           {mode === "in" ? "Create a staff account" : "I already have an account"}
         </Button>
       </div>
     </Section>
   );
 }
+
