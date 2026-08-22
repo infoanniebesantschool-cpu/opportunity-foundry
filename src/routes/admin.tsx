@@ -275,7 +275,10 @@ function SignIn() {
           className="mt-3 w-full"
           disabled={busy}
           onClick={async () => {
-            if (!email) return toast.error("Enter your email first, then tap reset.");
+            if (!email) {
+              toast.error("Enter your email first, then tap reset.");
+              return;
+            }
             setBusy(true);
             const { error } = await supabase.auth.resetPasswordForEmail(email, {
               redirectTo: `${window.location.origin}/admin/reset`,
