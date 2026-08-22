@@ -25,6 +25,7 @@ import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as AdminResetRouteImport } from './routes/admin.reset'
 import { Route as CampaignSlugRouteImport } from './routes/campaign.$slug'
 import { Route as DonateIndexRouteImport } from './routes/donate.index'
 import { Route as DonateSuccessRouteImport } from './routes/donate.success'
@@ -116,6 +117,11 @@ const WhatWeDoRoute = WhatWeDoRouteImport.update({
   path: '/what-we-do',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminResetRoute = AdminResetRouteImport.update({
+  id: '/reset',
+  path: '/reset',
+  getParentRoute: () => AdminRoute,
+} as any)
 const CampaignSlugRoute = CampaignSlugRouteImport.update({
   id: '/campaign/$slug',
   path: '/campaign/$slug',
@@ -170,7 +176,7 @@ const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
   '/csr': typeof CsrRoute
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/reset': typeof AdminResetRoute
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -198,7 +205,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
   '/csr': typeof CsrRoute
@@ -212,6 +219,7 @@ export interface FileRoutesByTo {
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/reset': typeof AdminResetRoute
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -227,7 +235,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
   '/csr': typeof CsrRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/reset': typeof AdminResetRoute
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
+    | '/admin/reset'
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
@@ -299,6 +309,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
+    | '/admin/reset'
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
+    | '/admin/reset'
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
@@ -342,7 +354,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   CampaignsRoute: typeof CampaignsRoute
   ContactRoute: typeof ContactRoute
   CsrRoute: typeof CsrRoute
@@ -482,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatWeDoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/reset': {
+      id: '/admin/reset'
+      path: '/reset'
+      fullPath: '/admin/reset'
+      preLoaderRoute: typeof AdminResetRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/campaign/$slug': {
       id: '/campaign/$slug'
       path: '/campaign/$slug'
@@ -555,10 +574,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminResetRoute: typeof AdminResetRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminResetRoute: AdminResetRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   CampaignsRoute: CampaignsRoute,
   ContactRoute: ContactRoute,
   CsrRoute: CsrRoute,
