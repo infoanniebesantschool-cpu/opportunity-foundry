@@ -31,8 +31,10 @@ import { Route as DonateIndexRouteImport } from './routes/donate.index'
 import { Route as DonateSuccessRouteImport } from './routes/donate.success'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
+import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as ProgramsIndexRouteImport } from './routes/programs.index'
 import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
+import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
@@ -147,6 +149,11 @@ const NewsSlugRoute = NewsSlugRouteImport.update({
   path: '/news/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductHandleRoute = ProductHandleRouteImport.update({
+  id: '/product/$handle',
+  path: '/product/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramsIndexRoute = ProgramsIndexRouteImport.update({
   id: '/programs/',
   path: '/programs/',
@@ -155,6 +162,11 @@ const ProgramsIndexRoute = ProgramsIndexRouteImport.update({
 const ProgramsSlugRoute = ProgramsSlugRouteImport.update({
   id: '/programs/$slug',
   path: '/programs/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoriesIndexRoute = StoriesIndexRouteImport.update({
@@ -194,11 +206,13 @@ export interface FileRoutesByFullPath {
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
   '/programs/': typeof ProgramsIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
@@ -223,11 +237,13 @@ export interface FileRoutesByTo {
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/donate': typeof DonateIndexRoute
   '/news': typeof NewsIndexRoute
   '/programs': typeof ProgramsIndexRoute
+  '/shop': typeof ShopIndexRoute
   '/stories': typeof StoriesIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
@@ -253,11 +269,13 @@ export interface FileRoutesById {
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
   '/programs/': typeof ProgramsIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
@@ -284,11 +302,13 @@ export interface FileRouteTypes {
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
+    | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
     | '/donate/'
     | '/news/'
     | '/programs/'
+    | '/shop/'
     | '/stories/'
     | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
@@ -313,11 +333,13 @@ export interface FileRouteTypes {
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
+    | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
     | '/donate'
     | '/news'
     | '/programs'
+    | '/shop'
     | '/stories'
     | '/api/public/media/$'
   id:
@@ -342,11 +364,13 @@ export interface FileRouteTypes {
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
+    | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
     | '/donate/'
     | '/news/'
     | '/programs/'
+    | '/shop/'
     | '/stories/'
     | '/api/public/media/$'
   fileRoutesById: FileRoutesById
@@ -371,11 +395,13 @@ export interface RootRouteChildren {
   CampaignSlugRoute: typeof CampaignSlugRoute
   DonateSuccessRoute: typeof DonateSuccessRoute
   NewsSlugRoute: typeof NewsSlugRoute
+  ProductHandleRoute: typeof ProductHandleRoute
   ProgramsSlugRoute: typeof ProgramsSlugRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
   DonateIndexRoute: typeof DonateIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
   ProgramsIndexRoute: typeof ProgramsIndexRoute
+  ShopIndexRoute: typeof ShopIndexRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
@@ -536,6 +562,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product/$handle': {
+      id: '/product/$handle'
+      path: '/product/$handle'
+      fullPath: '/product/$handle'
+      preLoaderRoute: typeof ProductHandleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/programs/': {
       id: '/programs/'
       path: '/programs'
@@ -548,6 +581,13 @@ declare module '@tanstack/react-router' {
       path: '/programs/$slug'
       fullPath: '/programs/$slug'
       preLoaderRoute: typeof ProgramsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/': {
+      id: '/shop/'
+      path: '/shop'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stories/': {
@@ -604,11 +644,13 @@ const rootRouteChildren: RootRouteChildren = {
   CampaignSlugRoute: CampaignSlugRoute,
   DonateSuccessRoute: DonateSuccessRoute,
   NewsSlugRoute: NewsSlugRoute,
+  ProductHandleRoute: ProductHandleRoute,
   ProgramsSlugRoute: ProgramsSlugRoute,
   StoriesSlugRoute: StoriesSlugRoute,
   DonateIndexRoute: DonateIndexRoute,
   NewsIndexRoute: NewsIndexRoute,
   ProgramsIndexRoute: ProgramsIndexRoute,
+  ShopIndexRoute: ShopIndexRoute,
   StoriesIndexRoute: StoriesIndexRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
