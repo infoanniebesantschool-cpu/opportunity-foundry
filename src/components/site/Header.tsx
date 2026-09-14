@@ -3,6 +3,7 @@ import { Menu, Heart, Phone } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { CartDrawer } from "@/components/shop/CartDrawer";
 import { org, primaryPhoneHref } from "@/content/site";
 import logoAsset from "@/assets/annie-besant-logo.jpg.asset.json";
 
@@ -13,6 +14,7 @@ const nav = [
   { to: "/programs", label: "Programs" },
   { to: "/impact", label: "Impact" },
   { to: "/stories", label: "Stories" },
+  { to: "/shop", label: "Shop" },
   { to: "/get-involved", label: "Get Involved" },
   { to: "/resources", label: "Resources" },
 ] as const;
@@ -77,6 +79,8 @@ export function Header() {
               Support Our Work
             </Link>
           </Button>
+
+          <CartDrawer />
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
