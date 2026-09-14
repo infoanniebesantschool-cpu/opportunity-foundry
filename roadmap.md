@@ -1,3 +1,4 @@
 
 ## Online shop
-- [x] Build a working e-commerce shop into the website (products, cart, checkout).
+- [ ] Finish and verify the e-commerce shop (product loading currently fails in the browser).
+- [x] Add Shop navigation and a site-wide shopping bag.
