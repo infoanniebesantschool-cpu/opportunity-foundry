@@ -39,7 +39,7 @@ export const org = {
   headerPhone: "+91 97550 62570",
   /** Number published on the site for Niramaya insurance assistance. */
   niramayaPhone: "+91 88172 36834",
-  whatsapp: "919131016726",
+  whatsapp: "919755062570",
   emails: ["directoranniebesantschool@gmail.com", "admin@anniebesantschool.in", "anbclerk3@gmail.com"],
   headerEmails: ["admin@anniebesantschool.in", "directoranniebesantschool@gmail.com"],
   website: "https://www.anniebesantschool.in/",
