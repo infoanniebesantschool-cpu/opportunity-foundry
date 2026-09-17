@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Heart, Phone } from "lucide-react";
+import { Heart, Mail, MapPin, Menu, Phone, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -21,21 +21,24 @@ const nav = [
 
 function Wordmark() {
   return (
-    <Link to="/" className="flex items-center gap-3" aria-label={`${org.shortName} — home`}>
+    <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={`${org.shortName} — home`}>
       <img
         src={logoAsset.url}
         alt={`${org.shortName} logo`}
         width={40}
         height={40}
-        className="size-10 shrink-0 rounded-sm object-contain"
+        className="size-12 shrink-0 rounded-sm object-contain sm:size-16"
       />
 
-      <span className="leading-tight">
-        <span className="block font-display text-[0.95rem] font-semibold text-foreground sm:text-base">
-          Dr. Annie Besant Special (MR) School
+      <span className="min-w-0 leading-tight">
+        <span className="block font-display text-base font-semibold text-foreground sm:text-xl">
+          {org.shortName}
         </span>
-        <span className="block text-[0.7rem] tracking-wide text-muted-foreground">
-          Narmadapuram, Madhya Pradesh · Est. 2002
+        <span className="mt-1 block text-xs font-semibold text-primary sm:text-sm">
+          {org.headerTagline}
+        </span>
+        <span className="mt-1 block text-[0.68rem] leading-snug text-muted-foreground sm:text-[0.7rem]">
+          Registered with {org.registeredWith}
         </span>
       </span>
     </Link>
@@ -46,22 +49,51 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+    <header className="relative z-50 border-b border-border bg-background">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
       >
         Skip to content
       </a>
-      <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
+      <div className="bg-ink text-ink-foreground">
+        <div className="container-page grid gap-2 py-2 text-[0.68rem] leading-snug sm:text-xs lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="flex min-w-0 items-start gap-2">
+            <MapPin aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-gold" />
+            <span>
+              {org.address.line1}, {org.address.line2}, {org.address.region} – {org.address.postalCode}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 font-semibold">
+              <ShieldCheck aria-hidden="true" className="size-3.5 text-gold" />
+              Society Reg No: {org.societyRegistration}
+            </span>
+            <a className="inline-flex items-center gap-1.5 hover:underline" href={`tel:${org.headerPhone.replace(/\s/g, "")}`}>
+              <Phone aria-hidden="true" className="size-3.5 text-gold" />
+              {org.headerPhone}
+            </a>
+            <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+              <Mail aria-hidden="true" className="size-3.5 text-gold" />
+              {org.headerEmails.map((email) => (
+                <a key={email} href={`mailto:${email}`} className="hover:underline">
+                  {email}
+                </a>
+              ))}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-page flex min-h-[5.5rem] items-center justify-between gap-4 py-3">
         <Wordmark />
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 2xl:flex">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               activeProps={{ className: "bg-secondary text-foreground" }}
             >
               {item.label}
@@ -84,7 +116,7 @@ export function Header() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="min-h-11 min-w-11 xl:hidden" aria-label="Open menu">
+              <Button variant="outline" size="icon" className="min-h-11 min-w-11 2xl:hidden" aria-label="Open menu">
                 <Menu aria-hidden="true" />
               </Button>
             </SheetTrigger>

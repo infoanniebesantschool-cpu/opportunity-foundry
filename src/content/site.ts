@@ -20,12 +20,14 @@ export const images = { heroHandloom, incense, music, crafts, classroom, campus,
 export const org = {
   name: "Dr. Annie Besant Special (MR) School",
   shortName: "Dr. Annie Besant Special (MR) School",
-  legalName: "Dr. Anni Besant Special Samiti",
+  legalName: "Dr. Annie Besant Special Samiti",
   tagline: "Ability. Opportunity. Independence.",
+  headerTagline: "NGO helping children with intellectual disability",
+  societyRegistration: "15118, Hoshangabad, MP",
   summary:
     "A registered, non-profit voluntary organisation in Narmadapuram, Madhya Pradesh, working for the education, rehabilitation and skill development of children and young people with intellectual disabilities.",
   established: 2002,
-  registeredWith: "Department of Social Justice, Government of Madhya Pradesh (registered 2003)",
+  registeredWith: "National Trust, Ministry of Social Justice & Empowerment, Government of India",
   address: {
     line1: "“Samarth Parishar”, Reva Bhagvati Nagar, Phase – I",
     line2: "Malakhedi Road, Narmadapuram",
@@ -34,10 +36,12 @@ export const org = {
     country: "India",
   },
   phones: ["+91 91310 16726", "+91 96857 35037", "+91 97550 62570"],
+  headerPhone: "+91 75742 77155",
   /** Number published on the site for Niramaya insurance assistance. */
   niramayaPhone: "+91 88172 36834",
   whatsapp: "919131016726",
   emails: ["directoranniebesantschool@gmail.com", "admin@anniebesantschool.in", "anbclerk3@gmail.com"],
+  headerEmails: ["admin@anniebesantschool.in", "icadutta@gmail.com"],
   website: "https://www.anniebesantschool.in/",
   social: {
     facebook: "http://www.facebook.com/anniebesantspecialschool",
