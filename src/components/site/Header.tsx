@@ -37,7 +37,7 @@ function Wordmark() {
         <span className="mt-1 block text-xs font-semibold text-primary sm:text-sm">
           {org.headerTagline}
         </span>
-        <span className="mt-1 hidden text-[0.7rem] text-muted-foreground sm:block">
+        <span className="mt-1 block text-[0.68rem] leading-snug text-muted-foreground sm:text-[0.7rem]">
           Registered with {org.registeredWith}
         </span>
       </span>
