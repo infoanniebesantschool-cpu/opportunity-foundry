@@ -26,6 +26,7 @@ const columns = [
   {
     title: "Stay informed",
     links: [
+      { to: "/blog", label: "Blog" },
       { to: "/news", label: "News" },
       { to: "/events", label: "Events & activities" },
       { to: "/gallery", label: "Gallery" },

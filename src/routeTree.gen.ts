@@ -26,6 +26,8 @@ import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
 import { Route as AdminResetRouteImport } from './routes/admin.reset'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CampaignSlugRouteImport } from './routes/campaign.$slug'
 import { Route as DonateIndexRouteImport } from './routes/donate.index'
 import { Route as DonateSuccessRouteImport } from './routes/donate.success'
@@ -37,6 +39,7 @@ import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
+import { Route as ApiPublicBlogImageRouteImport } from './routes/api/public/blog-image'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -124,6 +127,16 @@ const AdminResetRoute = AdminResetRouteImport.update({
   path: '/reset',
   getParentRoute: () => AdminRoute,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CampaignSlugRoute = CampaignSlugRouteImport.update({
   id: '/campaign/$slug',
   path: '/campaign/$slug',
@@ -179,6 +192,11 @@ const StoriesSlugRoute = StoriesSlugRouteImport.update({
   path: '/stories/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBlogImageRoute = ApiPublicBlogImageRouteImport.update({
+  id: '/api/public/blog-image',
+  path: '/api/public/blog-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
@@ -203,17 +221,20 @@ export interface FileRoutesByFullPath {
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
   '/admin/reset': typeof AdminResetRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
+  '/api/public/blog-image': typeof ApiPublicBlogImageRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesByTo {
@@ -234,17 +255,20 @@ export interface FileRoutesByTo {
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
   '/admin/reset': typeof AdminResetRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/donate': typeof DonateIndexRoute
   '/news': typeof NewsIndexRoute
   '/programs': typeof ProgramsIndexRoute
   '/shop': typeof ShopIndexRoute
   '/stories': typeof StoriesIndexRoute
+  '/api/public/blog-image': typeof ApiPublicBlogImageRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesById {
@@ -266,17 +290,20 @@ export interface FileRoutesById {
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
   '/admin/reset': typeof AdminResetRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/campaign/$slug': typeof CampaignSlugRoute
   '/donate/success': typeof DonateSuccessRoute
   '/news/$slug': typeof NewsSlugRoute
   '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
+  '/api/public/blog-image': typeof ApiPublicBlogImageRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRouteTypes {
@@ -299,17 +326,20 @@ export interface FileRouteTypes {
     | '/volunteer'
     | '/what-we-do'
     | '/admin/reset'
+    | '/blog/$slug'
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
     | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/blog/'
     | '/donate/'
     | '/news/'
     | '/programs/'
     | '/shop/'
     | '/stories/'
+    | '/api/public/blog-image'
     | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -330,17 +360,20 @@ export interface FileRouteTypes {
     | '/volunteer'
     | '/what-we-do'
     | '/admin/reset'
+    | '/blog/$slug'
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
     | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/blog'
     | '/donate'
     | '/news'
     | '/programs'
     | '/shop'
     | '/stories'
+    | '/api/public/blog-image'
     | '/api/public/media/$'
   id:
     | '__root__'
@@ -361,17 +394,20 @@ export interface FileRouteTypes {
     | '/volunteer'
     | '/what-we-do'
     | '/admin/reset'
+    | '/blog/$slug'
     | '/campaign/$slug'
     | '/donate/success'
     | '/news/$slug'
     | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/blog/'
     | '/donate/'
     | '/news/'
     | '/programs/'
     | '/shop/'
     | '/stories/'
+    | '/api/public/blog-image'
     | '/api/public/media/$'
   fileRoutesById: FileRoutesById
 }
@@ -392,17 +428,20 @@ export interface RootRouteChildren {
   TransparencyRoute: typeof TransparencyRoute
   VolunteerRoute: typeof VolunteerRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   CampaignSlugRoute: typeof CampaignSlugRoute
   DonateSuccessRoute: typeof DonateSuccessRoute
   NewsSlugRoute: typeof NewsSlugRoute
   ProductHandleRoute: typeof ProductHandleRoute
   ProgramsSlugRoute: typeof ProgramsSlugRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   DonateIndexRoute: typeof DonateIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
   ProgramsIndexRoute: typeof ProgramsIndexRoute
   ShopIndexRoute: typeof ShopIndexRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
+  ApiPublicBlogImageRoute: typeof ApiPublicBlogImageRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
@@ -527,6 +566,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminResetRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/campaign/$slug': {
       id: '/campaign/$slug'
       path: '/campaign/$slug'
@@ -604,6 +657,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/blog-image': {
+      id: '/api/public/blog-image'
+      path: '/api/public/blog-image'
+      fullPath: '/api/public/blog-image'
+      preLoaderRoute: typeof ApiPublicBlogImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
@@ -641,17 +701,20 @@ const rootRouteChildren: RootRouteChildren = {
   TransparencyRoute: TransparencyRoute,
   VolunteerRoute: VolunteerRoute,
   WhatWeDoRoute: WhatWeDoRoute,
+  BlogSlugRoute: BlogSlugRoute,
   CampaignSlugRoute: CampaignSlugRoute,
   DonateSuccessRoute: DonateSuccessRoute,
   NewsSlugRoute: NewsSlugRoute,
   ProductHandleRoute: ProductHandleRoute,
   ProgramsSlugRoute: ProgramsSlugRoute,
   StoriesSlugRoute: StoriesSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   DonateIndexRoute: DonateIndexRoute,
   NewsIndexRoute: NewsIndexRoute,
   ProgramsIndexRoute: ProgramsIndexRoute,
   ShopIndexRoute: ShopIndexRoute,
   StoriesIndexRoute: StoriesIndexRoute,
+  ApiPublicBlogImageRoute: ApiPublicBlogImageRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport
