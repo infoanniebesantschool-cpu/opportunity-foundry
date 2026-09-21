@@ -7,7 +7,6 @@ import { CartDrawer } from "@/components/shop/CartDrawer";
 import { org, primaryPhoneHref } from "@/content/site";
 import logoAsset from "@/assets/annie-besant-logo.jpg.asset.json";
 
-
 const nav = [
   { to: "/about", label: "About" },
   { to: "/what-we-do", label: "What We Do" },
@@ -20,11 +19,13 @@ const nav = [
   { to: "/resources", label: "Resources" },
 ] as const;
 
+const logoUrl = `https://project--34a3bcea-ba38-4f49-93ae-6674cd9bc8dd-dev.lovable.app${logoAsset.url}`;
+
 function Wordmark() {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={`${org.shortName} — home`}>
       <img
-        src={logoAsset.url}
+        src={logoUrl}
         alt={`${org.shortName} logo`}
         width={40}
         height={40}
