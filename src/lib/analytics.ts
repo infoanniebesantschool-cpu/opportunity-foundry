@@ -13,6 +13,8 @@ export type AnalyticsEvent =
   | "donation_complete"
   | "donation_abandon"
   | "campaign_view"
+  | "receipt_submission"
+  | "payment_details_copy"
   | "csr_enquiry"
   | "volunteer_application"
   | "in_kind_enquiry"

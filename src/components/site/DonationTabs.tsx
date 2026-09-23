@@ -40,7 +40,7 @@ function CopyButton({
 }: {
   value: string;
   label: string;
-  variant?: "outline" | "secondary" | "primary";
+  variant?: "outline" | "secondary" | "default";
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -181,7 +181,7 @@ export function DonationTabs() {
                 </p>
               </div>
               {bank.upiId ? (
-                <CopyButton value={bank.upiId} label="UPI ID" variant="primary" className="shrink-0" />
+                <CopyButton value={bank.upiId} label="UPI ID" className="shrink-0" />
               ) : (
                 <p className="max-w-[16rem] text-xs leading-relaxed text-muted-foreground">
                   The UPI ID is not published yet — the office will confirm it.
