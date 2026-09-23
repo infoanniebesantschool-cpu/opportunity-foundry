@@ -284,6 +284,51 @@ export type Database = {
         }
         Relationships: []
       }
+      donation_receipts: {
+        Row: {
+          amount: number
+          contact: string
+          created_at: string
+          donor_name: string
+          id: string
+          method: string
+          notes: string | null
+          pan: string | null
+          status: string
+          transaction_date: string | null
+          utr: string
+          website: string
+        }
+        Insert: {
+          amount: number
+          contact: string
+          created_at?: string
+          donor_name: string
+          id?: string
+          method?: string
+          notes?: string | null
+          pan?: string | null
+          status?: string
+          transaction_date?: string | null
+          utr: string
+          website?: string
+        }
+        Update: {
+          amount?: number
+          contact?: string
+          created_at?: string
+          donor_name?: string
+          id?: string
+          method?: string
+          notes?: string | null
+          pan?: string | null
+          status?: string
+          transaction_date?: string | null
+          utr?: string
+          website?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
