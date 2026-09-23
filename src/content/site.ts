@@ -794,3 +794,65 @@ export const faqs = [
     a: "Enrolment for 2026–27 opens on 1 February 2026. Contact the office with the document checklist ready — the team will guide you.",
   },
 ];
+
+/**
+ * Statutory due-diligence record for corporate CSR auditors.
+ * Values the office has not supplied yet stay `null` so the page shows an
+ * honest "on request" state instead of an invented number.
+ */
+export const compliance = {
+  legalEntity: org.legalName,
+  societyRegistrationNumber: "15118 (Hoshangabad, MP)",
+  /** MCA Form CSR-1 registration number — to be supplied by the office. */
+  csr1Number: null as string | null,
+  /** NITI Aayog Darpan unique ID — to be supplied by the office. */
+  darpanId: null as string | null,
+  incomeTax12A: "Valid & active",
+  incomeTax80G: "Valid & active",
+  pan: null as string | null,
+  documents: [
+    { label: "CSR-1 Certificate (PDF)", url: null as string | null },
+    { label: "80G Certificate (PDF)", url: null as string | null },
+    { label: "12A Certificate (PDF)", url: null as string | null },
+    { label: "Audited financial statements", url: null as string | null },
+  ],
+};
+
+/** Ready-to-fund grant modules for corporate CSR committees. */
+export const csrGrantPackages = [
+  {
+    slug: "vocational-livelihoods",
+    title: "Vocational Livelihoods & Sheltered Workshop",
+    summary:
+      "Sponsor recycled-cloth handlooms, raw incense materials and artisan learner stipends for 25 young adults.",
+    covers: [
+      "Handloom units and recycled-cloth raw material",
+      "Incense production materials and packaging",
+      "Monthly stipends for artisan learners",
+    ],
+    scheduleVii: "Item (ii) — livelihood enhancement and vocational skills",
+  },
+  {
+    slug: "rural-transport",
+    title: "Accessible Rural School Transport Fund",
+    summary:
+      "Fund fuel, maintenance and driver support for the modified van that brings 50 learners from remote Narmadapuram villages.",
+    covers: ["Fuel and routine servicing", "Driver and attendant support", "Accessibility fittings and insurance"],
+    scheduleVii: "Item (ii) — promoting special education",
+  },
+  {
+    slug: "therapy-infrastructure",
+    title: "Therapeutic & Sensory Infrastructure",
+    summary:
+      "Sponsor speech and occupational therapy equipment, psychological assessments and adaptive learning kits.",
+    covers: [
+      "Speech and occupational therapy equipment",
+      "Psychological assessment and screening camps",
+      "Sensory room and adaptive learning kits",
+    ],
+    scheduleVii: "Item (i) & (ii) — healthcare and special education",
+  },
+];
+
+export const csrWhatsappMessage =
+  "Hello, I am reaching out from a corporate team/foundation regarding CSR funding and partnership opportunities.";
