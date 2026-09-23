@@ -8,3 +8,7 @@
 
 ## Blog
 - [x] Blog section pulling posts from the school journal feed.
+
+## Donating
+- [ ] Add the official UPI ID, UPI QR image and Society PAN once the office confirms them.
+- [x] Dual-tab donation block (UPI & QR scan / direct bank transfer) with an 80G receipt submission form.

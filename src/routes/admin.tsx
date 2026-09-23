@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Section } from "@/components/site/primitives";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CollectionManager, type Field } from "@/components/admin/CollectionManager";
+import { ReceiptsInbox } from "@/components/admin/ReceiptsInbox";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -166,6 +167,7 @@ function Admin() {
           <TabsTrigger value="events">Events</TabsTrigger>
           <TabsTrigger value="stories">Stories</TabsTrigger>
           <TabsTrigger value="gallery">Gallery</TabsTrigger>
+          <TabsTrigger value="receipts">Receipts</TabsTrigger>
         </TabsList>
         <TabsContent value="pages" className="mt-8">
           <CollectionManager table="cms_pages" label="Pages & SEO" fields={pageFields} orderBy="slug" />
@@ -190,6 +192,9 @@ function Admin() {
         </TabsContent>
         <TabsContent value="gallery" className="mt-8">
           <CollectionManager table="cms_gallery" label="Gallery" fields={galleryFields} />
+        </TabsContent>
+        <TabsContent value="receipts" className="mt-8">
+          <ReceiptsInbox />
         </TabsContent>
       </Tabs>
     </Section>

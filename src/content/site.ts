@@ -42,6 +42,8 @@ export const org = {
   whatsapp: "919755062570",
   emails: ["directoranniebesantschool@gmail.com", "admin@anniebesantschool.in", "anbclerk3@gmail.com"],
   headerEmails: ["admin@anniebesantschool.in", "directoranniebesantschool@gmail.com"],
+  /** Contact for institutional documentation, MoUs and larger gifts. */
+  corporateEmail: "directoranniebesantschool@gmail.com",
   website: "https://www.anniebesantschool.in/",
   social: {
     facebook: "http://www.facebook.com/anniebesantspecialschool",
@@ -54,6 +56,12 @@ export const org = {
     accountNumber: "2367101003760",
     branch: "Canara Bank, Opp. Bus Stand, Hoshangabad, Madhya Pradesh, India",
     ifsc: "CNRB0002367",
+    /** UPI handle — not published on the existing website yet, so it stays blank until the office confirms it. */
+    upiId: null as string | null,
+    /** Official UPI QR image — not published yet. Upload the bank-issued QR and point this at it. */
+    upiQrUrl: null as string | null,
+    /** Society PAN — needed by corporate donors for TDS work; not published yet. */
+    societyPan: null as string | null,
   },
   /** Only credentials the organisation has actually published. */
   credentials: [
