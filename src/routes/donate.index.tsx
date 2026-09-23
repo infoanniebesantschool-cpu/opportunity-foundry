@@ -300,7 +300,6 @@ function Donate() {
           </div>
 
           <aside className="space-y-6">
-
             <div className="rounded-lg border border-border bg-card p-7">
               <h2 className="flex items-center gap-2 font-display text-lg text-foreground">
                 <ShieldCheck aria-hidden="true" className="size-5 text-leaf" />
