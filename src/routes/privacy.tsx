@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, Section, InfoNote } from "@/components/site/primitives";
 import { org } from "@/content/site";
 
-const title = "Privacy & Photo Consent | Dr. Annie Besant Special (MR) School";
+const title = "Privacy & Photo Consent | Dr. Annie Besant Special School";
 const description =
-  "How Dr. Annie Besant Special (MR) School handles personal information, learner photographs and stories — and how to request a change or removal.";
+  "How Dr. Annie Besant Special School handles personal information, learner photographs and stories — and how to request a change or removal.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({

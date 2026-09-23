@@ -12,7 +12,7 @@ export const Route = createFileRoute("/news/$slug")({
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Article unavailable" }, { name: "robots", content: "noindex" }] };
-    const t = `${loaderData.item.title} | Dr. Annie Besant Special (MR) School`;
+    const t = `${loaderData.item.title} | Dr. Annie Besant Special School`;
     return {
       meta: [
         { title: t },

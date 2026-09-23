@@ -6,7 +6,7 @@ import { needs } from "@/content/site";
 
 const title = "Get Involved | Give, Sponsor, Partner or Volunteer";
 const description =
-  "Four ways to support Dr. Annie Besant Special (MR) School: give, sponsor a specific need, partner through CSR, or volunteer your time and skills.";
+  "Four ways to support Dr. Annie Besant Special School: give, sponsor a specific need, partner through CSR, or volunteer your time and skills.";
 
 export const Route = createFileRoute("/get-involved")({
   head: () => ({

@@ -6,7 +6,7 @@ import { campaigns } from "@/content/site";
 
 const title = "Campaigns | Fund a specific piece of the work";
 const description =
-  "Current fundraising campaigns at Dr. Annie Besant Special (MR) School — the vocational workshop and transport for day scholars from surrounding villages.";
+  "Current fundraising campaigns at Dr. Annie Besant Special School — the vocational workshop and transport for day scholars from surrounding villages.";
 
 export const Route = createFileRoute("/campaigns")({
   head: () => ({

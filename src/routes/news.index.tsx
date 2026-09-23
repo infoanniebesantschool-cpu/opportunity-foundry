@@ -3,9 +3,9 @@ import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { NewsCard } from "@/components/site/cards";
 import { getNews } from "@/lib/cms";
 
-const title = "News & Announcements | Dr. Annie Besant Special (MR) School";
+const title = "News & Announcements | Dr. Annie Besant Special School";
 const description =
-  "Announcements, admissions information, project updates and organisational news from Dr. Annie Besant Special (MR) School, Narmadapuram.";
+  "Announcements, admissions information, project updates and organisational news from Dr. Annie Besant Special School, Narmadapuram.";
 
 export const Route = createFileRoute("/news/")({
   loader: async () => ({ news: await getNews() }),

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/admin/reset")({
   component: ResetPassword,
   head: () => ({
     meta: [
-      { title: "Reset password | Dr. Annie Besant Special (MR) School" },
+      { title: "Reset password | Dr. Annie Besant Special School" },
       { name: "description", content: "Set a new password for your staff account." },
       { name: "robots", content: "noindex" },
     ],

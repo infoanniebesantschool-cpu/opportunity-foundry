@@ -26,7 +26,7 @@ export const Route = createFileRoute("/product/$handle")({
   ),
   head: ({ loaderData }) => {
     const node = loaderData?.product?.node;
-    const title = node ? `${node.title} | Dr. Annie Besant Special (MR) School Shop` : "Shop";
+    const title = node ? `${node.title} | Dr. Annie Besant Special School Shop` : "Shop";
     const description = node?.description?.slice(0, 155) || "Handmade goods from our vocational training units.";
     const image = node?.images?.edges?.[0]?.node?.url;
     return {

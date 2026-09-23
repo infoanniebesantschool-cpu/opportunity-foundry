@@ -18,8 +18,9 @@ import flowers from "@/assets/flowers.jpg";
 export const images = { heroHandloom, incense, music, crafts, classroom, campus, flowers };
 
 export const org = {
-  name: "Dr. Annie Besant Special (MR) School",
-  shortName: "Dr. Annie Besant Special (MR) School",
+  name: "Dr. Annie Besant Special School (Center for Intellectual & Developmental Disabilities)",
+  shortName: "Dr. Annie Besant Special School",
+  descriptor: "Center for Intellectual & Developmental Disabilities",
   legalName: "Dr. Annie Besant Special Samiti",
   tagline: "Ability. Opportunity. Independence.",
   headerTagline: "NGO helping children with intellectual disability",
@@ -88,7 +89,7 @@ export const primaryPhoneHref = `tel:${primaryPhone.replace(/\s/g, "")}`;
 
 export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(org.mapQuery)}&output=embed`;
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(org.mapQuery)}`;
-export const whatsappLink = (msg = "Hello, I would like to know more about Dr. Annie Besant Special (MR) School.") =>
+export const whatsappLink = (msg = "Hello, I would like to know more about Dr. Annie Besant Special School.") =>
   `https://wa.me/${org.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 export type Pillar = {
@@ -235,12 +236,12 @@ export const timeline = [
   { year: "1985", text: "Dr. Annie Besant Hr. Sec. School established." },
   { year: "2000", text: "Dr. Annie Besant Sangeet Academy established, affiliated to Prayag Sangeet Samiti, Allahabad." },
   { year: "2001", text: "Annual door-to-door surveys begin in interior villages to identify children needing support." },
-  { year: "2002", text: "Dr. Annie Besant Special (MR) School established." },
+  { year: "2002", text: "Dr. Annie Besant Special School established." },
   { year: "2003", text: "Registration granted by the Department of Social Justice." },
   { year: "2005", text: "Foundation course in special education (FC SE-DE) started, affiliated to Bhoj University." },
   { year: "2005", text: "Temporary closing of the Hr. Sec. School to focus on special education." },
   { year: "2007", text: "Samarth Vihar Avasiyay Vidyalaya — residential boarding facility — established." },
-  { year: "2009", text: "Silver Jubilee of Dr. Dr. Annie Besant Special (MR) School, Hoshangabad." },
+  { year: "2009", text: "Silver Jubilee of Dr. Dr. Annie Besant Special School, Hoshangabad." },
   { year: "2009", text: "Association with ARUNIM for marketing and business development of products." },
   { year: "2013", text: "Projects begin: paper bags, bamboo handicraft, rakhi and Diwali diyas." },
   { year: "2014", text: "Temple flower collection and incense stick making begins." },
@@ -773,7 +774,7 @@ export const donationAmounts = [500, 1000, 2500, 5000, 10000, 25000];
 
 export const faqs = [
   {
-    q: "Who does Dr. Annie Besant Special (MR) School support?",
+    q: "Who does Dr. Annie Besant Special School support?",
     a: "Children and young people with intellectual and developmental disabilities, primarily from lower-income families in and around Narmadapuram, Madhya Pradesh.",
   },
   {
@@ -793,3 +794,65 @@ export const faqs = [
     a: "Enrolment for 2026–27 opens on 1 February 2026. Contact the office with the document checklist ready — the team will guide you.",
   },
 ];
+
+/**
+ * Statutory due-diligence record for corporate CSR auditors.
+ * Values the office has not supplied yet stay `null` so the page shows an
+ * honest "on request" state instead of an invented number.
+ */
+export const compliance = {
+  legalEntity: org.legalName,
+  societyRegistrationNumber: "15118 (Hoshangabad, MP)",
+  /** MCA Form CSR-1 registration number — to be supplied by the office. */
+  csr1Number: null as string | null,
+  /** NITI Aayog Darpan unique ID — to be supplied by the office. */
+  darpanId: null as string | null,
+  incomeTax12A: "Valid & active",
+  incomeTax80G: "Valid & active",
+  pan: null as string | null,
+  documents: [
+    { label: "CSR-1 Certificate (PDF)", url: null as string | null },
+    { label: "80G Certificate (PDF)", url: null as string | null },
+    { label: "12A Certificate (PDF)", url: null as string | null },
+    { label: "Audited financial statements", url: null as string | null },
+  ],
+};
+
+/** Ready-to-fund grant modules for corporate CSR committees. */
+export const csrGrantPackages = [
+  {
+    slug: "vocational-livelihoods",
+    title: "Vocational Livelihoods & Sheltered Workshop",
+    summary:
+      "Sponsor recycled-cloth handlooms, raw incense materials and artisan learner stipends for 25 young adults.",
+    covers: [
+      "Handloom units and recycled-cloth raw material",
+      "Incense production materials and packaging",
+      "Monthly stipends for artisan learners",
+    ],
+    scheduleVii: "Item (ii) — livelihood enhancement and vocational skills",
+  },
+  {
+    slug: "rural-transport",
+    title: "Accessible Rural School Transport Fund",
+    summary:
+      "Fund fuel, maintenance and driver support for the modified van that brings 50 learners from remote Narmadapuram villages.",
+    covers: ["Fuel and routine servicing", "Driver and attendant support", "Accessibility fittings and insurance"],
+    scheduleVii: "Item (ii) — promoting special education",
+  },
+  {
+    slug: "therapy-infrastructure",
+    title: "Therapeutic & Sensory Infrastructure",
+    summary:
+      "Sponsor speech and occupational therapy equipment, psychological assessments and adaptive learning kits.",
+    covers: [
+      "Speech and occupational therapy equipment",
+      "Psychological assessment and screening camps",
+      "Sensory room and adaptive learning kits",
+    ],
+    scheduleVii: "Item (i) & (ii) — healthcare and special education",
+  },
+];
+
+export const csrWhatsappMessage =
+  "Hello, I am reaching out from a corporate team/foundation regarding CSR funding and partnership opportunities.";

@@ -3,9 +3,9 @@ import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { listBlogPosts } from "@/lib/blog.functions";
 import { formatBlogDate, type BlogPostSummary } from "@/lib/blog-types";
 
-const title = "Blog | Dr. Annie Besant Special (MR) School";
+const title = "Blog | Dr. Annie Besant Special School";
 const description =
-  "Stories, updates and announcements from Dr. Annie Besant Special (MR) School, Narmadapuram — published directly from the school's own journal.";
+  "Stories, updates and announcements from Dr. Annie Besant Special School, Narmadapuram — published directly from the school's own journal.";
 
 export const Route = createFileRoute("/blog/")({
   loader: async () => ({ posts: await listBlogPosts() }),
