@@ -1,12 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { Banknote, Landmark, Loader2, ShieldCheck } from "lucide-react";
+import { Banknote, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { donationAmounts, needs, org } from "@/content/site";
+import { DonationTabs } from "@/components/site/DonationTabs";
+import { ReceiptForm } from "@/components/site/ReceiptForm";
 import { track } from "@/lib/analytics";
 
 const title = "Donate | Help Create Opportunities, Skills and Independence";
@@ -63,6 +65,15 @@ function Donate() {
         title="Help create opportunities, skills and independence."
         lead="Your contribution supports special education, residential care, rehabilitation and the vocational workshop where training turns into earning."
       />
+
+      <Section>
+        <SectionHeading
+          eyebrow="Two ways to give"
+          title="Pay in whichever way suits you."
+          lead="Scan and pay in seconds from any UPI app, or transfer from a bank account — corporate grants and larger gifts usually travel by the transfer route."
+        />
+        <DonationTabs />
+      </Section>
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
@@ -252,10 +263,9 @@ function Donate() {
 
                 <div className="mt-6">
                   <InfoNote>
-                    An online payment gateway has not been connected yet. The organisation will select a compliant Indian
-                    gateway (UPI, cards, net banking) and it will plug into this step. In the meantime you can transfer
-                    directly to the organisation's bank account using the details alongside, then record your gift below
-                    so the office can issue a receipt.
+                    An online payment gateway has not been connected yet. Pay using the UPI or bank transfer options at
+                    the top of this page, then send your UTR, PAN and full name through the receipt form below so the
+                    office can issue your 80G receipt.
                   </InfoNote>
                 </div>
 
@@ -290,29 +300,6 @@ function Donate() {
           </div>
 
           <aside className="space-y-6">
-            <div className="rounded-lg border border-border bg-card p-7">
-              <h2 className="flex items-center gap-2 font-display text-lg text-foreground">
-                <Landmark aria-hidden="true" className="size-5 text-gold" />
-                Bank transfer details
-              </h2>
-              <dl className="mt-4 space-y-2.5 text-sm">
-                {[
-                  ["Account name", org.bank.accountName],
-                  ["Bank", org.bank.bankName],
-                  ["Account number", org.bank.accountNumber],
-                  ["IFSC (NEFT/RTGS)", org.bank.ifsc],
-                  ["Branch", org.bank.branch],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex flex-wrap justify-between gap-2">
-                    <dt className="text-muted-foreground">{k}</dt>
-                    <dd className="text-right font-medium text-foreground">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                These are the details published by the organisation. Never send donations to a personal number or account.
-              </p>
-            </div>
 
             <div className="rounded-lg border border-border bg-card p-7">
               <h2 className="flex items-center gap-2 font-display text-lg text-foreground">
@@ -349,6 +336,17 @@ function Donate() {
               </div>
             </div>
           </aside>
+        </div>
+      </Section>
+
+      <Section id="receipt-details">
+        <SectionHeading
+          eyebrow="80G receipt"
+          title="Send us your payment details."
+          lead="If you have already paid, share the transaction reference and your PAN here. The office uses this list to issue 80G receipts — nothing is charged or collected beyond what a receipt needs."
+        />
+        <div className="mt-10 max-w-3xl">
+          <ReceiptForm />
         </div>
       </Section>
 
