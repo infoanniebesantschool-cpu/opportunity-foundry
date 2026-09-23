@@ -18,8 +18,9 @@ import flowers from "@/assets/flowers.jpg";
 export const images = { heroHandloom, incense, music, crafts, classroom, campus, flowers };
 
 export const org = {
-  name: "Dr. Annie Besant Special School",
+  name: "Dr. Annie Besant Special School (Center for Intellectual & Developmental Disabilities)",
   shortName: "Dr. Annie Besant Special School",
+  descriptor: "Center for Intellectual & Developmental Disabilities",
   legalName: "Dr. Annie Besant Special Samiti",
   tagline: "Ability. Opportunity. Independence.",
   headerTagline: "NGO helping children with intellectual disability",
