@@ -4,7 +4,7 @@ import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { StoryCard } from "@/components/site/cards";
 import { stories } from "@/content/site";
 
-const title = "Stories | Dr. Annie Besant Special (MR) School, Narmadapuram";
+const title = "Stories | Dr. Annie Besant Special School, Narmadapuram";
 const description =
   "Real accounts from the organisation's own record: the first four enrolments, the handloom project, and temple flowers turned into work.";
 

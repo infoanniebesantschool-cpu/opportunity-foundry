@@ -15,7 +15,7 @@ export const Route = createFileRoute("/programs/$slug")({
     if (!loaderData) {
       return { meta: [{ title: "Program unavailable" }, { name: "robots", content: "noindex" }] };
     }
-    const t = `${loaderData.pillar.title} | Dr. Annie Besant Special (MR) School`;
+    const t = `${loaderData.pillar.title} | Dr. Annie Besant Special School`;
     return {
       meta: [
         { title: t },
@@ -114,7 +114,7 @@ function ProgramDetail() {
       </Section>
 
       <Section tone="sand">
-        <SectionHeading eyebrow="More programs" title="Other work at Dr. Annie Besant Special (MR) School" />
+        <SectionHeading eyebrow="More programs" title="Other work at Dr. Annie Besant Special School" />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {others.map((p) => (
             <ProgramCard key={p.slug} pillar={p} />

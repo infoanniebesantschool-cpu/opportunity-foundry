@@ -13,7 +13,7 @@ export const Route = createFileRoute("/shop/")({
   ),
   head: () => ({
     meta: [
-      { title: "Shop — Handmade by our vocational units | Dr. Annie Besant Special (MR) School" },
+      { title: "Shop — Handmade by our vocational units | Dr. Annie Besant Special School" },
       {
         name: "description",
         content:

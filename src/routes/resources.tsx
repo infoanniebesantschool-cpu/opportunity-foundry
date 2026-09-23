@@ -7,7 +7,7 @@ import { faqs, org, resources } from "@/content/site";
 
 const title = "Resources | Documents, checklists and answers for families";
 const description =
-  "Enrolment checklists, policies, registrations and frequently asked questions for families, donors and partners of Dr. Annie Besant Special (MR) School.";
+  "Enrolment checklists, policies, registrations and frequently asked questions for families, donors and partners of Dr. Annie Besant Special School.";
 
 export const Route = createFileRoute("/resources")({
   head: () => ({

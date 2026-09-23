@@ -6,9 +6,9 @@ import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/p
 import { mapsEmbed, mapsLink, org, whatsappLink } from "@/content/site";
 import { track } from "@/lib/analytics";
 
-const title = "Contact | Visit, call or write to Dr. Annie Besant Special (MR) School";
+const title = "Contact | Visit, call or write to Dr. Annie Besant Special School";
 const description =
-  "Reach Dr. Annie Besant Special (MR) School in Narmadapuram, Madhya Pradesh — phone, WhatsApp, email, campus address and an enquiry form for families, donors and partners.";
+  "Reach Dr. Annie Besant Special School in Narmadapuram, Madhya Pradesh — phone, WhatsApp, email, campus address and an enquiry form for families, donors and partners.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -140,7 +140,7 @@ function Contact() {
               </InfoNote>
               <div className="overflow-hidden rounded-lg border border-border">
                 <iframe
-                  title="Map showing the location of Dr. Annie Besant Special (MR) School in Narmadapuram"
+                  title="Map showing the location of Dr. Annie Besant Special School in Narmadapuram"
                   src={mapsEmbed}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

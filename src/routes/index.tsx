@@ -6,9 +6,9 @@ import { CampaignCard, NewsCard, ProgramCard, StoryCard } from "@/components/sit
 import { approach, campaigns, facts, images, news, org, pillars, stories } from "@/content/site";
 import { track } from "@/lib/analytics";
 
-const title = "Dr. Annie Besant Special (MR) School | Special Education & Skill Development, Narmadapuram";
+const title = "Dr. Annie Besant Special School | Special Education & Skill Development, Narmadapuram";
 const description =
-  "Dr. Annie Besant Special (MR) School, Narmadapuram: education, rehabilitation and vocational skill development for children and young people with intellectual disabilities since 2002.";
+  "Dr. Annie Besant Special School, Narmadapuram: education, rehabilitation and vocational skill development for children and young people with intellectual disabilities since 2002.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,7 +69,7 @@ function Home() {
               Creating opportunities to learn, work and live with dignity.
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-foreground/80">
-              Dr. Annie Besant Special (MR) School supports children and young people with intellectual disabilities
+              Dr. Annie Besant Special School supports children and young people with intellectual disabilities
               through special education, residential care, rehabilitation and real vocational skills — the kind that
               lead to work, income and a place in community life.
             </p>

@@ -13,8 +13,8 @@ export const Route = createFileRoute("/blog/$slug")({
   head: ({ loaderData }) => {
     const post = loaderData?.post;
     if (!post) return {};
-    const title = `${post.title} | Dr. Annie Besant Special (MR) School`;
-    const description = post.excerpt || "A post from Dr. Annie Besant Special (MR) School.";
+    const title = `${post.title} | Dr. Annie Besant Special School`;
+    const description = post.excerpt || "A post from Dr. Annie Besant Special School.";
     return {
       meta: [
         { title },
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/blog/$slug")({
             datePublished: post.published,
             dateModified: post.updated,
             description,
-            publisher: { "@type": "Organization", name: "Dr. Annie Besant Special (MR) School" },
+            publisher: { "@type": "Organization", name: "Dr. Annie Besant Special School" },
           }),
         },
       ],

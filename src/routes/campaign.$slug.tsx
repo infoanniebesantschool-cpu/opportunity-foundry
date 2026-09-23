@@ -15,7 +15,7 @@ export const Route = createFileRoute("/campaign/$slug")({
   head: ({ loaderData }) => {
     const c = loaderData?.campaign;
     const title = c ? `${c.title} | Campaign` : "Campaign";
-    const description = c?.summary ?? "A fundraising campaign at Dr. Annie Besant Special (MR) School.";
+    const description = c?.summary ?? "A fundraising campaign at Dr. Annie Besant Special School.";
     return {
       meta: [
         { title },

@@ -3,9 +3,9 @@ import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { EventCard } from "@/components/site/cards";
 import { getEvents } from "@/lib/cms";
 
-const title = "Events & Activities | Dr. Annie Besant Special (MR) School, Narmadapuram";
+const title = "Events & Activities | Dr. Annie Besant Special School, Narmadapuram";
 const description =
-  "Music examinations, cultural programmes, community awareness camps and festival product stalls run by Dr. Annie Besant Special (MR) School.";
+  "Music examinations, cultural programmes, community awareness camps and festival product stalls run by Dr. Annie Besant Special School.";
 
 export const Route = createFileRoute("/events")({
   loader: async () => ({ events: await getEvents() }),

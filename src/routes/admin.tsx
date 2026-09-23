@@ -14,7 +14,7 @@ import { ReceiptsInbox } from "@/components/admin/ReceiptsInbox";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Content admin | Dr. Annie Besant Special (MR) School" },
+      { title: "Content admin | Dr. Annie Besant Special School" },
       { name: "description", content: "Staff area for editing website content." },
       { name: "robots", content: "noindex, nofollow" },
     ],
