@@ -36,6 +36,9 @@ function Wordmark() {
         <span className="block font-display text-base font-semibold text-foreground sm:text-xl">
           {org.shortName}
         </span>
+        <span className="mt-0.5 block text-[0.7rem] font-medium text-foreground/80 sm:text-xs">
+          ({org.descriptor})
+        </span>
         <span className="mt-1 block text-xs font-semibold text-primary sm:text-sm">
           {org.headerTagline}
         </span>

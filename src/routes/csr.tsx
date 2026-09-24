@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BarChart3, FileCheck2, Handshake, ShieldCheck } from "lucide-react";
+import { BadgeCheck, FileCheck2, Handshake, Mail, MessageCircle, Phone, ShieldCheck, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { csrProjects, org } from "@/content/site";
+import { compliance, csrGrantPackages, csrWhatsappMessage, org, whatsappLink } from "@/content/site";
 
-const title = "CSR & Partnerships | Fund disability inclusion in Narmadapuram";
+const title = "CSR Implementing Partner | Schedule VII | Dr. Annie Besant Special School";
 const description =
-  "Partner with Dr. Annie Besant Special School on vocational training, transport, residential care and educator development — with clear objectives, impact and reporting.";
+  "A registered grassroots Implementing Partner for corporate CSR under the Companies Act, 2013 (Schedule VII) — ready-to-fund disability inclusion projects in Narmadapuram with full compliance reporting.";
 
 export const Route = createFileRoute("/csr")({
   head: () => ({
@@ -24,48 +24,51 @@ export const Route = createFileRoute("/csr")({
   component: Csr,
 });
 
+const onRequest = "Available on request from the office";
+
 const whyPartner = [
   {
     icon: Handshake,
-    title: "An established, registered partner",
-    text: `Working since 2002 and registered in 2003 with the ${org.registeredWith}.`,
+    title: "Grassroots Implementing Partner",
+    text: `Working since 2002 and registered with the ${org.registeredWith}.`,
   },
   {
     icon: ShieldCheck,
-    title: "80G eligible",
-    text: "The organisation states donations are eligible for a 50% tax rebate under Section 80G.",
+    title: "12A & 80G active",
+    text: "Income Tax exemption status is valid and active, supporting your CSR file and tax documentation.",
   },
   {
-    icon: BarChart3,
-    title: "Measurable, physical outcomes",
-    text: "Places filled, learners transported, products made and sold — outcomes you can see on site.",
+    icon: Target,
+    title: "Schedule VII aligned",
+    text: "Every project maps to Schedule VII items for special education, livelihoods and healthcare.",
   },
   {
     icon: FileCheck2,
-    title: "Reporting you can file",
-    text: "Utilisation reporting and documentation agreed with each partner before work begins.",
+    title: "Audit-ready reporting",
+    text: "Utilisation certificates, photo documentation and impact reports agreed before work begins.",
   },
 ];
 
 function Csr() {
+  const email = org.corporateEmail ?? org.emails[0];
   return (
     <>
       <PageHero
         breadcrumbs={[{ label: "CSR & Partnerships" }]}
-        eyebrow="For companies & institutions"
-        title="A CSR partner where the outcome is visible on the ground."
-        lead="Disability inclusion in a district where this is the only residential institution of its kind. Choose a project, agree the reporting, and visit the campus whenever you want to."
+        eyebrow="CSR Implementing Partner · Companies Act, 2013"
+        title="Fund disability inclusion with a certified grassroots Implementing Partner."
+        lead={`${org.shortName} (${org.descriptor}) is eligible to receive corporate CSR funds under Schedule VII — with transparent compliance, measurable outcomes and a campus you can visit.`}
       >
         <Button asChild size="lg">
-          <a href="#partner-enquiry">Start a partnership conversation</a>
+          <a href="#csr-application">Apply for a CSR partnership</a>
         </Button>
         <Button asChild variant="outline" size="lg">
-          <Link to="/transparency">See governance & credentials</Link>
+          <a href="#compliance">View compliance details</a>
         </Button>
       </PageHero>
 
       <Section tone="sand">
-        <SectionHeading eyebrow="Why partner" title="What you get as a partner" />
+        <SectionHeading eyebrow="Why partner" title="Built for CSR committees and auditors" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {whyPartner.map((w) => (
             <div key={w.title} className="rounded-lg border border-border bg-card p-6 shadow-soft">
@@ -79,97 +82,130 @@ function Csr() {
 
       <Section>
         <SectionHeading
-          eyebrow="Project catalogue"
-          title="Projects available for partnership"
-          lead="Each outline states the objective, what it covers, the intended impact and how it will be reported. Budgets are confirmed with the organisation before any commitment."
+          eyebrow="Ready-to-fund projects"
+          title="Grant modules for your CSR committee"
+          lead="Each module is scoped, Schedule VII mapped and reportable. Budgets are confirmed with the director before commitment."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {csrProjects.map((p) => (
+          {csrGrantPackages.map((p) => (
             <article key={p.slug} className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-soft">
-              <h3 className="font-display text-xl text-foreground">{p.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
-              <dl className="mt-5 space-y-3 border-t border-border pt-5 text-sm">
-                <div>
-                  <dt className="font-semibold text-foreground">Objective</dt>
-                  <dd className="mt-1 text-muted-foreground">{p.objective}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-foreground">Impact</dt>
-                  <dd className="mt-1 text-muted-foreground">{p.impact}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-foreground">Reporting</dt>
-                  <dd className="mt-1 text-muted-foreground">{p.reporting}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-foreground">Budget</dt>
-                  <dd className="mt-1 text-muted-foreground">
-                    {p.budget != null
-                      ? `₹${p.budget.toLocaleString("en-IN")}`
-                      : "Not published — confirmed with the organisation."}
-                  </dd>
-                </div>
-              </dl>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{p.scheduleVii}</p>
+              <h3 className="mt-3 font-display text-xl text-foreground">{p.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
+              <ul className="mt-5 flex-1 space-y-2 border-t border-border pt-5 text-sm">
+                {p.covers.map((c) => (
+                  <li key={c} className="flex gap-2 text-foreground">
+                    <BadgeCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-leaf" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild variant="outline" className="mt-6">
+                <a href="#csr-application">Fund this module</a>
+              </Button>
             </article>
           ))}
         </div>
       </Section>
 
-      <Section tone="sand" id="partner-enquiry">
+      <Section tone="sand" id="compliance">
+        <SectionHeading
+          eyebrow="Statutory compliance"
+          title="Due-diligence dashboard"
+          lead="Numbers not yet published online are marked clearly — the office shares certified copies on request."
+        />
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <dl className="grid gap-4 sm:grid-cols-2">
+            {[
+              ["Legal entity", compliance.legalEntity],
+              ["Society registration no.", compliance.societyRegistrationNumber],
+              ["MCA CSR-1 registration no.", compliance.csr1Number],
+              ["NITI Aayog Darpan ID", compliance.darpanId],
+              ["Income Tax 12A", compliance.incomeTax12A],
+              ["Income Tax 80G", compliance.incomeTax80G],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-lg border border-border bg-card p-5 shadow-soft">
+                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{k}</dt>
+                <dd className={v ? "mt-2 font-medium text-foreground" : "mt-2 text-sm italic text-muted-foreground"}>
+                  {v ?? onRequest}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="rounded-lg border border-border bg-card p-6 shadow-soft">
+            <h3 className="font-display text-lg text-foreground">Documents</h3>
+            <ul className="mt-4 space-y-3">
+              {compliance.documents.map((d) => (
+                <li key={d.label} className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 last:border-0">
+                  <span className="text-sm text-foreground">{d.label}</span>
+                  {d.url ? (
+                    <a href={d.url} className="text-sm font-semibold text-primary hover:underline">
+                      Download
+                    </a>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">Coming soon</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <Button asChild variant="outline" className="mt-5 w-full">
+              <Link to="/transparency">Full transparency page</Link>
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="csr-application">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div>
             <SectionHeading
-              eyebrow="Partner enquiry"
-              title="Tell us what you are looking to fund."
-              lead="The director will respond with a scoped outline, the documents you need for your CSR file, and an invitation to visit."
+              eyebrow="CSR application"
+              title="Tell us what your committee wants to fund."
+              lead="The director responds with a scoped proposal, the compliance pack for your CSR file, and an invitation to visit."
             />
-            <div className="mt-8 space-y-3 text-sm text-muted-foreground">
-              <p>
-                Prefer to write directly?{" "}
-                <a href={`mailto:${org.emails[0]}`} className="font-semibold text-primary hover:underline">
-                  {org.emails[0]}
-                </a>
-              </p>
-              <p>
-                Or call{" "}
-                <a href={`tel:${org.phones[0]?.replace(/\s/g, "")}`} className="font-semibold text-primary hover:underline">
-                  {org.phones[0]}
-                </a>
-              </p>
+            <div className="mt-8 space-y-4 rounded-lg border border-border bg-card p-6 text-sm shadow-soft">
+              <p className="font-display text-lg text-foreground">Direct CSR desk</p>
+              <a href={`mailto:${email}`} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                <Mail aria-hidden="true" className="size-4" /> {email}
+              </a>
+              <a href={`tel:${org.phones[0]?.replace(/\s/g, "")}`} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                <Phone aria-hidden="true" className="size-4" /> {org.phones[0]}
+              </a>
+              <a
+                href={whatsappLink(csrWhatsappMessage)}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="flex items-center gap-2 font-semibold text-leaf hover:underline"
+              >
+                <MessageCircle aria-hidden="true" className="size-4" /> WhatsApp the CSR desk
+              </a>
             </div>
-            <div className="mt-8">
-              <InfoNote>
-                Registration numbers and certificates are issued by the office on request. This website publishes only
-                what the organisation has already made public.
-              </InfoNote>
+            <div className="mt-6">
+              <InfoNote>For contributions above ₹50,000, the office prepares institutional documentation and an MoU.</InfoNote>
             </div>
           </div>
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
               event="csr_enquiry"
-              submitLabel="Send partnership enquiry"
-              successTitle="Thank you — your enquiry has been noted."
-              successBody={`Please also email ${org.emails[0]} or call ${org.phones[0]} so the director can respond to you directly.`}
+              submitLabel="Submit CSR application"
+              successTitle="Thank you — your application has been noted."
+              successBody={`Please also email ${email} or call ${org.phones[0]} so the director can respond directly.`}
               fields={[
-                { name: "organisation", label: "Organisation", required: true, maxLength: 120 },
+                { name: "organisation", label: "Company / Foundation", required: true, maxLength: 120 },
                 { name: "name", label: "Contact person", required: true, maxLength: 100 },
+                { name: "designation", label: "Designation", maxLength: 100 },
                 { name: "email", label: "Work email", type: "email", required: true },
                 { name: "phone", label: "Phone", type: "tel", required: true },
                 {
                   name: "project",
-                  label: "Project of interest",
+                  label: "Grant module of interest",
                   type: "select",
-                  options: [...csrProjects.map((p) => p.title), "Not sure yet"],
+                  options: [...csrGrantPackages.map((p) => p.title), "Custom / not sure yet"],
                 },
-                { name: "budget", label: "Indicative budget", maxLength: 60 },
-                {
-                  name: "message",
-                  label: "What would you like to achieve?",
-                  type: "textarea",
-                  required: true,
-                  maxLength: 1000,
-                },
+                { name: "budget", label: "Indicative CSR budget", maxLength: 60 },
+                { name: "fy", label: "Financial year", placeholder: "e.g. FY 2026–27", maxLength: 30 },
+                { name: "message", label: "Objectives & reporting needs", type: "textarea", required: true, maxLength: 1000 },
               ]}
             />
           </div>
