@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileText, Landmark, ScrollText, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InfoNote, PageHero, Section, SectionHeading, StatCard } from "@/components/site/primitives";
-import { facts, org, resources, staffRoles } from "@/content/site";
+import { compliance, facts, org, resources, staffRoles } from "@/content/site";
 
 const title = "Transparency & Governance | Dr. Annie Besant Special School";
 const construct = "";
@@ -45,6 +45,44 @@ function Transparency() {
           {facts.map((f) => (
             <StatCard key={f.label} value={f.value} label={f.label} />
           ))}
+        </div>
+      </Section>
+
+      <Section tone="sand" id="compliance">
+        <SectionHeading eyebrow="Statutory compliance" title="CSR compliance dashboard" />
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <dl className="grid gap-4 sm:grid-cols-2">
+            {[
+              ["Legal entity", compliance.legalEntity],
+              ["Society registration no.", compliance.societyRegistrationNumber],
+              ["MCA CSR-1 registration no.", compliance.csr1Number],
+              ["NITI Aayog Darpan ID", compliance.darpanId],
+              ["Income Tax 12A", compliance.incomeTax12A],
+              ["Income Tax 80G", compliance.incomeTax80G],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-lg border border-border bg-card p-5 shadow-soft">
+                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{k}</dt>
+                <dd className={v ? "mt-2 font-medium text-foreground" : "mt-2 text-sm italic text-muted-foreground"}>
+                  {v ?? "Available on request from the office"}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="rounded-lg border border-border bg-card p-6 shadow-soft">
+            <h3 className="font-display text-lg text-foreground">Download documents</h3>
+            <ul className="mt-4 space-y-3">
+              {compliance.documents.map((d) => (
+                <li key={d.label} className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 last:border-0">
+                  <span className="text-sm text-foreground">{d.label}</span>
+                  {d.url ? (
+                    <a href={d.url} className="text-sm font-semibold text-primary hover:underline">Download</a>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">Coming soon</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, MessageCircle, Phone } from "lucide-react";
-import { primaryPhoneHref, whatsappLink } from "@/content/site";
+import { csrWhatsappMessage, primaryPhoneHref, whatsappLink } from "@/content/site";
 import { track } from "@/lib/analytics";
 
 export function MobileCtaBar() {
@@ -15,7 +15,7 @@ export function MobileCtaBar() {
           Give
         </Link>
         <a
-          href={whatsappLink()}
+          href={whatsappLink(csrWhatsappMessage)}
           target="_blank"
           rel="noreferrer noopener"
           className={`${base} text-leaf`}
