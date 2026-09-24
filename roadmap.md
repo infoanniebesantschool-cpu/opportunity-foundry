@@ -12,3 +12,8 @@
 ## Donating
 - [ ] Add the official UPI ID, UPI QR image and Society PAN once the office confirms them.
 - [x] Dual-tab donation block (UPI & QR scan / direct bank transfer) with an 80G receipt submission form.
+
+## CSR positioning
+- [x] CSR page: Implementing Partner positioning, grant modules, compliance dashboard, application form, CSR desk contacts.
+- [x] Transparency compliance dashboard with document placeholders; WhatsApp CSR prefill.
+- [ ] Add CSR-1 number, Darpan ID, Society PAN and certificate PDFs once the office supplies them.
