@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { formatMoney, type ShopifyProduct } from "@/lib/shopify";
+import { hasConfirmedPrice } from "@/lib/product-pricing";
 
 export function ProductCard({ product }: { product: ShopifyProduct }) {
   const addItem = useCartStore((state) => state.addItem);
@@ -14,9 +15,10 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
   const variant = node.variants?.edges?.find((v) => v.node.availableForSale)?.node
     ?? node.variants?.edges?.[0]?.node;
   const price = variant?.price ?? node.priceRange.minVariantPrice;
+  const priced = hasConfirmedPrice(price.amount);
 
   const handleAddToCart = async () => {
-    if (!variant) return;
+    if (!variant || !priced || !variant.availableForSale) return;
     await addItem({
       product,
       variantId: variant.id,
@@ -54,12 +56,14 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
           <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{node.description}</p>
         ) : null}
         <p className="mt-4 text-lg font-semibold text-foreground">
-          {formatMoney(price.amount, price.currencyCode)}
+          {priced ? formatMoney(price.amount, price.currencyCode) : "Price coming soon"}
         </p>
         <div className="mt-5 flex gap-2">
-          <Button onClick={handleAddToCart} disabled={isLoading || !variant?.availableForSale} className="flex-1">
+          <Button onClick={handleAddToCart} disabled={isLoading || !priced || !variant?.availableForSale} className="flex-1">
             {isLoading ? (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+            ) : !priced ? (
+              "Price pending"
             ) : variant?.availableForSale ? (
               "Add to bag"
             ) : (

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep price eligibility in the shared product-pricing helper and enforce it in catalogue, detail and cart entry points, so unpriced listings cannot be offered as free purchases.

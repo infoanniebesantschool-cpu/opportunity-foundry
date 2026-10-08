@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
+import { hasConfirmedPrice } from "@/lib/product-pricing";
 
 export interface CartItem {
   lineId: string | null;
@@ -183,6 +184,7 @@ export const useCartStore = create<CartStore>()(
       isSyncing: false,
 
       addItem: async (item) => {
+        if (!hasConfirmedPrice(item.price.amount)) return;
         const { items, cartId, clearCart } = get();
         const existingItem = items.find((i) => i.variantId === item.variantId);
 

@@ -6,6 +6,7 @@ import { Breadcrumbs, Section, SectionHeading } from "@/components/site/primitiv
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { fetchProductByHandle, formatMoney } from "@/lib/shopify";
+import { hasConfirmedPrice } from "@/lib/product-pricing";
 
 export const Route = createFileRoute("/product/$handle")({
   loader: async ({ params }) => {
@@ -56,13 +57,14 @@ function ProductPage() {
     variants.find((v) => v.availableForSale)?.id ?? variants[0]?.id ?? "",
   );
   const variant = variants.find((v) => v.id === variantId) ?? variants[0];
+  const priced = variant ? hasConfirmedPrice(variant.price.amount) : false;
   const image = node.images.edges[0]?.node;
 
   const addItem = useCartStore((state) => state.addItem);
   const isLoading = useCartStore((state) => state.isLoading);
 
   const handleAdd = async () => {
-    if (!variant) return;
+    if (!variant || !priced || !variant.availableForSale) return;
     await addItem({
       product,
       variantId: variant.id,
@@ -103,7 +105,7 @@ function ProductPage() {
           <h1 className="font-display text-3xl text-foreground md:text-4xl">{node.title}</h1>
           {variant ? (
             <p className="mt-4 text-2xl font-semibold text-foreground">
-              {formatMoney(variant.price.amount, variant.price.currencyCode)}
+              {priced ? formatMoney(variant.price.amount, variant.price.currencyCode) : "Price coming soon"}
             </p>
           ) : null}
           {node.description ? (
@@ -132,11 +134,13 @@ function ProductPage() {
           <Button
             size="lg"
             className="mt-8 w-full sm:w-auto"
-            disabled={isLoading || !variant?.availableForSale}
+            disabled={isLoading || !priced || !variant?.availableForSale}
             onClick={handleAdd}
           >
             {isLoading ? (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+            ) : !priced ? (
+              "Price pending"
             ) : variant?.availableForSale ? (
               "Add to bag"
             ) : (
