@@ -1,7 +1,7 @@
 
 ## Online shop
-- [ ] Add confirmed photographed products with descriptions; blocked by Shopify reconnection and pending prices. Confirm cup-shaped and white rolled product identities before listing them.
-- [ ] Finish and verify the e-commerce shop (product loading currently fails in the browser).
+- [x] Add 11 confirmed photographed product groups with photos and descriptions; verified catalogue loading with prices pending and purchasing disabled.
+- [ ] Add prices and inventory supplied by the office, then verify paid checkout. Confirm cup-shaped and white rolled product identities before listing them.
 - [x] Add Shop navigation and a site-wide shopping bag.
 
 ## Site header
