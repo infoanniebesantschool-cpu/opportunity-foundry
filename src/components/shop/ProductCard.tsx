@@ -17,7 +17,8 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
   const price = variant?.price ?? node.priceRange.minVariantPrice;
   const priced = hasConfirmedPrice(price.amount);
   const productReference = variant?.sku?.trim() || node.id;
-  const availabilityMessage = `Hi, I am interested in ${node.title}. Could you please share its current availability and price? Product SKU/ID: ${productReference}.`;
+  const productUrl = `https://ability-unlocked-platform.lovable.app/product/${encodeURIComponent(node.handle)}`;
+  const availabilityMessage = `Hi, I am interested in ${node.title}. Could you please share its current availability and price? Product SKU/ID: ${productReference}. Product page: ${productUrl}`;
   const whatsappUrl = `https://wa.me/918234019329?text=${encodeURIComponent(availabilityMessage)}`;
 
   const handleAddToCart = async () => {

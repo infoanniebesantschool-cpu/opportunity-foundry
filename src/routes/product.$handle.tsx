@@ -30,13 +30,17 @@ export const Route = createFileRoute("/product/$handle")({
     const title = node ? `${node.title} | Dr. Annie Besant Special School Shop` : "Shop";
     const description = node?.description?.slice(0, 155) || "Handmade goods from our vocational training units.";
     const image = node?.images?.edges?.[0]?.node?.url;
+    const productUrl = node
+      ? `https://ability-unlocked-platform.lovable.app/product/${encodeURIComponent(node.handle)}`
+      : "https://ability-unlocked-platform.lovable.app/shop";
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { property: "og:title", content: node?.title ?? "Shop" },
+        { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: productUrl },
         { name: "twitter:card", content: "summary_large_image" },
         ...(image
           ? [
@@ -45,6 +49,7 @@ export const Route = createFileRoute("/product/$handle")({
             ]
           : []),
       ],
+      links: node ? [{ rel: "canonical", href: productUrl }] : [],
     };
   },
 });
