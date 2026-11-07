@@ -19,6 +19,7 @@ export interface ShopifyProduct {
           id: string;
           title: string;
           price: { amount: string; currencyCode: string };
+          sku: string | null;
           availableForSale: boolean;
           selectedOptions: Array<{ name: string; value: string }>;
         };
@@ -40,6 +41,7 @@ export const PRODUCT_FIELDS = `
       node {
         id
         title
+        sku
         price { amount currencyCode }
         availableForSale
         selectedOptions { name value }

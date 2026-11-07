@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Loader2 } from "lucide-react";
+import { Loader2, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
@@ -16,6 +16,9 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
     ?? node.variants?.edges?.[0]?.node;
   const price = variant?.price ?? node.priceRange.minVariantPrice;
   const priced = hasConfirmedPrice(price.amount);
+  const productReference = variant?.sku?.trim() || node.id;
+  const availabilityMessage = `Hi, I am interested in ${node.title}. Could you please share its current availability and price? Product SKU/ID: ${productReference}.`;
+  const whatsappUrl = `https://wa.me/918234019329?text=${encodeURIComponent(availabilityMessage)}`;
 
   const handleAddToCart = async () => {
     if (!variant || !priced || !variant.availableForSale) return;
@@ -76,6 +79,12 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
             </Link>
           </Button>
         </div>
+        <Button asChild variant="outline" className="mt-2 w-full">
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <MessageCircle aria-hidden="true" />
+            Check Availability &amp; Price on WhatsApp
+          </a>
+        </Button>
       </div>
     </article>
   );
