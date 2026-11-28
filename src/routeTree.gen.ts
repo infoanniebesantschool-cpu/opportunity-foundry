@@ -39,7 +39,6 @@ import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
-import { Route as ApiPublicBlogImageRouteImport } from './routes/api/public/blog-image'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -192,11 +191,6 @@ const StoriesSlugRoute = StoriesSlugRouteImport.update({
   path: '/stories/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicBlogImageRoute = ApiPublicBlogImageRouteImport.update({
-  id: '/api/public/blog-image',
-  path: '/api/public/blog-image',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
@@ -234,7 +228,6 @@ export interface FileRoutesByFullPath {
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
-  '/api/public/blog-image': typeof ApiPublicBlogImageRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesByTo {
@@ -268,7 +261,6 @@ export interface FileRoutesByTo {
   '/programs': typeof ProgramsIndexRoute
   '/shop': typeof ShopIndexRoute
   '/stories': typeof StoriesIndexRoute
-  '/api/public/blog-image': typeof ApiPublicBlogImageRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesById {
@@ -303,7 +295,6 @@ export interface FileRoutesById {
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
-  '/api/public/blog-image': typeof ApiPublicBlogImageRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRouteTypes {
@@ -339,7 +330,6 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/shop/'
     | '/stories/'
-    | '/api/public/blog-image'
     | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -373,7 +363,6 @@ export interface FileRouteTypes {
     | '/programs'
     | '/shop'
     | '/stories'
-    | '/api/public/blog-image'
     | '/api/public/media/$'
   id:
     | '__root__'
@@ -407,7 +396,6 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/shop/'
     | '/stories/'
-    | '/api/public/blog-image'
     | '/api/public/media/$'
   fileRoutesById: FileRoutesById
 }
@@ -441,7 +429,6 @@ export interface RootRouteChildren {
   ProgramsIndexRoute: typeof ProgramsIndexRoute
   ShopIndexRoute: typeof ShopIndexRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
-  ApiPublicBlogImageRoute: typeof ApiPublicBlogImageRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
@@ -657,13 +644,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/blog-image': {
-      id: '/api/public/blog-image'
-      path: '/api/public/blog-image'
-      fullPath: '/api/public/blog-image'
-      preLoaderRoute: typeof ApiPublicBlogImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
@@ -714,7 +694,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProgramsIndexRoute: ProgramsIndexRoute,
   ShopIndexRoute: ShopIndexRoute,
   StoriesIndexRoute: StoriesIndexRoute,
-  ApiPublicBlogImageRoute: ApiPublicBlogImageRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport

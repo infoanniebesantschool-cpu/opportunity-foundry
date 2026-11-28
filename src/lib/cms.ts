@@ -25,6 +25,7 @@ import {
   type Pillar,
   type Story,
 } from "@/content/site";
+import type { BlogPost, BlogPostSummary } from "@/lib/blog-types";
 
 export type CmsPage = {
   slug: string;
@@ -112,6 +113,53 @@ export async function getNews(): Promise<NewsItem[]> {
     summary: r.summary,
     body: r.body ?? [],
   }));
+}
+
+type BlogPostRow = {
+  slug: string;
+  title: string;
+  published_at: string;
+  updated_at: string;
+  category: string;
+  excerpt: string;
+  body: string[];
+  image_url: string | null;
+  image_alt: string;
+};
+
+function toBlogPost(row: BlogPostRow): BlogPost {
+  return {
+    slug: row.slug,
+    title: row.title,
+    published: row.published_at,
+    updated: row.updated_at,
+    category: row.category,
+    excerpt: row.excerpt,
+    body: row.body ?? [],
+    image: mediaUrl(row.image_url),
+    imageAlt: row.image_alt,
+  };
+}
+
+export async function getBlogPosts(): Promise<BlogPostSummary[]> {
+  const { data, error } = await supabase
+    .from("cms_blog_posts")
+    .select("slug,title,published_at,updated_at,category,excerpt,image_url,image_alt,body")
+    .eq("published", true)
+    .order("published_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map(toBlogPost);
+}
+
+export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  const { data, error } = await supabase
+    .from("cms_blog_posts")
+    .select("slug,title,published_at,updated_at,category,excerpt,image_url,image_alt,body")
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
+  if (error) throw error;
+  return data ? toBlogPost(data) : null;
 }
 
 export async function getEvents(): Promise<EventItem[]> {

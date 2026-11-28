@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InfoNote, PageHero, Section } from "@/components/site/primitives";
-import { listBlogPosts } from "@/lib/blog.functions";
+import { getBlogPosts } from "@/lib/cms";
 import { formatBlogDate, type BlogPostSummary } from "@/lib/blog-types";
 
 const title = "Blog | Dr. Annie Besant Special School";
@@ -8,7 +8,7 @@ const description =
   "Stories, updates and announcements from Dr. Annie Besant Special School, Narmadapuram — published directly from the school's own journal.";
 
 export const Route = createFileRoute("/blog/")({
-  loader: async () => ({ posts: await listBlogPosts() }),
+  loader: async () => ({ posts: await getBlogPosts() }),
   head: () => ({
     meta: [
       { title },
@@ -35,7 +35,7 @@ function PostCard({ post }: { post: BlogPostSummary }) {
       {post.image ? (
         <img
           src={post.image}
-          alt=""
+          alt={post.imageAlt || post.title}
           loading="lazy"
           decoding="async"
           className="aspect-[16/10] w-full object-cover"
@@ -44,6 +44,7 @@ function PostCard({ post }: { post: BlogPostSummary }) {
         <div aria-hidden="true" className="aspect-[16/10] w-full bg-sand" />
       )}
       <div className="flex flex-1 flex-col p-6">
+        {post.category ? <p className="text-xs font-semibold uppercase text-primary">{post.category}</p> : null}
         {post.published ? (
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             <time dateTime={post.published}>{formatBlogDate(post.published)}</time>

@@ -8,7 +8,7 @@
 - [x] Add the organisation registration, address, phone, and email details site-wide.
 
 ## Blog
-- [x] Blog section pulling posts from the school journal feed.
+- [ ] Replace the unavailable school journal feed with admin-managed posts and public article pages.
 
 ## Donating
 - [ ] Add the official UPI ID, UPI QR image and Society PAN once the office confirms them.

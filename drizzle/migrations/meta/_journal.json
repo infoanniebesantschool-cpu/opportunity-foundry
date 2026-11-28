@@ -8,6 +8,13 @@
       "when": 1790137718520,
       "tag": "0000_create_donation_receipts",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795849997574,
+      "tag": "0001_create_cms_blog_posts",
+      "breakpoints": true
     }
   ]
 }

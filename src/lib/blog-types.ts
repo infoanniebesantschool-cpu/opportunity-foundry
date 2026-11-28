@@ -3,15 +3,13 @@ export type BlogPostSummary = {
   title: string;
   published: string;
   updated: string;
+  category: string;
   excerpt: string;
   image: string | null;
-  categories: string[];
-  sourceUrl: string;
+  imageAlt: string;
 };
 
-export type BlogPost = BlogPostSummary & {
-  html: string;
-};
+export type BlogPost = BlogPostSummary & { body: string[] };
 
 export function formatBlogDate(iso: string): string {
   const d = new Date(iso);

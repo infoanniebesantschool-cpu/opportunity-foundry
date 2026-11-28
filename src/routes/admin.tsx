@@ -57,6 +57,18 @@ const newsFields: Field[] = [
   { name: "published", label: "Published", type: "boolean" },
 ];
 
+const blogFields: Field[] = [
+  { name: "slug", label: "URL slug", type: "text", help: "Use lowercase words separated by hyphens." },
+  { name: "title", label: "Title", type: "text" },
+  { name: "published_at", label: "Publication date", type: "date" },
+  { name: "category", label: "Category", type: "text" },
+  { name: "excerpt", label: "Short summary", type: "textarea" },
+  { name: "body", label: "Article paragraphs", type: "paragraphs" },
+  { name: "image_url", label: "Featured image", type: "image" },
+  { name: "image_alt", label: "Image description (alt text)", type: "text" },
+  { name: "published", label: "Published", type: "boolean" },
+];
+
 const eventFields: Field[] = [
   { name: "slug", label: "URL slug", type: "text" },
   { name: "title", label: "Title", type: "text" },
@@ -164,6 +176,7 @@ function Admin() {
           <TabsTrigger value="pages">Pages</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="news">News</TabsTrigger>
+          <TabsTrigger value="blog">Blog</TabsTrigger>
           <TabsTrigger value="events">Events</TabsTrigger>
           <TabsTrigger value="stories">Stories</TabsTrigger>
           <TabsTrigger value="gallery">Gallery</TabsTrigger>
@@ -180,6 +193,15 @@ function Admin() {
             table="cms_news"
             label="News & announcements"
             fields={newsFields}
+            orderBy="published_at"
+            ascending={false}
+          />
+        </TabsContent>
+        <TabsContent value="blog" className="mt-8">
+          <CollectionManager
+            table="cms_blog_posts"
+            label="Blog posts"
+            fields={blogFields}
             orderBy="published_at"
             ascending={false}
           />
