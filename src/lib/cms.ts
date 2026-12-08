@@ -38,7 +38,11 @@ export type CmsPage = {
 };
 
 export const mediaUrl = (path: string | null | undefined) =>
-  path ? (path.startsWith("http") ? path : `/api/public/media/${path.replace(/^\/+/, "")}`) : null;
+  path
+    ? path.startsWith("http") || path.startsWith("/__l5e/assets-v1/")
+      ? path
+      : `/api/public/media/${path.replace(/^\/+/, "")}`
+    : null;
 
 const fallbackImage = (slug: string, kind: "program" | "story" | "event" | "gallery") => {
   if (kind === "program") return staticPillars.find((p) => p.slug === slug)?.image ?? images.campus;
