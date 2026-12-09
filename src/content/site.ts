@@ -14,6 +14,7 @@ import crafts from "@/assets/crafts.jpg";
 import classroom from "@/assets/classroom.jpg";
 import campus from "@/assets/campus.jpg";
 import flowers from "@/assets/flowers.jpg";
+import upiQr from "@/assets/upi-qr.jpg";
 
 export const images = { heroHandloom, incense, music, crafts, classroom, campus, flowers };
 
@@ -57,10 +58,10 @@ export const org = {
     accountNumber: "2367101003760",
     branch: "Canara Bank, Opp. Bus Stand, Hoshangabad, Madhya Pradesh, India",
     ifsc: "CNRB0002367",
-    /** UPI handle — not published on the existing website yet, so it stays blank until the office confirms it. */
-    upiId: null as string | null,
-    /** Official UPI QR image — not published yet. Upload the bank-issued QR and point this at it. */
-    upiQrUrl: null as string | null,
+    /** Official UPI handle for donations. */
+    upiId: "amss@indianbk" as string | null,
+    /** Official UPI QR image for donations. */
+    upiQrUrl: upiQr as string | null,
     /** Society PAN — needed by corporate donors for TDS work; not published yet. */
     societyPan: null as string | null,
   },
