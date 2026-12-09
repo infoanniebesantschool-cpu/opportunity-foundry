@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { ArticleContent } from "@/components/site/ArticleContent";
 import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { getNews } from "@/lib/cms";
 
@@ -63,10 +64,8 @@ function NewsDetail() {
         lead={item.summary}
       />
       <Section>
-        <article className="mx-auto max-w-3xl space-y-5 prose-body">
-          {item.body.map((p) => (
-            <p key={p.slice(0, 40)}>{p}</p>
-          ))}
+        <article className="mx-auto max-w-3xl">
+          <ArticleContent blocks={item.body} />
           <div className="!mt-12 flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/contact">Contact the office</Link>

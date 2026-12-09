@@ -1,14 +1,25 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Search } from "lucide-react";
+import { z } from "zod";
+import { JournalEntryCard } from "@/components/site/LatestUpdatesSection";
 import { InfoNote, PageHero, Section } from "@/components/site/primitives";
-import { getBlogPosts } from "@/lib/cms";
-import { formatBlogDate, type BlogPostSummary } from "@/lib/blog-types";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { PostType } from "@/lib/blog-types";
+import { getPublishedJournalEntries } from "@/lib/cms";
 
-const title = "Blog | Dr. Annie Besant Special School";
+const title = "Blog & News | Dr. Annie Besant Special School";
 const description =
-  "Stories, updates and announcements from Dr. Annie Besant Special School, Narmadapuram — published directly from the school's own journal.";
+  "Articles, stories, classroom updates and official announcements from Dr. Annie Besant Special School, Narmadapuram.";
+
+const searchSchema = z.object({
+  type: z.enum(["all", "blog", "news"]).optional(),
+});
 
 export const Route = createFileRoute("/blog/")({
-  loader: async () => ({ posts: await getBlogPosts() }),
+  validateSearch: searchSchema,
+  loader: async () => ({ entries: await getPublishedJournalEntries() }),
   head: () => ({
     meta: [
       { title },
@@ -23,63 +34,87 @@ export const Route = createFileRoute("/blog/")({
   }),
   errorComponent: () => (
     <Section>
-      <InfoNote>The blog could not be loaded right now. Please refresh the page in a moment.</InfoNote>
+      <InfoNote>
+        The blog and news feed could not be loaded right now. Please refresh the page in a moment.
+      </InfoNote>
     </Section>
   ),
   component: Blog,
 });
 
-function PostCard({ post }: { post: BlogPostSummary }) {
-  return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-shadow hover:shadow-md">
-      {post.image ? (
-        <img
-          src={post.image}
-          alt={post.imageAlt || post.title}
-          loading="lazy"
-          decoding="async"
-          className="aspect-[16/10] w-full object-cover"
-        />
-      ) : (
-        <div aria-hidden="true" className="aspect-[16/10] w-full bg-sand" />
-      )}
-      <div className="flex flex-1 flex-col p-6">
-        {post.category ? <p className="text-xs font-semibold uppercase text-primary">{post.category}</p> : null}
-        {post.published ? (
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <time dateTime={post.published}>{formatBlogDate(post.published)}</time>
-          </p>
-        ) : null}
-        <h2 className="mt-3 font-display text-xl leading-snug text-foreground">
-          <Link to="/blog/$slug" params={{ slug: post.slug }} className="after:absolute hover:underline">
-            {post.title}
-          </Link>
-        </h2>
-        {post.excerpt ? <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p> : null}
-        <span className="mt-auto pt-5 text-sm font-semibold text-primary">Read the post →</span>
-      </div>
-    </article>
-  );
-}
-
 function Blog() {
-  const { posts } = Route.useLoaderData();
+  const { entries } = Route.useLoaderData();
+  const searchParams = Route.useSearch();
+
+  const [filter, setFilter] = useState<"all" | PostType>(searchParams.type ?? "all");
+  const [query, setQuery] = useState("");
+
+  const counts = useMemo(
+    () => ({
+      all: entries.length,
+      blog: entries.filter((e) => e.type === "blog").length,
+      news: entries.filter((e) => e.type === "news").length,
+    }),
+    [entries],
+  );
+
+  const visibleEntries = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return entries.filter((entry) => {
+      if (filter !== "all" && entry.type !== filter) return false;
+      if (!q) return true;
+      return (
+        entry.title.toLowerCase().includes(q) ||
+        entry.category.toLowerCase().includes(q) ||
+        entry.excerpt.toLowerCase().includes(q)
+      );
+    });
+  }, [entries, filter, query]);
 
   return (
     <>
       <PageHero
-        breadcrumbs={[{ label: "Blog" }]}
-        eyebrow="Blog"
-        title="From our journal"
-        lead="Classroom moments, project milestones, admissions notices and community news, published by the school team."
+        breadcrumbs={[{ label: "Blog & News" }]}
+        eyebrow="Blog & News"
+        title="From our journal & news desk"
+        lead="Long-form stories, classroom milestones, admissions notices and official school announcements."
       />
       <Section>
-        {posts.length === 0 ? (
-          <InfoNote>No blog posts have been published yet.</InfoNote>
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Tabs value={filter} onValueChange={(v) => setFilter(v as "all" | PostType)}>
+            <TabsList className="h-auto flex-wrap p-1">
+              <TabsTrigger value="all">All ({counts.all})</TabsTrigger>
+              <TabsTrigger value="blog">Articles ({counts.blog})</TabsTrigger>
+              <TabsTrigger value="news">News Snippets ({counts.news})</TabsTrigger>
+            </TabsList>
+          </Tabs>
+
+          <div className="relative w-full sm:w-72">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground"
+            />
+            <Input
+              type="search"
+              aria-label="Search articles and news"
+              placeholder="Search articles & news…"
+              className="h-9 pl-9"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+
+        {visibleEntries.length === 0 ? (
+          <InfoNote>
+            {entries.length === 0
+              ? "No blog posts or news snippets have been published yet."
+              : "No matching articles or news snippets found."}
+          </InfoNote>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <PostCard key={post.slug} post={post} />
+            {visibleEntries.map((entry) => (
+              <JournalEntryCard key={`${entry.type}-${entry.slug}`} entry={entry} />
             ))}
           </div>
         )}

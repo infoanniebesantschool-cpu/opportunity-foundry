@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Section } from "@/components/site/primitives";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CollectionManager, type Field } from "@/components/admin/CollectionManager";
+import { BlogNewsManager } from "@/components/admin/BlogNewsManager";
 import { ReceiptsInbox } from "@/components/admin/ReceiptsInbox";
 
 export const Route = createFileRoute("/admin")({
@@ -44,28 +45,6 @@ const programFields: Field[] = [
   { name: "image_url", label: "Photograph", type: "image" },
   { name: "image_alt", label: "Image description (alt text)", type: "text" },
   { name: "sort_order", label: "Order", type: "number" },
-  { name: "published", label: "Published", type: "boolean" },
-];
-
-const newsFields: Field[] = [
-  { name: "slug", label: "URL slug", type: "text" },
-  { name: "title", label: "Title", type: "text" },
-  { name: "published_at", label: "Date", type: "date" },
-  { name: "category", label: "Category", type: "text" },
-  { name: "summary", label: "Summary", type: "textarea" },
-  { name: "body", label: "Body paragraphs", type: "paragraphs" },
-  { name: "published", label: "Published", type: "boolean" },
-];
-
-const blogFields: Field[] = [
-  { name: "slug", label: "URL slug", type: "text", help: "Use lowercase words separated by hyphens." },
-  { name: "title", label: "Title", type: "text" },
-  { name: "published_at", label: "Publication date", type: "date" },
-  { name: "category", label: "Category", type: "text" },
-  { name: "excerpt", label: "Short summary", type: "textarea" },
-  { name: "body", label: "Article paragraphs", type: "paragraphs" },
-  { name: "image_url", label: "Featured image", type: "image" },
-  { name: "image_alt", label: "Image description (alt text)", type: "text" },
   { name: "published", label: "Published", type: "boolean" },
 ];
 
@@ -171,40 +150,24 @@ function Admin() {
         </Button>
       </div>
 
-      <Tabs defaultValue="pages" className="mt-10">
+      <Tabs defaultValue="blog-news" className="mt-10">
         <TabsList className="flex flex-wrap">
+          <TabsTrigger value="blog-news">Blog &amp; News</TabsTrigger>
           <TabsTrigger value="pages">Pages</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
-          <TabsTrigger value="news">News</TabsTrigger>
-          <TabsTrigger value="blog">Blog</TabsTrigger>
           <TabsTrigger value="events">Events</TabsTrigger>
           <TabsTrigger value="stories">Stories</TabsTrigger>
           <TabsTrigger value="gallery">Gallery</TabsTrigger>
           <TabsTrigger value="receipts">Receipts</TabsTrigger>
         </TabsList>
+        <TabsContent value="blog-news" className="mt-8">
+          <BlogNewsManager />
+        </TabsContent>
         <TabsContent value="pages" className="mt-8">
           <CollectionManager table="cms_pages" label="Pages & SEO" fields={pageFields} orderBy="slug" />
         </TabsContent>
         <TabsContent value="programs" className="mt-8">
           <CollectionManager table="cms_programs" label="Programs" fields={programFields} />
-        </TabsContent>
-        <TabsContent value="news" className="mt-8">
-          <CollectionManager
-            table="cms_news"
-            label="News & announcements"
-            fields={newsFields}
-            orderBy="published_at"
-            ascending={false}
-          />
-        </TabsContent>
-        <TabsContent value="blog" className="mt-8">
-          <CollectionManager
-            table="cms_blog_posts"
-            label="Blog posts"
-            fields={blogFields}
-            orderBy="published_at"
-            ascending={false}
-          />
         </TabsContent>
         <TabsContent value="events" className="mt-8">
           <CollectionManager table="cms_events" label="Events" fields={eventFields} />

@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, HandCoins, HandHeart, HeartHandshake, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading, StatCard } from "@/components/site/primitives";
-import { CampaignCard, NewsCard, ProgramCard, StoryCard } from "@/components/site/cards";
-import { approach, campaigns, facts, images, news, org, pillars, stories } from "@/content/site";
+import { CampaignCard, ProgramCard, StoryCard } from "@/components/site/cards";
+import { LatestUpdatesSection } from "@/components/site/LatestUpdatesSection";
+import { approach, campaigns, facts, images, org, pillars, stories } from "@/content/site";
+import { getPublishedJournalEntries } from "@/lib/cms";
 import { track } from "@/lib/analytics";
 
 const title = "Dr. Annie Besant Special School | Special Education & Skill Development, Narmadapuram";
@@ -11,6 +13,10 @@ const description =
   "Dr. Annie Besant Special School, Narmadapuram: education, rehabilitation and vocational skill development for children and young people with intellectual disabilities since 2002.";
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    const entries = await getPublishedJournalEntries();
+    return { latestEntries: entries.slice(0, 3) };
+  },
   head: () => ({
     meta: [
       { title },
@@ -56,6 +62,7 @@ const ways = [
 ];
 
 function Home() {
+  const { latestEntries } = Route.useLoaderData();
   const featured = campaigns[0];
 
   return (
@@ -319,20 +326,8 @@ function Home() {
         </div>
       </Section>
 
-      {/* NEWS */}
-      <Section>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="News" title="Latest from the organisation" />
-          <Button asChild variant="outline">
-            <Link to="/news">All news</Link>
-          </Button>
-        </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {news.map((n) => (
-            <NewsCard key={n.slug} item={n} />
-          ))}
-        </div>
-      </Section>
+      {/* LATEST NEWS & BLOG UPDATES */}
+      <LatestUpdatesSection entries={latestEntries} />
 
       {/* CLOSING CTA */}
       <section className="bg-ink py-20 text-ink-foreground md:py-28">

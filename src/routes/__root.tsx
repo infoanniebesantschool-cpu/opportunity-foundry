@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileCtaBar } from "@/components/site/MobileCtaBar";
+import { DonationModal } from "@/components/site/DonationModal";
 import { Toaster } from "@/components/ui/sonner";
 import { org } from "@/content/site";
 import { useCartSync } from "@/hooks/useCartSync";
@@ -165,6 +166,7 @@ function RootComponent() {
       </main>
       <Footer />
       <MobileCtaBar />
+      <DonationModal />
       <Toaster />
     </QueryClientProvider>
   );

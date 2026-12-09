@@ -13,7 +13,7 @@ const nav = [
   { to: "/programs", label: "Programs" },
   { to: "/impact", label: "Impact" },
   { to: "/stories", label: "Stories" },
-  { to: "/blog", label: "Blog" },
+  { to: "/blog", label: "Blog & News" },
   { to: "/shop", label: "Shop" },
   { to: "/get-involved", label: "Get Involved" },
   { to: "/resources", label: "Resources" },
