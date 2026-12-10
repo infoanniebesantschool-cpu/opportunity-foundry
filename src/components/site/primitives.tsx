@@ -1,6 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { getPage } from "@/lib/cms";
 import { cn } from "@/lib/utils";
 
 export function Section({
@@ -104,16 +106,28 @@ export function PageHero({
   breadcrumbs: { label: string; to?: string }[];
   children?: ReactNode;
 }) {
+  const { pathname } = useLocation();
+  const pathParts = pathname.split("/").filter(Boolean);
+  const pageSlug = pathParts.length === 1 ? pathParts[0] : null;
+  const { data: cmsPage } = useQuery({
+    queryKey: ["cms-page", pageSlug],
+    queryFn: () => (pageSlug ? getPage(pageSlug) : Promise.resolve(null)),
+    enabled: Boolean(pageSlug),
+    staleTime: 30_000,
+  });
+
   return (
     <div className="border-b border-border bg-sand">
       <div className="container-page py-10 md:py-14">
         <Breadcrumbs items={breadcrumbs} />
         <div className="mt-8 max-w-3xl">
-          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+          {cmsPage?.hero_eyebrow || eyebrow ? <p className="eyebrow">{cmsPage?.hero_eyebrow || eyebrow}</p> : null}
           <h1 className="mt-3 text-balance font-display text-4xl leading-[1.1] text-foreground md:text-5xl">
-            {title}
+            {cmsPage?.hero_title || title}
           </h1>
-          {lead ? <p className="mt-5 prose-body text-pretty">{lead}</p> : null}
+          {cmsPage?.hero_lead || lead ? (
+            <p className="mt-5 prose-body text-pretty">{cmsPage?.hero_lead || lead}</p>
+          ) : null}
           {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
         </div>
       </div>

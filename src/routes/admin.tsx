@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { toast } from "sonner";
@@ -24,13 +24,28 @@ export const Route = createFileRoute("/admin")({
 });
 
 const pageFields: Field[] = [
-  { name: "slug", label: "Page key", type: "text", help: "home, about, programs, news, stories, gallery, events" },
-  { name: "title", label: "Internal title", type: "text" },
+  {
+    name: "slug",
+    label: "Page address",
+    type: "text",
+    help: "Use the page address without slashes, such as home, about, csr, programs, or gallery.",
+  },
+  { name: "title", label: "Page name for your list", type: "text" },
   { name: "seo_title", label: "SEO title", type: "text" },
   { name: "seo_description", label: "SEO description", type: "textarea" },
-  { name: "hero_eyebrow", label: "Hero eyebrow", type: "text" },
-  { name: "hero_title", label: "Hero heading", type: "text" },
-  { name: "hero_lead", label: "Hero lead paragraph", type: "textarea" },
+  { name: "hero_eyebrow", label: "Small heading above the page title", type: "text" },
+  {
+    name: "hero_title",
+    label: "Main page heading",
+    type: "text",
+    help: "When published, this replaces the page's current main heading.",
+  },
+  {
+    name: "hero_lead",
+    label: "Introductory paragraph",
+    type: "textarea",
+    help: "When published, this replaces the page's current introduction.",
+  },
   { name: "published", label: "Published", type: "boolean" },
 ];
 
@@ -140,20 +155,26 @@ function Admin() {
     <Section>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl text-foreground">Content admin</h1>
+          <h1 className="font-display text-3xl text-foreground">Website content editor</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Changes go live immediately — no redeploy needed. Signed in as {session.user.email}.
+            Edit page headings, programs, blog and news, events, stories, and gallery. Published content appears on the
+            website immediately. Signed in as {session.user.email}.
           </p>
         </div>
-        <Button variant="outline" onClick={() => void supabase.auth.signOut()}>
-          Sign out
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link to="/">View website</Link>
+          </Button>
+          <Button variant="outline" onClick={() => void supabase.auth.signOut()}>
+            Sign out
+          </Button>
+        </div>
       </div>
 
       <Tabs defaultValue="blog-news" className="mt-10">
         <TabsList className="flex flex-wrap">
           <TabsTrigger value="blog-news">Blog &amp; News</TabsTrigger>
-          <TabsTrigger value="pages">Pages</TabsTrigger>
+          <TabsTrigger value="pages">Page headings</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="events">Events</TabsTrigger>
           <TabsTrigger value="stories">Stories</TabsTrigger>
@@ -164,7 +185,7 @@ function Admin() {
           <BlogNewsManager />
         </TabsContent>
         <TabsContent value="pages" className="mt-8">
-          <CollectionManager table="cms_pages" label="Pages & SEO" fields={pageFields} orderBy="slug" />
+          <CollectionManager table="cms_pages" label="Page headings & SEO" fields={pageFields} orderBy="slug" />
         </TabsContent>
         <TabsContent value="programs" className="mt-8">
           <CollectionManager table="cms_programs" label="Programs" fields={programFields} />

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Building2, HandCoins, HandHeart, HeartHandshake, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading, StatCard } from "@/components/site/primitives";
@@ -6,6 +7,7 @@ import { CampaignCard, ProgramCard, StoryCard } from "@/components/site/cards";
 import { LatestUpdatesSection } from "@/components/site/LatestUpdatesSection";
 import { approach, campaigns, facts, images, org, pillars, stories } from "@/content/site";
 import { getPublishedJournalEntries } from "@/lib/cms";
+import { getPage } from "@/lib/cms";
 import { track } from "@/lib/analytics";
 
 const title = "Dr. Annie Besant Special School | Special Education & Skill Development, Narmadapuram";
@@ -63,6 +65,11 @@ const ways = [
 
 function Home() {
   const { latestEntries } = Route.useLoaderData();
+  const { data: homePage } = useQuery({
+    queryKey: ["cms-page", "home"],
+    queryFn: () => getPage("home"),
+    staleTime: 30_000,
+  });
   const featured = campaigns[0];
 
   return (
@@ -71,14 +78,15 @@ function Home() {
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
         <div className="container-page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
-            <p className="eyebrow text-gold">Narmadapuram, Madhya Pradesh · Since 2002</p>
+            <p className="eyebrow text-gold">
+              {homePage?.hero_eyebrow || "Narmadapuram, Madhya Pradesh · Since 2002"}
+            </p>
             <h1 className="mt-5 text-balance font-display text-4xl leading-[1.08] md:text-6xl">
-              Creating opportunities to learn, work and live with dignity.
+              {homePage?.hero_title || "Creating opportunities to learn, work and live with dignity."}
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-foreground/80">
-              Dr. Annie Besant Special School supports children and young people with intellectual disabilities
-              through special education, residential care, rehabilitation and real vocational skills — the kind that
-              lead to work, income and a place in community life.
+              {homePage?.hero_lead ||
+                "Dr. Annie Besant Special School supports children and young people with intellectual disabilities through special education, residential care, rehabilitation and real vocational skills — the kind that lead to work, income and a place in community life."}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="secondary">

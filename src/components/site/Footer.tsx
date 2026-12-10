@@ -105,6 +105,9 @@ export function Footer() {
             <Link to="/contact" className="hover:text-ink-foreground">
               Contact
             </Link>
+            <Link to="/admin" className="hover:text-ink-foreground">
+              Staff editor
+            </Link>
           </div>
         </div>
       </div>
