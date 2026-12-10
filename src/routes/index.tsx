@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Section, SectionHeading, StatCard } from "@/components/site/primitives";
 import { CampaignCard, ProgramCard, StoryCard } from "@/components/site/cards";
 import { LatestUpdatesSection } from "@/components/site/LatestUpdatesSection";
+import { HeroProductSlider } from "@/components/site/HeroProductSlider";
 import { approach, campaigns, org, pillars, stories } from "@/content/site";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { getPublishedJournalEntries } from "@/lib/cms";
@@ -64,7 +65,7 @@ const ways = [
 
 function Home() {
   const { latestEntries } = Route.useLoaderData();
-  const { content, heroImage, whoWeSupportImage } = useSiteContent();
+  const { content, whoWeSupportImage } = useSiteContent();
   const { hero, stats } = content;
   const featured = campaigns[0];
 
@@ -109,21 +110,7 @@ function Home() {
             </div>
           </div>
 
-          <div className="relative">
-            <img
-              src={heroImage}
-              alt={hero.imageAlt}
-              width={1600}
-              height={1104}
-              fetchPriority="high"
-              className="aspect-[4/3] w-full rounded-lg object-cover shadow-lift"
-            />
-            {hero.imageCaption ? (
-              <div className="mt-4 rounded-md border border-ink-foreground/15 bg-ink-foreground/5 px-4 py-3 text-sm text-ink-foreground/75">
-                {hero.imageCaption}
-              </div>
-            ) : null}
-          </div>
+          <HeroProductSlider fallbackCaption={hero.imageCaption} />
         </div>
       </section>
 
