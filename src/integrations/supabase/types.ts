@@ -29,6 +29,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string[]
           category?: string
@@ -75,6 +76,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -120,6 +122,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alt?: string
           caption?: string
@@ -161,6 +164,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string[]
           category?: string
@@ -199,13 +203,14 @@ export type Database = {
           hero_title: string | null
           id: string
           published: boolean
-          sections: Json
+          sections: NonNullable<Json>
           seo_description: string | null
           seo_title: string | null
           slug: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hero_eyebrow?: string | null
@@ -213,7 +218,7 @@ export type Database = {
           hero_title?: string | null
           id?: string
           published?: boolean
-          sections?: Json
+          sections?: NonNullable<Json>
           seo_description?: string | null
           seo_title?: string | null
           slug: string
@@ -227,7 +232,7 @@ export type Database = {
           hero_title?: string | null
           id?: string
           published?: boolean
-          sections?: Json
+          sections?: NonNullable<Json>
           seo_description?: string | null
           seo_title?: string | null
           slug?: string
@@ -253,6 +258,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activities?: string[]
           body?: string[]
@@ -301,6 +307,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string[]
           created_at?: string
@@ -344,6 +351,7 @@ export type Database = {
           utr: string
           website: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           contact: string
@@ -381,6 +389,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
