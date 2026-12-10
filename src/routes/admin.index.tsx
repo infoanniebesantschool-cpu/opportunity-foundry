@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import type { Session } from "@supabase/supabase-js";
 import {
+  BadgeCheck,
   FileEdit,
   HandCoins,
   Image,
@@ -15,6 +16,7 @@ import {
 import { toast } from "sonner";
 import { BlogNewsManager } from "@/components/admin/BlogNewsManager";
 import { CollectionManager, type Field } from "@/components/admin/CollectionManager";
+import { DonationsManager } from "@/components/admin/DonationsManager";
 import { DonationSettingsEditor } from "@/components/admin/DonationSettingsEditor";
 import { MediaLibrary } from "@/components/admin/MediaLibrary";
 import { PageContentEditor } from "@/components/admin/PageContentEditor";
@@ -207,6 +209,10 @@ function AdminDashboard() {
             <FileEdit aria-hidden="true" className="size-4" />
             Page Content
           </TabsTrigger>
+          <TabsTrigger value="donations-80g" className="gap-1.5">
+            <BadgeCheck aria-hidden="true" className="size-4" />
+            Donations &amp; 80G
+          </TabsTrigger>
           <TabsTrigger value="donations" className="gap-1.5">
             <HandCoins aria-hidden="true" className="size-4" />
             Donation &amp; Payment
@@ -235,6 +241,10 @@ function AdminDashboard() {
 
         <TabsContent value="content" className="mt-8">
           <PageContentEditor />
+        </TabsContent>
+
+        <TabsContent value="donations-80g" className="mt-8">
+          <DonationsManager />
         </TabsContent>
 
         <TabsContent value="donations" className="mt-8">

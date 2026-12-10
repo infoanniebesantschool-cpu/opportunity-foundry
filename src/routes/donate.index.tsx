@@ -1,16 +1,14 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Banknote, Landmark, ShieldCheck, Smartphone } from "lucide-react";
 import { z } from "zod";
-import { Banknote, Loader2, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { donationAmounts, needs, org } from "@/content/site";
-import { useSiteContent } from "@/hooks/useSiteContent";
-import { DonationTabs } from "@/components/site/DonationTabs";
+import { CopyButton } from "@/components/site/CopyButton";
+import { DynamicUpiDonationCard } from "@/components/site/DynamicUpiDonationCard";
+import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { ReceiptForm } from "@/components/site/ReceiptForm";
-import { track } from "@/lib/analytics";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { org } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Donate | Help Create Opportunities, Skills and Independence";
 const description =
@@ -33,32 +31,47 @@ export const Route = createFileRoute("/donate/")({
   component: Donate,
 });
 
+function BankDetail({
+  label,
+  value,
+  copyable = false,
+  mono = false,
+  pending,
+}: {
+  label: string;
+  value: string | null;
+  copyable?: boolean;
+  mono?: boolean;
+  pending?: string;
+}) {
+  return (
+    <div className="rounded-lg border border-border bg-background p-4">
+      <p className="eyebrow">{label}</p>
+      {value ? (
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+          <p
+            className={
+              mono
+                ? "break-all font-mono text-sm font-semibold text-foreground"
+                : "break-words text-sm font-semibold text-foreground"
+            }
+          >
+            {value}
+          </p>
+          {copyable ? <CopyButton value={value} label={label} /> : null}
+        </div>
+      ) : (
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+          {pending ?? "Not published yet — please confirm with the office."}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Donate() {
-  const search = Route.useSearch();
-  const navigate = useNavigate();
   const { content } = useSiteContent();
   const { donate_details } = content;
-
-  const [frequency, setFrequency] = useState<"one-time" | "monthly">("one-time");
-  const [amount, setAmount] = useState<number | null>(1000);
-  const [custom, setCustom] = useState("");
-  const [purpose, setPurpose] = useState(search.purpose ?? "where-needed");
-  const [step, setStep] = useState(1);
-  const [donor, setDonor] = useState({ name: "", email: "", phone: "", pan: "", address: "", city: "", state: "", country: "India" });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitting, setSubmitting] = useState(false);
-
-  const finalAmount = amount ?? Number(custom || 0);
-
-  function validateDonor() {
-    const e: Record<string, string> = {};
-    if (!donor.name.trim()) e['name'] = "Name is required";
-    if (!z.string().email().safeParse(donor.email.trim()).success) e['email'] = "Enter a valid email address";
-    if (!/^[0-9+\-\s()]{7,20}$/.test(donor.phone.trim())) e['phone'] = "Enter a valid mobile number";
-    if (donor.pan.trim() && !/^[A-Za-z]{5}[0-9]{4}[A-Za-z]$/.test(donor.pan.trim())) e['pan'] = "Enter a valid PAN (e.g. ABCDE1234F)";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  }
 
   return (
     <>
@@ -70,236 +83,73 @@ function Donate() {
       />
 
       <Section>
-        <SectionHeading
-          eyebrow="Two ways to give"
-          title="Pay in whichever way suits you."
-          lead="Scan and pay in seconds from any UPI app, or transfer from a bank account — corporate grants and larger gifts usually travel by the transfer route."
-        />
-        <DonationTabs />
-      </Section>
+        <div className="grid gap-12 lg:grid-cols-[1.25fr_0.95fr] lg:gap-14">
+          <div>
+            <Tabs defaultValue="upi" className="w-full">
+              <TabsList className="h-auto w-full flex-col gap-1.5 p-1.5 sm:grid sm:grid-cols-2">
+                <TabsTrigger value="upi" className="h-auto w-full whitespace-normal py-2.5 text-sm leading-snug">
+                  <Smartphone aria-hidden="true" className="size-4 shrink-0" />
+                  Dynamic UPI &amp; QR (Zero Fee)
+                </TabsTrigger>
+                <TabsTrigger value="bank" className="h-auto w-full whitespace-normal py-2.5 text-sm leading-snug">
+                  <Landmark aria-hidden="true" className="size-4 shrink-0" />
+                  Bank Transfer (NEFT / IMPS / CSR)
+                </TabsTrigger>
+              </TabsList>
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-          <div className="rounded-lg border border-border bg-card p-7 shadow-soft md:p-9">
-            <ol className="flex items-center gap-2 text-xs font-semibold" aria-label="Donation steps">
-              {["Amount", "Your details", "Payment"].map((s, i) => (
-                <li
-                  key={s}
-                  aria-current={step === i + 1 ? "step" : undefined}
-                  className={`flex-1 rounded-md px-3 py-2 text-center ${
-                    step === i + 1 ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"
-                  }`}
-                >
-                  {i + 1}. {s}
-                </li>
-              ))}
-            </ol>
+              <TabsContent value="upi" className="mt-6">
+                <DynamicUpiDonationCard />
+              </TabsContent>
 
-            {step === 1 ? (
-              <div className="mt-8">
-                <fieldset>
-                  <legend className="text-sm font-semibold text-foreground">How would you like to give?</legend>
-                  <div className="mt-3 grid grid-cols-2 gap-3">
-                    {(["one-time", "monthly"] as const).map((f) => (
-                      <button
-                        key={f}
-                        type="button"
-                        aria-pressed={frequency === f}
-                        onClick={() => setFrequency(f)}
-                        className={`min-h-14 rounded-md border px-4 text-sm font-semibold transition-colors ${
-                          frequency === f ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background text-foreground hover:bg-secondary"
-                        }`}
-                      >
-                        {f === "one-time" ? "One-time" : "Monthly — become a regular supporter"}
-                      </button>
-                    ))}
+              <TabsContent value="bank" className="mt-6">
+                <div className="rounded-xl border border-border bg-card p-6 shadow-soft md:p-8">
+                  <h2 className="font-display text-2xl text-foreground">Direct Bank Transfer</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Prefer net banking, NEFT, RTGS, or IMPS? Transfer directly to the society's Canara Bank account
+                    below, then share your transfer reference in the{" "}
+                    <a
+                      href="#receipt-details"
+                      className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
+                    >
+                      80G receipt form below
+                    </a>
+                    .
+                  </p>
+
+                  <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
+                    <BankDetail label="Account name" value={donate_details.accountName} copyable />
+                    <BankDetail label="Bank name" value={donate_details.bankName} />
+                    <BankDetail label="Account number" value={donate_details.accountNumber} copyable mono />
+                    <BankDetail label="IFSC code" value={donate_details.ifsc} copyable mono />
+                    <div className="sm:col-span-2">
+                      <BankDetail label="Branch" value={donate_details.branch} />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <BankDetail
+                        label="Society PAN"
+                        value={donate_details.societyPan}
+                        copyable
+                        mono
+                        pending="Not published yet — email the office and we will share it for your records."
+                      />
+                    </div>
                   </div>
-                </fieldset>
 
-                <fieldset className="mt-8">
-                  <legend className="text-sm font-semibold text-foreground">Choose your contribution</legend>
-                  <div className="mt-3 grid grid-cols-3 gap-3">
-                    {donationAmounts.map((a) => (
-                      <button
-                        key={a}
-                        type="button"
-                        aria-pressed={amount === a}
-                        onClick={() => {
-                          setAmount(a);
-                          setCustom("");
-                        }}
-                        className={`min-h-12 rounded-md border text-sm font-semibold transition-colors ${
-                          amount === a ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background text-foreground hover:bg-secondary"
-                        }`}
-                      >
-                        ₹{a.toLocaleString("en-IN")}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-4">
-                    <Label htmlFor="custom-amount">Or enter another amount (₹)</Label>
-                    <Input
-                      id="custom-amount"
-                      inputMode="numeric"
-                      className="mt-2 h-11"
-                      value={custom}
-                      placeholder="e.g. 7500"
-                      onChange={(e) => {
-                        setCustom(e.target.value.replace(/[^0-9]/g, ""));
-                        setAmount(null);
-                      }}
-                    />
-                  </div>
-                </fieldset>
-
-                <div className="mt-8">
-                  <Label htmlFor="purpose">What would you like to support?</Label>
-                  <select
-                    id="purpose"
-                    className="mt-2 h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
-                    value={purpose}
-                    onChange={(e) => {
-                      setPurpose(e.target.value);
-                      void navigate({ to: "/donate", search: { purpose: e.target.value }, replace: true });
-                    }}
-                  >
-                    <option value="where-needed">Where it is most needed</option>
-                    {needs.map((n) => (
-                      <option key={n.slug} value={n.slug}>
-                        {n.title}
-                      </option>
-                    ))}
-                  </select>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    We do not claim what a particular amount pays for — the organisation has not published per-item costs.
+                  <p className="mt-5 rounded-lg border border-dashed border-border bg-muted/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                    For corporate grants or contributions above ₹50,000, please notify us at{" "}
+                    <a
+                      href={`mailto:${donate_details.corporateEmail}?subject=${encodeURIComponent(
+                        "Corporate contribution — institutional documentation",
+                      )}`}
+                      className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
+                    >
+                      {donate_details.corporateEmail}
+                    </a>{" "}
+                    for institutional documentation and MoU alignment.
                   </p>
                 </div>
-
-                <Button
-                  size="lg"
-                  className="mt-8 w-full"
-                  disabled={!finalAmount}
-                  onClick={() => {
-                    track("donation_start", { amount: finalAmount, frequency, purpose });
-                    setStep(2);
-                  }}
-                >
-                  Continue
-                </Button>
-              </div>
-            ) : null}
-
-            {step === 2 ? (
-              <form
-                noValidate
-                className="mt-8 space-y-5"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (!validateDonor()) return;
-                  track("donation_step", { step: 2 });
-                  setStep(3);
-                }}
-              >
-                <div className="grid gap-5 sm:grid-cols-2">
-                  {[
-                    { k: "name", label: "Full name", required: true, type: "text" },
-                    { k: "email", label: "Email", required: true, type: "email" },
-                    { k: "phone", label: "Mobile", required: true, type: "tel" },
-                    { k: "pan", label: "PAN (for 80G receipt)", required: false, type: "text" },
-                    { k: "address", label: "Address", required: false, type: "text" },
-                    { k: "city", label: "City", required: false, type: "text" },
-                    { k: "state", label: "State", required: false, type: "text" },
-                    { k: "country", label: "Country", required: false, type: "text" },
-                  ].map((f) => (
-                    <div key={f.k}>
-                      <Label htmlFor={`d-${f.k}`}>
-                        {f.label}
-                        {f.required ? <span className="text-destructive"> *</span> : <span className="ml-1 text-xs font-normal text-muted-foreground">(optional)</span>}
-                      </Label>
-                      <Input
-                        id={`d-${f.k}`}
-                        type={f.type}
-                        className="mt-2 h-11"
-                        maxLength={200}
-                        aria-invalid={!!errors[f.k]}
-                        aria-describedby={errors[f.k] ? `d-${f.k}-error` : undefined}
-                        value={donor[f.k as keyof typeof donor]}
-                        onChange={(e) => setDonor((d) => ({ ...d, [f.k]: e.target.value }))}
-                      />
-                      {errors[f.k] ? (
-                        <p id={`d-${f.k}-error`} className="mt-2 text-sm font-medium text-destructive">
-                          {errors[f.k]}
-                        </p>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-                <div className="flex gap-3">
-                  <Button type="button" variant="outline" onClick={() => setStep(1)}>
-                    Back
-                  </Button>
-                  <Button type="submit" size="lg" className="flex-1">
-                    Continue to payment
-                  </Button>
-                </div>
-              </form>
-            ) : null}
-
-            {step === 3 ? (
-              <div className="mt-8">
-                <dl className="rounded-md border border-border bg-muted/50 p-5 text-sm">
-                  <div className="flex justify-between py-1">
-                    <dt className="text-muted-foreground">Amount</dt>
-                    <dd className="font-semibold text-foreground">₹{finalAmount.toLocaleString("en-IN")}</dd>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <dt className="text-muted-foreground">Frequency</dt>
-                    <dd className="font-semibold text-foreground">{frequency === "monthly" ? "Monthly" : "One-time"}</dd>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <dt className="text-muted-foreground">Purpose</dt>
-                    <dd className="font-semibold text-foreground">
-                      {needs.find((n) => n.slug === purpose)?.title ?? "Where it is most needed"}
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="mt-6">
-                  <InfoNote>
-                    An online payment gateway has not been connected yet. Pay using the UPI or bank transfer options at
-                    the top of this page, then send your UTR, PAN and full name through the receipt form below so the
-                    office can issue your 80G receipt.
-                  </InfoNote>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Button type="button" variant="outline" onClick={() => setStep(2)}>
-                    Back
-                  </Button>
-                  <Button
-                    size="lg"
-                    className="flex-1"
-                    disabled={submitting}
-                    onClick={() => {
-                      setSubmitting(true);
-                      track("donation_complete", { amount: finalAmount, frequency, purpose, method: "bank_transfer_declared" });
-                      void navigate({
-                        to: "/donate/success",
-                        search: {
-                          amount: finalAmount,
-                          frequency,
-                          purpose: needs.find((n) => n.slug === purpose)?.title ?? "Where it is most needed",
-                          name: donor.name,
-                        },
-                      });
-                    }}
-                  >
-                    {submitting ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-                    I've made this contribution
-                  </Button>
-                </div>
-              </div>
-            ) : null}
+              </TabsContent>
+            </Tabs>
           </div>
 
           <aside className="space-y-6">
@@ -316,7 +166,7 @@ function Donate() {
                 ))}
               </ul>
               <Button asChild variant="outline" className="mt-5 w-full">
-                <Link to="/transparency">See transparency & documents</Link>
+                <Link to="/transparency">See transparency &amp; documents</Link>
               </Button>
             </div>
 
@@ -343,9 +193,9 @@ function Donate() {
 
       <Section id="receipt-details">
         <SectionHeading
-          eyebrow="80G receipt"
-          title="Send us your payment details."
-          lead="If you have already paid, share the transaction reference and your PAN here. The office uses this list to issue 80G receipts — nothing is charged or collected beyond what a receipt needs."
+          eyebrow="Bank Transfer / Offline 80G Receipt"
+          title="Already paid via NEFT, IMPS, or cheque?"
+          lead="If you transferred directly via bank transfer or cheque outside the UPI flow above, share your transaction reference and PAN here so the office can issue your 80G receipt."
         />
         <div className="mt-10 max-w-3xl">
           <ReceiptForm />
