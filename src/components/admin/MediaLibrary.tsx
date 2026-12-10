@@ -26,7 +26,7 @@ type AssetItem = {
   createdAt: string | null;
 };
 
-const FOLDERS = ["general", "hero", "about", "qr", "blog", "news", "gallery"] as const;
+const FOLDERS = ["general", "hero", "about", "qr", "blog", "news", "gallery", "products"] as const;
 
 function formatBytes(bytes: number | null): string {
   if (!bytes || bytes <= 0) return "—";

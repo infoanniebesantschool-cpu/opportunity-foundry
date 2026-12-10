@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShoppingBag, Minus, Plus, Trash2, ExternalLink, Loader2 } from "lucide-react";
+import { ShoppingBag, Minus, Plus, Trash2, ExternalLink, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -10,17 +10,33 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { isShopifyVariantId } from "@/lib/shop";
 import { useCartStore } from "@/stores/cartStore";
 import { formatMoney } from "@/lib/shopify";
 
 export function CartDrawer() {
   const [isOpen, setIsOpen] = useState(false);
-  const { items, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } =
+  const { items, isLoading, isSyncing, updateQuantity, removeItem, clearCart, getCheckoutUrl, syncCart } =
     useCartStore();
+  const { primaryPhone, whatsappUrl } = useSiteContent();
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
   const currency = items[0]?.price.currencyCode ?? "INR";
+  const hasLocalItems = items.some((item) => !isShopifyVariantId(item.variantId));
+  const hasShopifyItems = items.some((item) => isShopifyVariantId(item.variantId));
+  const checkoutUrl = getCheckoutUrl();
+
+  const orderLines = items.map((item, index) => {
+    const variantSuffix =
+      item.variantTitle && item.variantTitle !== "Default Title" ? ` (${item.variantTitle})` : "";
+    const lineTotal = formatMoney(parseFloat(item.price.amount) * item.quantity, item.price.currencyCode);
+    return `${index + 1}. ${item.product.node.title}${variantSuffix} × ${item.quantity} = ${lineTotal}`;
+  });
+  const whatsappOrderHref = whatsappUrl(
+    `Hello, I would like to place an order from the school shop:\n${orderLines.join("\n")}\nTotal: ${formatMoney(totalPrice, currency)}`,
+  );
 
   useEffect(() => {
     if (isOpen) syncCart();
@@ -133,29 +149,63 @@ export function CartDrawer() {
                 </ul>
               </div>
 
-              <div className="flex-shrink-0 space-y-4 border-t border-border bg-background pt-4">
+              <div className="flex-shrink-0 space-y-3 border-t border-border bg-background pt-4">
                 <div className="flex items-center justify-between">
                   <span className="text-lg font-semibold">Total</span>
                   <span className="text-xl font-bold">{formatMoney(totalPrice, currency)}</span>
                 </div>
-                <Button
-                  onClick={handleCheckout}
-                  className="w-full"
-                  size="lg"
-                  disabled={items.length === 0 || isLoading || isSyncing}
-                >
-                  {isLoading || isSyncing ? (
-                    <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-                  ) : (
-                    <>
-                      <ExternalLink aria-hidden="true" className="mr-2 size-4" />
-                      Secure checkout
-                    </>
-                  )}
-                </Button>
-                <p className="text-center text-xs text-muted-foreground">
-                  Payment and delivery are handled securely by Shopify.
-                </p>
+                {hasLocalItems ? (
+                  <>
+                    <Button asChild className="w-full" size="lg" disabled={items.length === 0}>
+                      <a href={whatsappOrderHref} target="_blank" rel="noopener noreferrer">
+                        <MessageCircle aria-hidden="true" className="mr-2 size-4" />
+                        Order via WhatsApp
+                      </a>
+                    </Button>
+                    {hasShopifyItems && checkoutUrl ? (
+                      <Button
+                        onClick={handleCheckout}
+                        variant="outline"
+                        className="w-full"
+                        disabled={isLoading || isSyncing}
+                      >
+                        <ExternalLink aria-hidden="true" className="mr-2 size-4" />
+                        Checkout Shopify items
+                      </Button>
+                    ) : null}
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>Confirmed directly by our office ({primaryPhone}).</span>
+                      <button
+                        type="button"
+                        onClick={clearCart}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        Clear bag
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      onClick={handleCheckout}
+                      className="w-full"
+                      size="lg"
+                      disabled={items.length === 0 || isLoading || isSyncing || !checkoutUrl}
+                    >
+                      {isLoading || isSyncing ? (
+                        <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                      ) : (
+                        <>
+                          <ExternalLink aria-hidden="true" className="mr-2 size-4" />
+                          Secure checkout
+                        </>
+                      )}
+                    </Button>
+                    <p className="text-center text-xs text-muted-foreground">
+                      Payment and delivery are handled securely by Shopify.
+                    </p>
+                  </>
+                )}
               </div>
             </>
           )}

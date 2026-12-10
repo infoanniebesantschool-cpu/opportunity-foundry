@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
 import { hasConfirmedPrice } from "@/lib/product-pricing";
+import { isShopifyVariantId } from "@/lib/shop";
 
 export interface CartItem {
   lineId: string | null;
@@ -188,6 +189,22 @@ export const useCartStore = create<CartStore>()(
         const { items, cartId, clearCart } = get();
         const existingItem = items.find((i) => i.variantId === item.variantId);
 
+        if (!isShopifyVariantId(item.variantId)) {
+          if (existingItem) {
+            const newQuantity = existingItem.quantity + item.quantity;
+            set({
+              items: items.map((i) =>
+                i.variantId === item.variantId ? { ...i, quantity: newQuantity } : i,
+              ),
+            });
+          } else {
+            set({
+              items: [...items, { ...item, lineId: `local:${item.variantId}` }],
+            });
+          }
+          return;
+        }
+
         set({ isLoading: true });
         try {
           if (!cartId) {
@@ -196,7 +213,7 @@ export const useCartStore = create<CartStore>()(
               set({
                 cartId: result.cartId,
                 checkoutUrl: result.checkoutUrl,
-                items: [{ ...item, lineId: result.lineId }],
+                items: [...items, { ...item, lineId: result.lineId }],
               });
             }
           } else if (existingItem) {
@@ -211,7 +228,8 @@ export const useCartStore = create<CartStore>()(
                 ),
               });
             } else if (result.cartNotFound) {
-              clearCart();
+              const localOnly = get().items.filter((i) => !isShopifyVariantId(i.variantId));
+              set({ items: localOnly, cartId: null, checkoutUrl: null });
             }
           } else {
             const result = await addLineToShopifyCart(cartId, { ...item, lineId: null });
@@ -219,7 +237,8 @@ export const useCartStore = create<CartStore>()(
               const currentItems = get().items;
               set({ items: [...currentItems, { ...item, lineId: result.lineId ?? null }] });
             } else if (result.cartNotFound) {
-              clearCart();
+              const localOnly = get().items.filter((i) => !isShopifyVariantId(i.variantId));
+              set({ items: localOnly, cartId: null, checkoutUrl: null });
             }
           }
         } catch (error) {
@@ -237,7 +256,16 @@ export const useCartStore = create<CartStore>()(
 
         const { items, cartId, clearCart } = get();
         const item = items.find((i) => i.variantId === variantId);
-        if (!item?.lineId || !cartId) return;
+        if (!item) return;
+
+        if (!isShopifyVariantId(variantId)) {
+          set({
+            items: items.map((i) => (i.variantId === variantId ? { ...i, quantity } : i)),
+          });
+          return;
+        }
+
+        if (!item.lineId || !cartId) return;
 
         set({ isLoading: true });
         try {
@@ -258,7 +286,18 @@ export const useCartStore = create<CartStore>()(
       removeItem: async (variantId) => {
         const { items, cartId, clearCart } = get();
         const item = items.find((i) => i.variantId === variantId);
-        if (!item?.lineId || !cartId) return;
+        if (!item) return;
+
+        if (!isShopifyVariantId(variantId)) {
+          const newItems = items.filter((i) => i.variantId !== variantId);
+          set({ items: newItems });
+          return;
+        }
+
+        if (!item.lineId || !cartId) {
+          set({ items: items.filter((i) => i.variantId !== variantId) });
+          return;
+        }
 
         set({ isLoading: true });
         try {
@@ -266,10 +305,13 @@ export const useCartStore = create<CartStore>()(
           if (result.success) {
             const currentItems = get().items;
             const newItems = currentItems.filter((i) => i.variantId !== variantId);
+            const hasRemainingShopify = newItems.some((i) => isShopifyVariantId(i.variantId));
             if (newItems.length === 0) clearCart();
+            else if (!hasRemainingShopify) set({ items: newItems, cartId: null, checkoutUrl: null });
             else set({ items: newItems });
           } else if (result.cartNotFound) {
-            clearCart();
+            const localOnly = get().items.filter((i) => !isShopifyVariantId(i.variantId));
+            set({ items: localOnly, cartId: null, checkoutUrl: null });
           }
         } catch (error) {
           console.error("Failed to remove item:", error);
@@ -282,7 +324,7 @@ export const useCartStore = create<CartStore>()(
       getCheckoutUrl: () => get().checkoutUrl,
 
       syncCart: async () => {
-        const { cartId, isSyncing, clearCart } = get();
+        const { cartId, isSyncing } = get();
         if (!cartId || isSyncing) return;
 
         set({ isSyncing: true });
@@ -290,7 +332,10 @@ export const useCartStore = create<CartStore>()(
           const data = await storefrontApiRequest(CART_QUERY, { id: cartId });
           if (!data) return;
           const cart = data?.data?.cart;
-          if (!cart || cart.totalQuantity === 0) clearCart();
+          if (!cart || cart.totalQuantity === 0) {
+            const localOnly = get().items.filter((i) => !isShopifyVariantId(i.variantId));
+            set({ items: localOnly, cartId: null, checkoutUrl: null });
+          }
         } catch (error) {
           console.error("Failed to sync cart with Shopify:", error);
         } finally {

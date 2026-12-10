@@ -11,6 +11,7 @@ import {
   Loader2,
   LogOut,
   Newspaper,
+  ShoppingBag,
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -21,6 +22,7 @@ import { DonationSettingsEditor } from "@/components/admin/DonationSettingsEdito
 import { MediaLibrary } from "@/components/admin/MediaLibrary";
 import { PageContentEditor } from "@/components/admin/PageContentEditor";
 import { ReceiptsInbox } from "@/components/admin/ReceiptsInbox";
+import { ShopManager } from "@/components/admin/ShopManager";
 import { UserAccessManager } from "@/components/admin/UserAccessManager";
 import { Section } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
@@ -221,6 +223,10 @@ function AdminDashboard() {
             <Newspaper aria-hidden="true" className="size-4" />
             Blog &amp; News
           </TabsTrigger>
+          <TabsTrigger value="shop" className="gap-1.5">
+            <ShoppingBag aria-hidden="true" className="size-4" />
+            Shop Products
+          </TabsTrigger>
           <TabsTrigger value="media" className="gap-1.5">
             <Image aria-hidden="true" className="size-4" />
             Media Library
@@ -253,6 +259,10 @@ function AdminDashboard() {
 
         <TabsContent value="blog-news" className="mt-8">
           <BlogNewsManager />
+        </TabsContent>
+
+        <TabsContent value="shop" className="mt-8">
+          <ShopManager />
         </TabsContent>
 
         <TabsContent value="media" className="mt-8">

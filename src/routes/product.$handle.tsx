@@ -1,16 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Loader2 } from "lucide-react";
+import { Loader2, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Breadcrumbs, Section, SectionHeading } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
-import { fetchProductByHandle, formatMoney } from "@/lib/shopify";
+import { formatMoney } from "@/lib/shopify";
 import { hasConfirmedPrice } from "@/lib/product-pricing";
+import { getProductPublicUrl, getShopProductByHandle, PUBLIC_SITE_ORIGIN } from "@/lib/shop";
 
 export const Route = createFileRoute("/product/$handle")({
   loader: async ({ params }) => {
-    const product = await fetchProductByHandle(params.handle);
+    const product = await getShopProductByHandle(params.handle);
     if (!product) throw notFound();
     return { product };
   },
@@ -31,8 +32,8 @@ export const Route = createFileRoute("/product/$handle")({
     const description = node?.description?.slice(0, 155) || "Handmade goods from our vocational training units.";
     const image = node?.images?.edges?.[0]?.node?.url;
     const productUrl = node
-      ? `https://ability-unlocked-platform.lovable.app/product/${encodeURIComponent(node.handle)}`
-      : "https://ability-unlocked-platform.lovable.app/shop";
+      ? getProductPublicUrl(node.handle)
+      : `${PUBLIC_SITE_ORIGIN}/shop`;
     return {
       meta: [
         { title },
@@ -58,12 +59,24 @@ function ProductPage() {
   const { product } = Route.useLoaderData();
   const node = product.node;
   const variants = node.variants.edges.map((edge) => edge.node);
-  const [variantId, setVariantId] = useState(
-    variants.find((v) => v.availableForSale)?.id ?? variants[0]?.id ?? "",
-  );
+  const defaultVariantId = variants.find((v) => v.availableForSale)?.id ?? variants[0]?.id ?? "";
+  const [variantId, setVariantId] = useState(defaultVariantId);
+  const [imageIdx, setImageIdx] = useState(0);
+
+  useEffect(() => {
+    setVariantId(variants.find((v) => v.availableForSale)?.id ?? variants[0]?.id ?? "");
+    setImageIdx(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [node.id]);
+
   const variant = variants.find((v) => v.id === variantId) ?? variants[0];
   const priced = variant ? hasConfirmedPrice(variant.price.amount) : false;
-  const image = node.images.edges[0]?.node;
+  const images = node.images.edges.map((e) => e.node);
+  const image = images[imageIdx] ?? images[0];
+  const productReference = variant?.sku?.trim() || node.id;
+  const productUrl = getProductPublicUrl(node.handle);
+  const availabilityMessage = `Hi, I am interested in ${node.title}. Could you please share its current availability and price? Product SKU/ID: ${productReference}. Product page: ${productUrl}`;
+  const whatsappUrl = `https://wa.me/918234019329?text=${encodeURIComponent(availabilityMessage)}`;
 
   const addItem = useCartStore((state) => state.addItem);
   const isLoading = useCartStore((state) => state.isLoading);
@@ -91,16 +104,24 @@ function ProductPage() {
               <img src={image.url} alt={image.altText ?? node.title} className="size-full object-cover" />
             ) : null}
           </div>
-          {node.images.edges.length > 1 ? (
+          {images.length > 1 ? (
             <div className="grid grid-cols-4 gap-3">
-              {node.images.edges.slice(1, 5).map((edge) => (
-                <img
-                  key={edge.node.url}
-                  src={edge.node.url}
-                  alt={edge.node.altText ?? node.title}
-                  loading="lazy"
-                  className="aspect-square w-full rounded-md object-cover"
-                />
+              {images.slice(0, 5).map((img, idx) => (
+                <button
+                  key={`${img.url}-${idx}`}
+                  type="button"
+                  onClick={() => setImageIdx(idx)}
+                  className={`overflow-hidden rounded-md border-2 transition-colors ${
+                    idx === imageIdx ? "border-primary" : "border-transparent"
+                  }`}
+                >
+                  <img
+                    src={img.url}
+                    alt={img.altText ?? node.title}
+                    loading="lazy"
+                    className="aspect-square w-full object-cover"
+                  />
+                </button>
               ))}
             </div>
           ) : null}
@@ -136,22 +157,30 @@ function ProductPage() {
             </fieldset>
           ) : null}
 
-          <Button
-            size="lg"
-            className="mt-8 w-full sm:w-auto"
-            disabled={isLoading || !priced || !variant?.availableForSale}
-            onClick={handleAdd}
-          >
-            {isLoading ? (
-              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-            ) : !priced ? (
-              "Price pending"
-            ) : variant?.availableForSale ? (
-              "Add to bag"
-            ) : (
-              "Sold out"
-            )}
-          </Button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              className="w-full sm:w-auto"
+              disabled={isLoading || !priced || !variant?.availableForSale}
+              onClick={handleAdd}
+            >
+              {isLoading ? (
+                <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+              ) : !priced ? (
+                "Price pending"
+              ) : variant?.availableForSale ? (
+                "Add to bag"
+              ) : (
+                "Sold out"
+              )}
+            </Button>
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden="true" />
+                Check Availability &amp; Price on WhatsApp
+              </a>
+            </Button>
+          </div>
 
           <p className="mt-6 text-sm text-muted-foreground">
             Made in our vocational training units. Proceeds fund materials, training and student stipends.

@@ -241,6 +241,64 @@ export type Database = {
         }
         Relationships: []
       }
+      cms_products: {
+        Row: {
+          available_for_sale: boolean
+          category: string
+          created_at: string
+          currency_code: string
+          description: string
+          handle: string
+          id: string
+          images: NonNullable<Json>
+          price: number
+          published: boolean
+          shopify_product_id: string | null
+          sku: string | null
+          sort_order: number
+          title: string
+          updated_at: string
+          variants: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          available_for_sale?: boolean
+          category?: string
+          created_at?: string
+          currency_code?: string
+          description?: string
+          handle: string
+          id?: string
+          images?: NonNullable<Json>
+          price?: number
+          published?: boolean
+          shopify_product_id?: string | null
+          sku?: string | null
+          sort_order?: number
+          title: string
+          updated_at?: string
+          variants?: NonNullable<Json>
+        }
+        Update: {
+          available_for_sale?: boolean
+          category?: string
+          created_at?: string
+          currency_code?: string
+          description?: string
+          handle?: string
+          id?: string
+          images?: NonNullable<Json>
+          price?: number
+          published?: boolean
+          shopify_product_id?: string | null
+          sku?: string | null
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          variants?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       cms_programs: {
         Row: {
           activities: string[]
