@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { CopyButton } from "@/components/site/CopyButton";
-import { org } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { track } from "@/lib/analytics";
 
 const WELCOME_DELAY_MS = 3500;
@@ -72,8 +72,11 @@ export function DonationModal({ open: controlledOpen, onOpenChange }: DonationMo
   const openRef = useRef(open);
   openRef.current = open;
 
-  const { bank } = org;
-  const excluded = isExcludedPath(pathname);
+  const { content, upiQrImage } = useSiteContent();
+  const bank = content.donate_details;
+  const shortName = content.contact_info.shortName;
+  const popupDisabled = !isControlled && !bank.popupEnabled;
+  const excluded = isExcludedPath(pathname) || popupDisabled;
 
   const handleOpenChange = useCallback(
     (nextOpen: boolean) => {
@@ -200,11 +203,11 @@ export function DonationModal({ open: controlledOpen, onOpenChange }: DonationMo
             Support our students · 80G tax exempt
           </p>
           <DialogTitle className="font-display text-xl leading-snug text-foreground sm:text-2xl">
-            Help children learn, work &amp; live with dignity
+            {bank.popupTitle || "Help children learn, work & live with dignity"}
           </DialogTitle>
           <DialogDescription className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            Every contribution funds special education, residential care and vocational training at{" "}
-            {org.shortName}.
+            {bank.popupDescription ||
+              `Every contribution funds special education, residential care and vocational training at ${shortName}.`}
           </DialogDescription>
         </DialogHeader>
 
@@ -214,9 +217,9 @@ export function DonationModal({ open: controlledOpen, onOpenChange }: DonationMo
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
               Official UPI QR Code
             </p>
-            {bank.upiQrUrl ? (
+            {upiQrImage ? (
               <img
-                src={bank.upiQrUrl}
+                src={upiQrImage}
                 alt={`UPI QR code for ${bank.accountName}`}
                 width={176}
                 height={176}

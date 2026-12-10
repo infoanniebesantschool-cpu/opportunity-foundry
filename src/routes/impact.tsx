@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { InfoNote, PageHero, Section, SectionHeading, StatCard } from "@/components/site/primitives";
 import { StoryCard } from "@/components/site/cards";
-import { facts, stories } from "@/content/site";
+import { stories } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Impact | Dr. Annie Besant Special School, Narmadapuram";
 const description =
@@ -50,6 +51,7 @@ const qualitative = [
 ];
 
 function Impact() {
+  const { content } = useSiteContent();
   return (
     <>
       <PageHero
@@ -69,8 +71,8 @@ function Impact() {
       <Section>
         <SectionHeading eyebrow="Verified figures" title="What we can state with confidence." />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map((f) => (
-            <StatCard key={f.label} value={f.value} label={f.label} />
+          {content.stats.items.map((f, idx) => (
+            <StatCard key={`${f.label}-${idx}`} value={f.value} label={f.label} />
           ))}
         </div>
         <div className="mt-8 max-w-3xl">

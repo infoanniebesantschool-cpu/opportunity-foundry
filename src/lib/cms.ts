@@ -12,6 +12,7 @@
  */
 
 import { supabase } from "@/integrations/supabase/client";
+import { blogArchive } from "@/content/blog-archive";
 import {
   events as staticEvents,
   gallery as staticGallery,
@@ -195,28 +196,34 @@ export async function getBlogPosts(): Promise<BlogPostSummary[]> {
       .eq("published", true)
       .order("published_at", { ascending: false });
     if (error) throw error;
-    return (data ?? []).map(toBlogPost);
+    if (!data?.length) return blogArchive;
+    return data.map(toBlogPost);
   } catch (err) {
     console.error("[CMS] Failed to fetch cms_blog_posts:", err);
-    return [];
+    return blogArchive;
   }
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
-  const { data, error } = await supabase
-    .from("cms_blog_posts")
-    .select("slug,title,published_at,updated_at,category,excerpt,image_url,image_alt,body")
-    .eq("slug", slug)
-    .eq("published", true)
-    .maybeSingle();
-  if (error) throw error;
-  return data ? toBlogPost(data) : null;
+  try {
+    const { data, error } = await supabase
+      .from("cms_blog_posts")
+      .select("slug,title,published_at,updated_at,category,excerpt,image_url,image_alt,body")
+      .eq("slug", slug)
+      .eq("published", true)
+      .maybeSingle();
+    if (error) throw error;
+    if (data) return toBlogPost(data);
+  } catch (err) {
+    console.error("[CMS] Failed to fetch blog post by slug:", err);
+  }
+  return blogArchive.find((b) => b.slug === slug) ?? null;
 }
 
 /**
- * Fetches published blog articles (`cms_blog_posts`) and published news snippets
- * (`cms_news`, falling back to bundled news items if `cms_news` is empty),
- * sorted newest-first.
+ * Fetches published blog articles (`cms_blog_posts`, falling back to bundled
+ * `blogArchive` if `cms_blog_posts` has not been seeded yet) and published news
+ * snippets (`cms_news`, falling back to bundled `staticNews`), sorted newest-first.
  */
 export async function getPublishedJournalEntries(): Promise<JournalEntry[]> {
   const [blogRes, newsRes] = await Promise.allSettled([
@@ -232,10 +239,12 @@ export async function getPublishedJournalEntries(): Promise<JournalEntry[]> {
       .order("published_at", { ascending: false }),
   ]);
 
-  const blogEntries: JournalEntry[] =
-    blogRes.status === "fulfilled" && !blogRes.value.error
-      ? (blogRes.value.data ?? []).map((row) => ({ ...toBlogPost(row), type: "blog" as const }))
-      : [];
+  const cmsBlogRows =
+    blogRes.status === "fulfilled" && !blogRes.value.error ? (blogRes.value.data ?? []) : [];
+
+  const blogEntries: JournalEntry[] = (
+    cmsBlogRows.length > 0 ? cmsBlogRows.map(toBlogPost) : blogArchive
+  ).map((post) => ({ ...post, type: "blog" as const }));
 
   const cmsNewsRows =
     newsRes.status === "fulfilled" && !newsRes.value.error ? (newsRes.value.data ?? []) : [];

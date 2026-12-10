@@ -2,7 +2,7 @@ import { Landmark, MessageCircle, QrCode, ShieldCheck, Smartphone } from "lucide
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CopyButton } from "@/components/site/CopyButton";
-import { org, whatsappLink } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 /** One labelled value in the transfer grid, optionally copyable. */
 function Detail({
@@ -53,7 +53,8 @@ Date:
 Method: UPI / QR scan`;
 
 export function DonationTabs() {
-  const { bank } = org;
+  const { content, upiQrImage, whatsappUrl } = useSiteContent();
+  const bank = content.donate_details;
 
   return (
     <Tabs defaultValue="upi" className="mt-10">
@@ -72,9 +73,9 @@ export function DonationTabs() {
         <div className="mx-auto max-w-xl">
           <div className="rounded-2xl border border-border bg-background p-5 shadow-soft">
             <p className="eyebrow text-center">Official Bank UPI QR code</p>
-            {bank.upiQrUrl ? (
+            {upiQrImage ? (
               <img
-                src={bank.upiQrUrl}
+                src={upiQrImage}
                 alt={`UPI QR code for ${bank.accountName}`}
                 width={280}
                 height={280}
@@ -136,7 +137,7 @@ export function DonationTabs() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild size="sm">
-                <a href={whatsappLink(receiptPrefill)} target="_blank" rel="noopener noreferrer">
+                <a href={whatsappUrl(receiptPrefill)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle aria-hidden="true" />
                   Send on WhatsApp
                 </a>
@@ -163,12 +164,12 @@ export function DonationTabs() {
           <p className="mt-6 rounded-xl border border-dashed border-border bg-muted/50 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
             For corporate grants or contributions above ₹50,000, please notify us at{" "}
             <a
-              href={`mailto:${org.corporateEmail}?subject=${encodeURIComponent(
+              href={`mailto:${bank.corporateEmail}?subject=${encodeURIComponent(
                 "Corporate contribution — institutional documentation",
               )}`}
               className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
             >
-              {org.corporateEmail}
+              {bank.corporateEmail}
             </a>{" "}
             for institutional documentation and MoU alignment.
           </p>

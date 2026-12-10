@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CartDrawer } from "@/components/shop/CartDrawer";
-import { org, primaryPhoneHref } from "@/content/site";
+import { org } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import logoAsset from "@/assets/annie-besant-logo.jpg.asset.json";
 
 const nav = [
@@ -22,11 +23,14 @@ const nav = [
 const logoUrl = `https://project--34a3bcea-ba38-4f49-93ae-6674cd9bc8dd-dev.lovable.app${logoAsset.url}`;
 
 function Wordmark() {
+  const { content } = useSiteContent();
+  const c = content.contact_info;
+
   return (
-    <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={`${org.shortName} — home`}>
+    <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={`${c.shortName} — home`}>
       <img
         src={logoUrl}
-        alt={`${org.shortName} logo`}
+        alt={`${c.shortName} logo`}
         width={40}
         height={40}
         className="size-12 shrink-0 rounded-sm object-contain sm:size-16"
@@ -34,13 +38,13 @@ function Wordmark() {
 
       <span className="min-w-0 leading-tight">
         <span className="block font-display text-base font-semibold text-foreground sm:text-xl">
-          {org.shortName}
+          {c.shortName}
         </span>
         <span className="mt-0.5 block text-[0.7rem] font-medium text-foreground/80 sm:text-xs">
           ({org.descriptor})
         </span>
         <span className="mt-1 block text-xs font-semibold text-primary sm:text-sm">
-          {org.headerTagline}
+          {c.headerTagline}
         </span>
         <span className="mt-1 block text-[0.68rem] leading-snug text-muted-foreground sm:text-[0.7rem]">
           Registered with {org.registeredWith}
@@ -52,6 +56,9 @@ function Wordmark() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { content, primaryPhone, primaryPhoneHref } = useSiteContent();
+  const c = content.contact_info;
+  const headerEmails = c.headerEmails.length > 0 ? c.headerEmails : c.emails.slice(0, 2);
 
   return (
     <header className="relative z-50 border-b border-border bg-background">
@@ -66,21 +73,21 @@ export function Header() {
           <div className="flex min-w-0 items-start gap-2">
             <MapPin aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-gold" />
             <span>
-              {org.address.line1}, {org.address.line2}, {org.address.region} – {org.address.postalCode}
+              {c.addressLine1}, {c.addressLine2}, {c.region} – {c.postalCode}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <ShieldCheck aria-hidden="true" className="size-3.5 text-gold" />
-              Society Reg No: {org.societyRegistration}
+              Society Reg No: {c.societyRegistration}
             </span>
-            <a className="inline-flex items-center gap-1.5 hover:underline" href={`tel:${org.headerPhone.replace(/\s/g, "")}`}>
+            <a className="inline-flex items-center gap-1.5 hover:underline" href={primaryPhoneHref}>
               <Phone aria-hidden="true" className="size-3.5 text-gold" />
-              {org.headerPhone}
+              {primaryPhone}
             </a>
             <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
               <Mail aria-hidden="true" className="size-3.5 text-gold" />
-              {org.headerEmails.map((email) => (
+              {headerEmails.map((email) => (
                 <a key={email} href={`mailto:${email}`} className="hover:underline">
                   {email}
                 </a>

@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, MessageCircle, Phone } from "lucide-react";
-import { csrWhatsappMessage, primaryPhoneHref, whatsappLink } from "@/content/site";
+import { csrWhatsappMessage } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { track } from "@/lib/analytics";
 
 export function MobileCtaBar() {
+  const { primaryPhoneHref, whatsappUrl } = useSiteContent();
   const base =
     "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold tracking-wide";
 
@@ -15,7 +17,7 @@ export function MobileCtaBar() {
           Give
         </Link>
         <a
-          href={whatsappLink(csrWhatsappMessage)}
+          href={whatsappUrl(csrWhatsappMessage)}
           target="_blank"
           rel="noreferrer noopener"
           className={`${base} text-leaf`}

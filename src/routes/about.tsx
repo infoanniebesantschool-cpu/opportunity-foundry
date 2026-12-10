@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { approach, images, org, staffRoles, timeline } from "@/content/site";
+import { approach, org, staffRoles, timeline } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "About Us | Dr. Annie Besant Special School, Narmadapuram";
 const description =
@@ -31,13 +32,16 @@ const values = [
 ];
 
 function About() {
+  const { content, campusImage } = useSiteContent();
+  const { about, contact_info } = content;
+
   return (
     <>
       <PageHero
         breadcrumbs={[{ label: "About" }]}
-        eyebrow="About us"
-        title="Four decades of education, two decades of inclusion."
-        lead={org.summary}
+        eyebrow={about.eyebrow}
+        title={about.title}
+        lead={about.lead}
       >
         <Button asChild size="lg">
           <Link to="/what-we-do">See what we do</Link>
@@ -50,44 +54,18 @@ function About() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
-            <SectionHeading eyebrow="Our story" title="It began with a school, and a challenge nobody expected." />
+            <SectionHeading eyebrow={about.storyEyebrow} title={about.storyTitle} />
             <div className="mt-8 space-y-5 prose-body">
-              <p>
-                The institution's journey began with Pritish Chandra Dutta — known locally as a father to the poor and a
-                freedom fighter — and his wife, the social worker Smt. Arti Dutta. Together they founded Dr. Annie Besant
-                Hr. Sec. School in 1985, named for Annie Besant, who though foreign-born devoted herself to Indian
-                society.
-              </p>
-              <p>
-                The school was started to educate children from middle-class families. Seeing the children's interest in
-                music and dance, the Dr. Annie Besant Sangeet Academy followed in 2000, affiliated to Prayag Sangeet
-                Samiti, Allahabad. Cultural programmes since then have given students a stage and a live audience.
-              </p>
-              <p>
-                Then some children with significant intellectual disabilities came to the school to study. The
-                institution treated it as a challenge rather than a problem, and in 2002 began a new journey for the
-                welfare of children with intellectual disabilities. Finding those children in the surrounding society
-                turned out to be the hardest part.
-              </p>
-              <p>
-                From 2001, door-to-door surveys began in interior villages — and they have continued every year since. In
-                2003 the organisation received affiliation from the Department of Social Justice and was registered as a
-                special school. The first learners were Ruchita Bareley, Roshni Sharma, Priyanka Parey and Sheelu
-                Sarathe; their parents, as the organisation puts it, jolted a society that had been taught to hide
-                disability.
-              </p>
-              <p>
-                The purpose has not changed since: to help learners become self-dependent, to bring them into the
-                mainstream of social life, and to provide rehabilitation — work the organisation describes as going on
-                round the clock.
-              </p>
+              {about.storyParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
             </div>
           </div>
 
           <div className="space-y-8">
             <img
-              src={images.campus}
-              alt="The organisation's campus building with a ramped, accessible entrance and courtyard"
+              src={campusImage}
+              alt={about.campusImageAlt}
               loading="lazy"
               width={1600}
               height={900}
@@ -95,20 +73,11 @@ function About() {
             />
             <div className="rounded-lg border border-border bg-card p-7">
               <h2 className="font-display text-xl text-foreground">Mission</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                The all-round development and rehabilitation of children and young people with intellectual and
-                developmental disabilities — through education, skill training and awareness — so that they can join the
-                mainstream of society.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{about.mission}</p>
               <h2 className="mt-7 font-display text-xl text-foreground">Vision</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                A community in which every individual with an intellectual disability is identified early, taught well,
-                skilled for work, and included as a contributor.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{about.vision}</p>
               <h2 className="mt-7 font-display text-xl text-foreground">Philosophy</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Begin with what a person can do. Build from there — patiently, with the family alongside.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{about.philosophy}</p>
             </div>
           </div>
         </div>
@@ -188,7 +157,7 @@ function About() {
             <dl className="mt-6 space-y-4 text-sm">
               <div>
                 <dt className="font-semibold text-foreground">Registered name</dt>
-                <dd className="mt-1 text-muted-foreground">{org.legalName}</dd>
+                <dd className="mt-1 text-muted-foreground">{contact_info.legalName}</dd>
               </div>
               <div>
                 <dt className="font-semibold text-foreground">Registered with</dt>
@@ -201,7 +170,7 @@ function About() {
               <div>
                 <dt className="font-semibold text-foreground">Address</dt>
                 <dd className="mt-1 text-muted-foreground">
-                  {org.address.line1}, {org.address.line2}, {org.address.region} – {org.address.postalCode}
+                  {contact_info.addressLine1}, {contact_info.addressLine2}, {contact_info.region} – {contact_info.postalCode}
                 </dd>
               </div>
             </dl>

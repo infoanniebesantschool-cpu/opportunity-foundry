@@ -1,13 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Building2, HandCoins, HandHeart, HeartHandshake, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading, StatCard } from "@/components/site/primitives";
 import { CampaignCard, ProgramCard, StoryCard } from "@/components/site/cards";
 import { LatestUpdatesSection } from "@/components/site/LatestUpdatesSection";
-import { approach, campaigns, facts, images, org, pillars, stories } from "@/content/site";
+import { approach, campaigns, org, pillars, stories } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { getPublishedJournalEntries } from "@/lib/cms";
-import { getPage } from "@/lib/cms";
 import { track } from "@/lib/analytics";
 
 const title = "Dr. Annie Besant Special School | Special Education & Skill Development, Narmadapuram";
@@ -65,11 +64,8 @@ const ways = [
 
 function Home() {
   const { latestEntries } = Route.useLoaderData();
-  const { data: homePage } = useQuery({
-    queryKey: ["cms-page", "home"],
-    queryFn: () => getPage("home"),
-    staleTime: 30_000,
-  });
+  const { content, heroImage, whoWeSupportImage } = useSiteContent();
+  const { hero, stats } = content;
   const featured = campaigns[0];
 
   return (
@@ -79,14 +75,13 @@ function Home() {
         <div className="container-page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
             <p className="eyebrow text-gold">
-              {homePage?.hero_eyebrow || "Narmadapuram, Madhya Pradesh · Since 2002"}
+              {hero.eyebrow}
             </p>
             <h1 className="mt-5 text-balance font-display text-4xl leading-[1.08] md:text-6xl">
-              {homePage?.hero_title || "Creating opportunities to learn, work and live with dignity."}
+              {hero.title}
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-foreground/80">
-              {homePage?.hero_lead ||
-                "Dr. Annie Besant Special School supports children and young people with intellectual disabilities through special education, residential care, rehabilitation and real vocational skills — the kind that lead to work, income and a place in community life."}
+              {hero.lead}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="secondary">
@@ -116,17 +111,18 @@ function Home() {
 
           <div className="relative">
             <img
-              src={images.heroHandloom}
-              alt="Hands weaving strips of recycled sari fabric into a colourful rug on a wooden handloom"
+              src={heroImage}
+              alt={hero.imageAlt}
               width={1600}
               height={1104}
               fetchPriority="high"
               className="aspect-[4/3] w-full rounded-lg object-cover shadow-lift"
             />
-            <div className="mt-4 rounded-md border border-ink-foreground/15 bg-ink-foreground/5 px-4 py-3 text-sm text-ink-foreground/75">
-              Our handloom project turns discarded cloth into bedsheets, mats and covers that people buy — training that
-              becomes earning.
-            </div>
+            {hero.imageCaption ? (
+              <div className="mt-4 rounded-md border border-ink-foreground/15 bg-ink-foreground/5 px-4 py-3 text-sm text-ink-foreground/75">
+                {hero.imageCaption}
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -135,21 +131,14 @@ function Home() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <SectionHeading
-            eyebrow="Who we are"
-            title="A registered institution, not a campaign."
-            lead={org.summary}
+            eyebrow={hero.whoWeAreEyebrow}
+            title={hero.whoWeAreTitle}
+            lead={hero.whoWeAreLead}
           />
           <div className="space-y-5 prose-body">
-            <p>
-              The organisation's roots go back to 1985. In 2002 it began a new journey for children with intellectual
-              disabilities, and in 2003 was registered with the Department of Social Justice, Government of Madhya
-              Pradesh.
-            </p>
-            <p>
-              Since 2001 the team has carried out door-to-door surveys in interior villages every year, because many
-              families were never told that education was an option. The special school and the residential facility are
-              partially funded by the state government; the rest is met by donors.
-            </p>
+            {hero.whoWeAreParagraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
             <Link to="/about" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
               Read our full story
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -158,8 +147,8 @@ function Home() {
         </div>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map((f) => (
-            <StatCard key={f.label} value={f.value} label={f.label} />
+          {stats.items.map((f, idx) => (
+            <StatCard key={`${f.label}-${idx}`} value={f.value} label={f.label} />
           ))}
         </div>
       </Section>
@@ -187,8 +176,8 @@ function Home() {
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <img
-            src={images.classroom}
-            alt="A special-education classroom with low tables, picture cards, wooden blocks and an abacus"
+            src={whoWeSupportImage}
+            alt={hero.whoWeSupportImageAlt}
             loading="lazy"
             width={1200}
             height={900}
@@ -196,27 +185,23 @@ function Home() {
           />
           <div>
             <SectionHeading
-              eyebrow="Who we support"
-              title="Supporting every individual's potential."
-              lead="Children and young people with intellectual and developmental disabilities, primarily from lower-income families and weaker sections of society in and around Narmadapuram."
+              eyebrow={hero.whoWeSupportEyebrow}
+              title={hero.whoWeSupportTitle}
+              lead={hero.whoWeSupportLead}
             />
             <ul className="mt-8 space-y-4">
-              {[
-                "A sanctioned intake of 75 learners — 50 day scholars and 25 residential places.",
-                "Most day scholars travel from nearby villages in a modified van run by the school.",
-                "Families are involved throughout: health evaluation, awareness camps and Niramaya insurance support.",
-                "Learners with and without disabilities study together at the Sangeet Academy.",
-              ].map((t) => (
-                <li key={t} className="flex gap-3 text-[0.975rem] leading-relaxed text-muted-foreground">
+              {hero.whoWeSupportBullets.map((t, idx) => (
+                <li key={idx} className="flex gap-3 text-[0.975rem] leading-relaxed text-muted-foreground">
                   <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
                   {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 border-l-2 border-gold pl-5 font-display text-lg italic leading-relaxed text-foreground">
-              Every individual is different. Our approach begins with understanding each person's abilities, needs and
-              potential.
-            </p>
+            {hero.whoWeSupportQuote ? (
+              <p className="mt-8 border-l-2 border-gold pl-5 font-display text-lg italic leading-relaxed text-foreground">
+                {hero.whoWeSupportQuote}
+              </p>
+            ) : null}
           </div>
         </div>
       </Section>
@@ -342,11 +327,10 @@ function Home() {
         <div className="container-page max-w-3xl text-center">
           <HeartHandshake aria-hidden="true" className="mx-auto size-9 text-gold" />
           <h2 className="mt-6 text-balance font-display text-3xl leading-tight md:text-[2.6rem]">
-            There is ability here. Support helps create the conditions in which it grows.
+            {hero.closingCtaTitle}
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-pretty leading-relaxed text-ink-foreground/75">
-            Your contribution goes towards teaching, care, vocational materials and the transport that gets learners
-            through the gate each morning.
+            {hero.closingCtaDescription}
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Button

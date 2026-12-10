@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { donationAmounts, needs, org } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { DonationTabs } from "@/components/site/DonationTabs";
 import { ReceiptForm } from "@/components/site/ReceiptForm";
 import { track } from "@/lib/analytics";
@@ -35,6 +36,8 @@ export const Route = createFileRoute("/donate/")({
 function Donate() {
   const search = Route.useSearch();
   const navigate = useNavigate();
+  const { content } = useSiteContent();
+  const { donate_details } = content;
 
   const [frequency, setFrequency] = useState<"one-time" | "monthly">("one-time");
   const [amount, setAmount] = useState<number | null>(1000);
@@ -61,9 +64,9 @@ function Donate() {
     <>
       <PageHero
         breadcrumbs={[{ label: "Donate" }]}
-        eyebrow="Give with purpose"
-        title="Help create opportunities, skills and independence."
-        lead="Your contribution supports special education, residential care, rehabilitation and the vocational workshop where training turns into earning."
+        eyebrow={donate_details.heroEyebrow}
+        title={donate_details.heroTitle}
+        lead={donate_details.heroLead}
       />
 
       <Section>

@@ -22,6 +22,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import { blogArchive } from "@/content/blog-archive";
 import { formatBlogDate, slugify, type PostType } from "@/lib/blog-types";
 import { mediaUrl } from "@/lib/cms";
 
@@ -87,6 +88,15 @@ async function uploadPostCoverImage(file: File, type: PostType): Promise<string>
   const folder = type === "blog" ? "blog" : "news";
   const path = `${folder}/${crypto.randomUUID()}-${safeName}`;
 
+  const { error: siteAssetsError } = await supabase.storage
+    .from("site-assets")
+    .upload(path, file, { upsert: false });
+
+  if (!siteAssetsError) {
+    const { data } = supabase.storage.from("site-assets").getPublicUrl(path);
+    return data.publicUrl;
+  }
+
   const { error: publicBucketError } = await supabase.storage
     .from("post-images")
     .upload(path, file, { upsert: false });
@@ -96,7 +106,7 @@ async function uploadPostCoverImage(file: File, type: PostType): Promise<string>
     return data.publicUrl;
   }
 
-  // Fallback to existing `cms-media` bucket if `post-images` migration has not been run yet.
+  // Fallback to existing `cms-media` bucket if neither `site-assets` nor `post-images` exists yet.
   const fallbackPath = `${type === "blog" ? "cms_blog_posts" : "cms_news"}/${crypto.randomUUID()}-${safeName}`;
   const { error: fallbackError } = await supabase.storage
     .from("cms-media")
@@ -113,6 +123,7 @@ export function BlogNewsManager() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [importingArchive, setImportingArchive] = useState(false);
 
   const [typeFilter, setTypeFilter] = useState<"all" | PostType>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
@@ -339,6 +350,33 @@ export function BlogNewsManager() {
     await load();
   };
 
+  const handleImportArchive = async () => {
+    setImportingArchive(true);
+    try {
+      const payload = blogArchive.map((post) => ({
+        slug: post.slug,
+        title: post.title,
+        published_at: post.published,
+        category: post.category,
+        excerpt: post.excerpt,
+        body: post.body,
+        image_url: post.image,
+        image_alt: post.imageAlt,
+        published: true,
+      }));
+      const { error } = await supabase
+        .from("cms_blog_posts")
+        .upsert(payload, { onConflict: "slug", ignoreDuplicates: true });
+      if (error) throw error;
+      toast.success(`Imported ${payload.length} archived Blogspot posts into CMS.`);
+      await load();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not import archive posts.");
+    } finally {
+      setImportingArchive(false);
+    }
+  };
+
   const previewUrl = draft ? mediaUrl(draft.image_url) : null;
   const previewBlocks = draft ? parseBodyBlocks(draft.bodyText) : [];
 
@@ -353,6 +391,18 @@ export function BlogNewsManager() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            disabled={importingArchive}
+            onClick={() => void handleImportArchive()}
+          >
+            {importingArchive ? (
+              <Loader2 aria-hidden="true" className="animate-spin" />
+            ) : (
+              <RefreshCw aria-hidden="true" />
+            )}
+            Import 61 Blogspot Posts
+          </Button>
           <Button variant="outline" onClick={() => openNewEditor("news")}>
             <Newspaper aria-hidden="true" />
             New News Snippet

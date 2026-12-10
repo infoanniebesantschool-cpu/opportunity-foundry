@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   type ErrorComponentProps,
+  useNavigate,
   useRouter,
   HeadContent,
   Scripts,
@@ -19,6 +20,8 @@ import { DonationModal } from "@/components/site/DonationModal";
 import { Toaster } from "@/components/ui/sonner";
 import { org } from "@/content/site";
 import { useCartSync } from "@/hooks/useCartSync";
+import { SiteContentProvider } from "@/hooks/useSiteContent";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -155,19 +158,37 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const navigate = useNavigate();
   useCartSync();
+
+  useEffect(() => {
+    const isRecoveryHash =
+      typeof window !== "undefined" && window.location.hash.includes("type=recovery");
+    if (isRecoveryHash && window.location.pathname !== "/admin/reset") {
+      void navigate({ to: "/admin/reset", replace: true });
+    }
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY" && window.location.pathname !== "/admin/reset") {
+        void navigate({ to: "/admin/reset", replace: true });
+      }
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [navigate]);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Header />
-      <main id="main">
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-      </main>
-      <Footer />
-      <MobileCtaBar />
-      <DonationModal />
-      <Toaster />
+      <SiteContentProvider>
+        <Header />
+        <main id="main">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        <Footer />
+        <MobileCtaBar />
+        <DonationModal />
+        <Toaster />
+      </SiteContentProvider>
     </QueryClientProvider>
   );
 }

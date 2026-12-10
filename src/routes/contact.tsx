@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { mapsEmbed, mapsLink, org, whatsappLink } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { track } from "@/lib/analytics";
 
 const title = "Contact | Visit, call or write to Dr. Annie Besant Special School";
@@ -26,17 +26,20 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
+  const { content, primaryPhone, primaryPhoneHref, mapsEmbedUrl, mapsLinkUrl, whatsappUrl } = useSiteContent();
+  const c = content.contact_info;
+
   return (
     <>
       <PageHero
         breadcrumbs={[{ label: "Contact" }]}
-        eyebrow="Contact"
-        title="Talk to the people who run the school."
-        lead="Families, donors, partners and volunteers all reach the same office. Call, message on WhatsApp, write, or simply come and see the campus."
+        eyebrow={c.heroEyebrow}
+        title={c.heroTitle}
+        lead={c.heroLead}
       >
         <Button asChild size="lg">
           <a
-            href={whatsappLink()}
+            href={whatsappUrl()}
             target="_blank"
             rel="noreferrer noopener"
             onClick={() => track("whatsapp_click", { source: "contact_hero" })}
@@ -47,11 +50,11 @@ function Contact() {
         </Button>
         <Button asChild variant="outline" size="lg">
           <a
-            href={`tel:${org.phones[0]?.replace(/\s/g, "")}`}
+            href={primaryPhoneHref}
             onClick={() => track("phone_click", { source: "contact_hero" })}
           >
             <Phone aria-hidden="true" />
-            {org.phones[0]}
+            {primaryPhone}
           </a>
         </Button>
       </PageHero>
@@ -62,7 +65,7 @@ function Contact() {
             <Phone aria-hidden="true" className="size-5 text-primary" />
             <h2 className="mt-4 font-display text-lg text-foreground">Phone</h2>
             <ul className="mt-3 space-y-1.5 text-sm">
-              {org.phones.map((p) => (
+              {c.phones.map((p) => (
                 <li key={p}>
                   <a
                     href={`tel:${p.replace(/\s/g, "")}`}
@@ -75,7 +78,7 @@ function Contact() {
               ))}
             </ul>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              For Niramaya insurance assistance: {org.niramayaPhone}
+              For Niramaya insurance assistance: {c.niramayaPhone}
             </p>
           </div>
 
@@ -83,7 +86,7 @@ function Contact() {
             <Mail aria-hidden="true" className="size-5 text-primary" />
             <h2 className="mt-4 font-display text-lg text-foreground">Email</h2>
             <ul className="mt-3 space-y-1.5 text-sm">
-              {org.emails.map((e) => (
+              {c.emails.map((e) => (
                 <li key={e}>
                   <a href={`mailto:${e}`} className="break-all font-medium text-primary hover:underline">
                     {e}
@@ -97,22 +100,22 @@ function Contact() {
             <MapPin aria-hidden="true" className="size-5 text-primary" />
             <h2 className="mt-4 font-display text-lg text-foreground">Campus</h2>
             <address className="mt-3 text-sm not-italic leading-relaxed text-muted-foreground">
-              {org.address.line1}
+              {c.addressLine1}
               <br />
-              {org.address.line2}
+              {c.addressLine2}
               <br />
-              {org.address.region} – {org.address.postalCode}, {org.address.country}
+              {c.region} – {c.postalCode}, {c.country}
             </address>
             <a
-              href={mapsLink}
+              href={mapsLinkUrl}
               target="_blank"
               rel="noreferrer noopener"
               className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
             >
               Open in Google Maps
             </a>
-            {org.hours ? (
-              <p className="mt-3 text-sm text-muted-foreground">{org.hours}</p>
+            {c.hours ? (
+              <p className="mt-3 text-sm text-muted-foreground">{c.hours}</p>
             ) : (
               <p className="mt-3 text-xs text-muted-foreground">
                 Office hours have not been published — please call before visiting.
@@ -141,7 +144,7 @@ function Contact() {
               <div className="overflow-hidden rounded-lg border border-border">
                 <iframe
                   title="Map showing the location of Dr. Annie Besant Special School in Narmadapuram"
-                  src={mapsEmbed}
+                  src={mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="h-72 w-full border-0"
@@ -155,7 +158,7 @@ function Contact() {
               event="contact_submit"
               submitLabel="Send message"
               successTitle="Thank you — your message has been noted."
-              successBody={`For anything urgent, please call ${org.phones[0]} or message the office on WhatsApp.`}
+              successBody={`For anything urgent, please call ${primaryPhone} or message the office on WhatsApp.`}
               fields={[
                 { name: "name", label: "Your name", required: true, maxLength: 100 },
                 { name: "email", label: "Email", type: "email" },

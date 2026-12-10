@@ -25,6 +25,8 @@ import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminResetRouteImport } from './routes/admin.reset'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -121,6 +123,16 @@ const WhatWeDoRoute = WhatWeDoRouteImport.update({
   path: '/what-we-do',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminResetRoute = AdminResetRouteImport.update({
   id: '/reset',
   path: '/reset',
@@ -214,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/login': typeof AdminLoginRoute
   '/admin/reset': typeof AdminResetRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/campaign/$slug': typeof CampaignSlugRoute
@@ -222,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
@@ -233,7 +247,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRouteWithChildren
   '/campaigns': typeof CampaignsRoute
   '/contact': typeof ContactRoute
   '/csr': typeof CsrRoute
@@ -247,6 +260,7 @@ export interface FileRoutesByTo {
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/login': typeof AdminLoginRoute
   '/admin/reset': typeof AdminResetRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/campaign/$slug': typeof CampaignSlugRoute
@@ -255,6 +269,7 @@ export interface FileRoutesByTo {
   '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
   '/donate': typeof DonateIndexRoute
   '/news': typeof NewsIndexRoute
@@ -281,6 +296,7 @@ export interface FileRoutesById {
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/login': typeof AdminLoginRoute
   '/admin/reset': typeof AdminResetRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/campaign/$slug': typeof CampaignSlugRoute
@@ -289,6 +305,7 @@ export interface FileRoutesById {
   '/product/$handle': typeof ProductHandleRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/donate/': typeof DonateIndexRoute
   '/news/': typeof NewsIndexRoute
@@ -316,6 +333,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
+    | '/admin/login'
     | '/admin/reset'
     | '/blog/$slug'
     | '/campaign/$slug'
@@ -324,6 +342,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/admin/'
     | '/blog/'
     | '/donate/'
     | '/news/'
@@ -335,7 +354,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/admin'
     | '/campaigns'
     | '/contact'
     | '/csr'
@@ -349,6 +367,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
+    | '/admin/login'
     | '/admin/reset'
     | '/blog/$slug'
     | '/campaign/$slug'
@@ -357,6 +376,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/admin'
     | '/blog'
     | '/donate'
     | '/news'
@@ -382,6 +402,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
+    | '/admin/login'
     | '/admin/reset'
     | '/blog/$slug'
     | '/campaign/$slug'
@@ -390,6 +411,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/programs/$slug'
     | '/stories/$slug'
+    | '/admin/'
     | '/blog/'
     | '/donate/'
     | '/news/'
@@ -546,6 +568,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatWeDoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/reset': {
       id: '/admin/reset'
       path: '/reset'
@@ -655,11 +691,15 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminLoginRoute: typeof AdminLoginRoute
   AdminResetRoute: typeof AdminResetRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminLoginRoute: AdminLoginRoute,
   AdminResetRoute: AdminResetRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)

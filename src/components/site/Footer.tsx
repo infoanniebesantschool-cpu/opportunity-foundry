@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { org } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const columns = [
   {
@@ -37,40 +37,46 @@ const columns = [
 ] as const;
 
 export function Footer() {
+  const { content } = useSiteContent();
+  const c = content.contact_info;
+  const primaryEmail = c.emails[1] ?? c.emails[0] ?? "";
+
   return (
     <footer className="mt-24 bg-ink text-ink-foreground">
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
-          <p className="font-display text-xl font-semibold">{org.name}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-foreground/70">{org.summary}</p>
+          <p className="font-display text-xl font-semibold">{c.orgName}</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-foreground/70">{c.summary}</p>
 
           <address className="mt-6 space-y-3 text-sm not-italic text-ink-foreground/80">
             <p className="flex gap-3">
               <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold" />
               <span>
-                {org.address.line1}
+                {c.addressLine1}
                 <br />
-                {org.address.line2}
+                {c.addressLine2}
                 <br />
-                {org.address.region} – {org.address.postalCode}, {org.address.country}
+                {c.region} – {c.postalCode}, {c.country}
               </span>
             </p>
             <p className="flex gap-3">
               <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold" />
               <span className="flex flex-col">
-                {org.phones.slice(0, 2).map((p) => (
+                {c.phones.slice(0, 2).map((p) => (
                   <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="hover:text-gold">
                     {p}
                   </a>
                 ))}
               </span>
             </p>
-            <p className="flex gap-3">
-              <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold" />
-              <a href={`mailto:${org.emails[1]}`} className="break-all hover:text-gold">
-                {org.emails[1]}
-              </a>
-            </p>
+            {primaryEmail ? (
+              <p className="flex gap-3">
+                <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold" />
+                <a href={`mailto:${primaryEmail}`} className="break-all hover:text-gold">
+                  {primaryEmail}
+                </a>
+              </p>
+            ) : null}
           </address>
         </div>
 
@@ -93,7 +99,7 @@ export function Footer() {
       <div className="border-t border-ink-foreground/15">
         <div className="container-page flex flex-col gap-3 py-6 text-xs text-ink-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {org.legalName}. A registered non-profit voluntary organisation.
+            © {new Date().getFullYear()} {c.legalName}. A registered non-profit voluntary organisation.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link to="/privacy" className="hover:text-ink-foreground">

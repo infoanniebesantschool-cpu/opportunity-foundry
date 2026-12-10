@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileText, Landmark, ScrollText, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InfoNote, PageHero, Section, SectionHeading, StatCard } from "@/components/site/primitives";
-import { compliance, facts, org, resources, staffRoles } from "@/content/site";
+import { compliance, org, resources, staffRoles } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Transparency & Governance | Dr. Annie Besant Special School";
 const construct = "";
@@ -26,6 +27,9 @@ export const Route = createFileRoute("/transparency")({
 
 function Transparency() {
   void construct;
+  const { content } = useSiteContent();
+  const { donate_details, contact_info, stats } = content;
+
   return (
     <>
       <PageHero
@@ -42,8 +46,8 @@ function Transparency() {
       <Section>
         <SectionHeading eyebrow="At a glance" title="The organisation in numbers" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map((f) => (
-            <StatCard key={f.label} value={f.value} label={f.label} />
+          {stats.items.map((f, idx) => (
+            <StatCard key={`${f.label}-${idx}`} value={f.value} label={f.label} />
           ))}
         </div>
       </Section>
@@ -96,7 +100,7 @@ function Transparency() {
                   <ScrollText aria-hidden="true" className="size-5 text-primary" />
                   Legal name
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{org.legalName}</dd>
+                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{contact_info.legalName}</dd>
               </div>
               {org.credentials.map((c) => (
                 <div key={c.label} className="rounded-lg border border-border bg-card p-6 shadow-soft">
@@ -131,11 +135,11 @@ function Transparency() {
               </h3>
               <dl className="mt-4 space-y-3 text-sm">
                 {[
-                  ["Account name", org.bank.accountName],
-                  ["Bank", org.bank.bankName],
-                  ["Account number", org.bank.accountNumber],
-                  ["IFSC", org.bank.ifsc],
-                  ["Branch", org.bank.branch],
+                  ["Account name", donate_details.accountName],
+                  ["Bank", donate_details.bankName],
+                  ["Account number", donate_details.accountNumber],
+                  ["IFSC", donate_details.ifsc],
+                  ["Branch", donate_details.branch],
                 ].map(([k, v]) => (
                   <div key={k} className="flex flex-col gap-0.5 border-b border-border pb-3 last:border-0 last:pb-0">
                     <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{k}</dt>
