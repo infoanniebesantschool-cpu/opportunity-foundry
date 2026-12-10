@@ -10,6 +10,7 @@ import {
   Loader2,
   LogOut,
   Newspaper,
+  Users,
 } from "lucide-react";
 import { toast } from "sonner";
 import { BlogNewsManager } from "@/components/admin/BlogNewsManager";
@@ -18,6 +19,7 @@ import { DonationSettingsEditor } from "@/components/admin/DonationSettingsEdito
 import { MediaLibrary } from "@/components/admin/MediaLibrary";
 import { PageContentEditor } from "@/components/admin/PageContentEditor";
 import { ReceiptsInbox } from "@/components/admin/ReceiptsInbox";
+import { UserAccessManager } from "@/components/admin/UserAccessManager";
 import { Section } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -93,6 +95,7 @@ function AdminDashboard() {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
   const [canEdit, setCanEdit] = useState<boolean | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
@@ -116,13 +119,17 @@ function AdminDashboard() {
   useEffect(() => {
     if (!session) {
       setCanEdit(null);
+      setIsAdmin(false);
       return;
     }
     void supabase
       .from("user_roles")
       .select("role")
       .eq("user_id", session.user.id)
-      .then(({ data }) => setCanEdit(Boolean(data?.length)));
+      .then(({ data }) => {
+        setCanEdit(Boolean(data?.length));
+        setIsAdmin((data ?? []).some((r) => r.role === "admin"));
+      });
   }, [session]);
 
   const handleSignOut = async () => {
@@ -220,6 +227,10 @@ function AdminDashboard() {
             <Layers aria-hidden="true" className="size-4" />
             Programs &amp; Gallery
           </TabsTrigger>
+          <TabsTrigger value="users" className="gap-1.5">
+            <Users aria-hidden="true" className="size-4" />
+            Users &amp; Access
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="content" className="mt-8">
@@ -263,6 +274,10 @@ function AdminDashboard() {
               <CollectionManager table="cms_gallery" label="Gallery" fields={galleryFields} />
             </TabsContent>
           </Tabs>
+        </TabsContent>
+
+        <TabsContent value="users" className="mt-8">
+          <UserAccessManager currentUserId={session.user.id} isAdmin={isAdmin} />
         </TabsContent>
       </Tabs>
     </Section>
