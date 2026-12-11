@@ -68,7 +68,7 @@ export function Header() {
       >
         Skip to content
       </a>
-      <div className="bg-ink text-ink-foreground">
+      <div className="hidden bg-ink text-ink-foreground md:block">
         <div className="container-page grid gap-2 py-2 text-[0.68rem] leading-snug sm:text-xs lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="flex min-w-0 items-start gap-2">
             <MapPin aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-gold" />
