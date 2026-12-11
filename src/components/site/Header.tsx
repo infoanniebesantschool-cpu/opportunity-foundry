@@ -43,10 +43,10 @@ function Wordmark() {
         <span className="mt-0.5 block text-[0.7rem] font-medium text-foreground/80 sm:text-xs">
           ({org.descriptor})
         </span>
-        <span className="mt-1 block text-xs font-semibold text-primary sm:text-sm">
+        <span className="mt-1 hidden text-xs font-semibold text-primary sm:text-sm md:block">
           {c.headerTagline}
         </span>
-        <span className="mt-1 block text-[0.68rem] leading-snug text-muted-foreground sm:text-[0.7rem]">
+        <span className="mt-1 hidden text-[0.68rem] leading-snug text-muted-foreground sm:text-[0.7rem] md:block">
           Registered with {org.registeredWith}
         </span>
       </span>
