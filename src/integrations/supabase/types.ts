@@ -241,6 +241,64 @@ export type Database = {
         }
         Relationships: []
       }
+      cms_products: {
+        Row: {
+          available_for_sale: boolean
+          category: string
+          created_at: string
+          currency_code: string
+          description: string
+          handle: string
+          id: string
+          images: NonNullable<Json>
+          price: number
+          published: boolean
+          shopify_product_id: string | null
+          sku: string | null
+          sort_order: number
+          title: string
+          updated_at: string
+          variants: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          available_for_sale?: boolean
+          category?: string
+          created_at?: string
+          currency_code?: string
+          description?: string
+          handle: string
+          id?: string
+          images?: NonNullable<Json>
+          price?: number
+          published?: boolean
+          shopify_product_id?: string | null
+          sku?: string | null
+          sort_order?: number
+          title: string
+          updated_at?: string
+          variants?: NonNullable<Json>
+        }
+        Update: {
+          available_for_sale?: boolean
+          category?: string
+          created_at?: string
+          currency_code?: string
+          description?: string
+          handle?: string
+          id?: string
+          images?: NonNullable<Json>
+          price?: number
+          published?: boolean
+          shopify_product_id?: string | null
+          sku?: string | null
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          variants?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       cms_programs: {
         Row: {
           activities: string[]
@@ -379,6 +437,58 @@ export type Database = {
           transaction_date?: string | null
           utr?: string
           website?: string
+        }
+        Relationships: []
+      }
+      donations: {
+        Row: {
+          admin_notes: string | null
+          amount: number
+          created_at: string
+          donor_address: string | null
+          donor_email: string
+          donor_name: string
+          donor_pan: string | null
+          donor_phone: string
+          id: string
+          reference_code: string
+          status: string
+          utr_number: string
+          verified_at: string | null
+          wants_80g: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          amount: number
+          created_at?: string
+          donor_address?: string | null
+          donor_email: string
+          donor_name: string
+          donor_pan?: string | null
+          donor_phone: string
+          id?: string
+          reference_code: string
+          status?: string
+          utr_number: string
+          verified_at?: string | null
+          wants_80g?: boolean
+        }
+        Update: {
+          admin_notes?: string | null
+          amount?: number
+          created_at?: string
+          donor_address?: string | null
+          donor_email?: string
+          donor_name?: string
+          donor_pan?: string | null
+          donor_phone?: string
+          id?: string
+          reference_code?: string
+          status?: string
+          utr_number?: string
+          verified_at?: string | null
+          wants_80g?: boolean
         }
         Relationships: []
       }
