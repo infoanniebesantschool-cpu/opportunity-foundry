@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { mediaUrl } from "@/lib/cms";
+import { PrivateCmsMediaPreview } from "@/components/admin/PrivateCmsMediaPreview";
 
 export type FieldType = "text" | "textarea" | "paragraphs" | "list" | "date" | "number" | "boolean" | "image";
 export type Field = { name: string; label: string; type: FieldType; help?: string };
@@ -130,12 +130,16 @@ export function CollectionManager({
               );
             }
             if (f.type === "image") {
-              const preview = mediaUrl(typeof value === "string" ? value : null);
+              const imagePath = typeof value === "string" ? value : null;
               return (
                 <div key={f.name} className="space-y-2">
                   <Label htmlFor={id}>{f.label}</Label>
-                  {preview ? (
-                    <img src={preview} alt="" className="h-28 w-40 rounded-md object-cover" />
+                  {imagePath ? (
+                    <PrivateCmsMediaPreview
+                      path={imagePath}
+                      alt=""
+                      className="h-28 w-40 rounded-md object-cover"
+                    />
                   ) : (
                     <p className="text-sm text-muted-foreground">No upload yet — the original photo is used.</p>
                   )}

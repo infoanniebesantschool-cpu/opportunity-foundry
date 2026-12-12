@@ -169,12 +169,9 @@ function AdminDashboard() {
       <Section>
         <h1 className="font-display text-3xl text-foreground">You don't have editing access yet</h1>
         <p className="mt-4 max-w-xl text-muted-foreground">
-          Signed in as {session.user.email}. An existing administrator needs to grant this account editing rights in{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">public.user_roles</code>. If this is the first
-          account on the site, click below to claim administrator access.
+          Signed in as {session.user.email}. An existing administrator needs to grant this account editing access.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ClaimAdminButton onDone={() => setCanEdit(true)} />
           <Button variant="outline" onClick={() => void handleSignOut()}>
             <LogOut aria-hidden="true" />
             Sign out
@@ -301,29 +298,5 @@ function AdminDashboard() {
         </TabsContent>
       </Tabs>
     </Section>
-  );
-}
-
-function ClaimAdminButton({ onDone }: { onDone: () => void }) {
-  const [busy, setBusy] = useState(false);
-  return (
-    <Button
-      disabled={busy}
-      onClick={async () => {
-        setBusy(true);
-        const { claimFirstAdmin } = await import("@/lib/cms-admin.functions");
-        try {
-          await claimFirstAdmin();
-          toast.success("You are now an administrator.");
-          onDone();
-        } catch {
-          toast.error("An administrator already exists — ask them to add you.");
-        }
-        setBusy(false);
-      }}
-    >
-      {busy ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-      Claim administrator access
-    </Button>
   );
 }

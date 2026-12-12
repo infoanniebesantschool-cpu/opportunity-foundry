@@ -453,6 +453,7 @@ export type Database = {
           id: string
           reference_code: string
           status: string
+          submitted_by: string | null
           utr_number: string
           verified_at: string | null
           wants_80g: boolean
@@ -470,6 +471,7 @@ export type Database = {
           id?: string
           reference_code: string
           status?: string
+          submitted_by?: string | null
           utr_number: string
           verified_at?: string | null
           wants_80g?: boolean
@@ -486,6 +488,7 @@ export type Database = {
           id?: string
           reference_code?: string
           status?: string
+          submitted_by?: string | null
           utr_number?: string
           verified_at?: string | null
           wants_80g?: boolean

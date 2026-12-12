@@ -19,6 +19,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PrivateCmsMediaPreview } from "@/components/admin/PrivateCmsMediaPreview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,7 +29,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { slugify } from "@/lib/blog-types";
-import { mediaUrl } from "@/lib/cms";
 import { hasConfirmedPrice } from "@/lib/product-pricing";
 import {
   cmsProductToShopProduct,
@@ -953,15 +953,14 @@ export function ShopManager() {
             {draft.images.length > 0 ? (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {draft.images.map((img, idx) => {
-                  const preview = mediaUrl(img.url) ?? img.url;
                   return (
                     <div
                       key={`${img.url}-${idx}`}
                       className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3"
                     >
                       <div className="relative aspect-[4/3] overflow-hidden rounded bg-muted">
-                        <img
-                          src={preview}
+                        <PrivateCmsMediaPreview
+                          path={img.url}
                           alt={img.altText ?? draft.title}
                           className="size-full object-cover"
                         />
@@ -1302,6 +1301,8 @@ export function ShopManager() {
         ) : null}
         {filteredItems.map((item) => {
           const thumb = item.product.node.images.edges[0]?.node.url;
+          const cmsThumb =
+            item.source === "cms" ? parseProductImages(item.cmsRow?.images ?? [])[0]?.url : null;
           const priced = hasConfirmedPrice(item.priceAmount);
           const variantCount = item.product.node.variants.edges.length;
 
@@ -1312,11 +1313,19 @@ export function ShopManager() {
             >
               <div className="flex min-w-0 items-start gap-4">
                 {thumb ? (
-                  <img
-                    src={thumb}
-                    alt={item.product.node.title}
-                    className="size-16 shrink-0 rounded-md border border-border object-cover"
-                  />
+                  item.source === "cms" && cmsThumb ? (
+                    <PrivateCmsMediaPreview
+                      path={cmsThumb}
+                      alt={item.product.node.title}
+                      className="size-16 shrink-0 rounded-md border border-border object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={thumb}
+                      alt={item.product.node.title}
+                      className="size-16 shrink-0 rounded-md border border-border object-cover"
+                    />
+                  )
                 ) : (
                   <div className="flex size-16 shrink-0 items-center justify-center rounded-md border border-dashed border-border bg-muted text-muted-foreground">
                     <ShoppingBag aria-hidden="true" className="size-5" />

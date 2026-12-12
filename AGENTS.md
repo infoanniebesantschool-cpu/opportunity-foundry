@@ -11,3 +11,4 @@
 
 - Keep price eligibility in the shared product-pricing helper and enforce it in catalogue, detail and cart entry points, so unpriced listings cannot be offered as free purchases.
 - Store blog articles in `cms_blog_posts` and serve published posts through the shared CMS layer; staff edits publish immediately because the external journal feed is unavailable.
+- Serve private CMS media publicly only when an exact object path is referenced by published content, preserving published images without exposing drafts.

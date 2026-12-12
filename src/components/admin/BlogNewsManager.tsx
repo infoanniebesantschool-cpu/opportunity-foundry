@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { ArticleContent } from "@/components/site/ArticleContent";
+import { PrivateCmsMediaPreview } from "@/components/admin/PrivateCmsMediaPreview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,7 +25,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { blogArchive } from "@/content/blog-archive";
 import { formatBlogDate, slugify, type PostType } from "@/lib/blog-types";
-import { mediaUrl } from "@/lib/cms";
 
 type ManagedPost = {
   id: string;
@@ -377,7 +377,6 @@ export function BlogNewsManager() {
     }
   };
 
-  const previewUrl = draft ? mediaUrl(draft.image_url) : null;
   const previewBlocks = draft ? parseBodyBlocks(draft.bodyText) : [];
 
   return (
@@ -569,9 +568,9 @@ export function BlogNewsManager() {
 
           <div className="grid gap-4 rounded-lg border border-border bg-muted/20 p-4 md:grid-cols-[200px_1fr] md:items-center">
             <div className="flex flex-col items-center justify-center">
-              {previewUrl ? (
-                <img
-                  src={previewUrl}
+              {draft.image_url ? (
+                <PrivateCmsMediaPreview
+                  path={draft.image_url}
                   alt={draft.image_alt || draft.title}
                   className="aspect-[16/10] w-full rounded-md border border-border object-cover"
                 />
@@ -691,9 +690,9 @@ export function BlogNewsManager() {
                     {draft.excerpt}
                   </p>
                 ) : null}
-                {previewUrl ? (
-                  <img
-                    src={previewUrl}
+                {draft.image_url ? (
+                  <PrivateCmsMediaPreview
+                    path={draft.image_url}
                     alt={draft.image_alt || draft.title}
                     className="mt-5 aspect-[16/9] w-full rounded-md object-cover"
                   />
@@ -785,16 +784,15 @@ export function BlogNewsManager() {
           </li>
         ) : null}
         {filteredItems.map((item) => {
-          const thumb = mediaUrl(item.image_url);
           return (
             <li
               key={`${item.type}-${item.id}`}
               className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex min-w-0 items-start gap-4">
-                {thumb ? (
-                  <img
-                    src={thumb}
+                {item.image_url ? (
+                  <PrivateCmsMediaPreview
+                    path={item.image_url}
                     alt=""
                     className="hidden h-14 w-20 shrink-0 rounded border border-border object-cover sm:block"
                   />

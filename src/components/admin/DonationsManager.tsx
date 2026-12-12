@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { isOwnDonationSubmission, type DonationReviewActor } from "@/lib/donation-review";
 
 type DonationRow = Tables<"donations">;
 type DonationStatus = "pending_verification" | "verified" | "rejected";
@@ -44,6 +45,22 @@ export function DonationsManager() {
   const [query, setQuery] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
+  const [reviewActor, setReviewActor] = useState<DonationReviewActor | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      setReviewActor(
+        data.user
+          ? { id: data.user.id, email: data.user.email ?? null }
+          : null,
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -118,23 +135,35 @@ export function DonationsManager() {
   }, [rows, filter, query]);
 
   async function updateStatus(row: DonationRow, status: DonationStatus) {
+    if (isOwnDonationSubmission(row, reviewActor)) {
+      toast.error("You cannot review your own donation.");
+      return;
+    }
+
     setBusyId(row.id);
     const verifiedAt = status === "verified" ? new Date().toISOString() : null;
     const adminNotes = (notesDraft[row.id] ?? row.admin_notes ?? "").trim() || null;
 
-    const { error } = await supabase
+    const { data: updatedRow, error } = await supabase
       .from("donations")
       .update({
         status,
         verified_at: verifiedAt,
         admin_notes: adminNotes,
       })
-      .eq("id", row.id);
+      .eq("id", row.id)
+      .select("id")
+      .maybeSingle();
 
     setBusyId(null);
 
     if (error) {
       toast.error(error.message);
+      return;
+    }
+
+    if (!updatedRow) {
+      toast.error("This donation was not changed. Refresh the list and check your access.");
       return;
     }
 
@@ -315,6 +344,7 @@ export function DonationsManager() {
         <ul className="space-y-4">
           {filteredRows.map((row) => {
             const isBusy = busyId === row.id;
+            const isOwnSubmission = isOwnDonationSubmission(row, reviewActor);
             const status = row.status as DonationStatus;
 
             return (
@@ -352,11 +382,16 @@ export function DonationsManager() {
 
                   {/* Action buttons */}
                   <div className="flex flex-wrap items-center gap-2">
+                    {isOwnSubmission ? (
+                      <p className="w-full text-xs text-muted-foreground">
+                        You cannot review or edit your own donation submission.
+                      </p>
+                    ) : null}
                     {status !== "verified" ? (
                       <Button
                         type="button"
                         size="sm"
-                        disabled={isBusy}
+                        disabled={isBusy || isOwnSubmission}
                         onClick={() => void updateStatus(row, "verified")}
                       >
                         {isBusy ? (
@@ -374,7 +409,7 @@ export function DonationsManager() {
                         size="sm"
                         variant="outline"
                         className="border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                        disabled={isBusy}
+                        disabled={isBusy || isOwnSubmission}
                         onClick={() => void updateStatus(row, "rejected")}
                       >
                         <XCircle aria-hidden="true" className="size-4" />
@@ -387,7 +422,7 @@ export function DonationsManager() {
                         type="button"
                         size="sm"
                         variant="ghost"
-                        disabled={isBusy}
+                        disabled={isBusy || isOwnSubmission}
                         onClick={() => void updateStatus(row, "pending_verification")}
                       >
                         Reset to Pending
@@ -432,6 +467,7 @@ export function DonationsManager() {
                     className="h-8 max-w-md flex-1 text-xs"
                     placeholder="Optional reconciliation note (saved on Verify / Reject)"
                     value={notesDraft[row.id] ?? ""}
+                    disabled={isOwnSubmission}
                     onChange={(e) =>
                       setNotesDraft((prev) => ({ ...prev, [row.id]: e.target.value }))
                     }
