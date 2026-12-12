@@ -36,6 +36,13 @@
       "when": 1796965078931,
       "tag": "0004_optimize_donations_rls_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797046481107,
+      "tag": "0005_create_site_content",
+      "breakpoints": true
     }
   ]
 }

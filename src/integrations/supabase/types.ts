@@ -492,6 +492,31 @@ export type Database = {
         }
         Relationships: []
       }
+      site_content: {
+        Row: {
+          content: NonNullable<Json>
+          id: string
+          section_key: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          content?: NonNullable<Json>
+          id?: string
+          section_key: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          content?: NonNullable<Json>
+          id?: string
+          section_key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
