@@ -17,6 +17,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileCtaBar } from "@/components/site/MobileCtaBar";
 import { DonationModal } from "@/components/site/DonationModal";
+import { HelpNavigator } from "@/components/site/HelpNavigator";
 import { Toaster } from "@/components/ui/sonner";
 import { org } from "@/content/site";
 import { useCartSync } from "@/hooks/useCartSync";
@@ -187,6 +188,7 @@ function RootComponent() {
         <Footer />
         <MobileCtaBar />
         <DonationModal />
+        <HelpNavigator />
         <Toaster />
       </SiteContentProvider>
     </QueryClientProvider>
