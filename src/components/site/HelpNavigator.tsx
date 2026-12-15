@@ -97,16 +97,16 @@ export function HelpNavigator() {
   };
 
   return (
-    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-[60] lg:bottom-6 lg:right-6">
+    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-[45] lg:bottom-6 lg:right-6">
       <section
         id="school-help-panel"
         role="dialog"
         aria-modal="false"
         aria-labelledby="school-help-title"
         aria-hidden={!isOpen}
-        className={`${isOpen ? "flex" : "hidden"} absolute bottom-[calc(100%+0.75rem)] right-0 max-h-[min(34rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-lift`}
+        className={`${isOpen ? "flex" : "hidden"} absolute bottom-[calc(100%+0.75rem)] right-0 max-h-[min(36.5rem,calc(100dvh-8.5rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-lift`}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-border bg-primary px-4 py-4 text-primary-foreground">
+        <header className="flex items-start justify-between gap-3 border-b border-border bg-primary px-4 py-3.5 text-primary-foreground">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground/75">
               Dr. Annie Besant Special School
@@ -180,7 +180,7 @@ export function HelpNavigator() {
             </div>
           ) : (
             <div>
-              <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
+              <p className="mb-2.5 text-sm leading-relaxed text-muted-foreground">
                 Choose a topic to find the right information or contact the school team.
               </p>
               <div className="space-y-2">

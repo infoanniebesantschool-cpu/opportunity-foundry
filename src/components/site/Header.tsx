@@ -61,7 +61,7 @@ export function Header() {
   const headerEmails = c.headerEmails.length > 0 ? c.headerEmails : c.emails.slice(0, 2);
 
   return (
-    <header className="relative z-50 border-b border-border bg-background">
+    <header className="relative z-30 border-b border-border bg-background">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
