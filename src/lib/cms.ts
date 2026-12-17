@@ -40,7 +40,7 @@ export type CmsPage = {
 
 export const mediaUrl = (path: string | null | undefined) =>
   path
-    ? path.startsWith("http") || path.startsWith("/__l5e/assets-v1/")
+    ? path.startsWith("http") || path.startsWith("/__l5e/assets-v1/") || path.startsWith("/api/public/media/")
       ? path
       : `/api/public/media/${path.replace(/^\/+/, "")}`
     : null;
@@ -117,6 +117,8 @@ export async function getNews(): Promise<NewsItem[]> {
     category: r.category,
     summary: r.summary,
     body: r.body ?? [],
+    image: mediaUrl(r.image_url),
+    imageAlt: r.image_alt,
   }));
 }
 

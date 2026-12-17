@@ -65,6 +65,14 @@ function NewsDetail() {
       />
       <Section>
         <article className="mx-auto max-w-3xl">
+          {item.image ? (
+            <img
+              src={item.image}
+              alt={item.imageAlt || item.title}
+              className="mb-8 aspect-[16/9] w-full rounded-md object-cover shadow-soft"
+              decoding="async"
+            />
+          ) : null}
           <ArticleContent blocks={item.body} />
           <div className="!mt-12 flex flex-wrap gap-3">
             <Button asChild>

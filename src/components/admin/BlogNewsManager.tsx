@@ -25,6 +25,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { blogArchive } from "@/content/blog-archive";
 import { formatBlogDate, slugify, type PostType } from "@/lib/blog-types";
+import { resolveUploadImageContentType, sanitizeMediaFilename } from "@/lib/cms-media-access";
 
 type ManagedPost = {
   id: string;
@@ -84,13 +85,15 @@ function parseBodyBlocks(bodyText: string): string[] {
 }
 
 async function uploadPostCoverImage(file: File, type: PostType): Promise<string> {
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+  const safeName = sanitizeMediaFilename(file.name);
   const folder = type === "blog" ? "blog" : "news";
   const path = `${folder}/${crypto.randomUUID()}-${safeName}`;
+  const contentType = resolveUploadImageContentType(file);
+  const uploadOptions = contentType ? { upsert: false, contentType } : { upsert: false };
 
   const { error: siteAssetsError } = await supabase.storage
     .from("site-assets")
-    .upload(path, file, { upsert: false });
+    .upload(path, file, uploadOptions);
 
   if (!siteAssetsError) {
     const { data } = supabase.storage.from("site-assets").getPublicUrl(path);
@@ -99,7 +102,7 @@ async function uploadPostCoverImage(file: File, type: PostType): Promise<string>
 
   const { error: publicBucketError } = await supabase.storage
     .from("post-images")
-    .upload(path, file, { upsert: false });
+    .upload(path, file, uploadOptions);
 
   if (!publicBucketError) {
     const { data } = supabase.storage.from("post-images").getPublicUrl(path);
@@ -110,7 +113,7 @@ async function uploadPostCoverImage(file: File, type: PostType): Promise<string>
   const fallbackPath = `${type === "blog" ? "cms_blog_posts" : "cms_news"}/${crypto.randomUUID()}-${safeName}`;
   const { error: fallbackError } = await supabase.storage
     .from("cms-media")
-    .upload(fallbackPath, file, { upsert: false });
+    .upload(fallbackPath, file, uploadOptions);
 
   if (fallbackError) {
     throw new Error(fallbackError.message);
@@ -610,7 +613,8 @@ export function BlogNewsManager() {
                 accept="image/*"
                 disabled={uploading}
                 onChange={async (e) => {
-                  const file = e.target.files?.[0];
+                  const inputEl = e.currentTarget;
+                  const file = inputEl.files?.[0];
                   if (!file || !draft) return;
                   setUploading(true);
                   try {
@@ -620,6 +624,7 @@ export function BlogNewsManager() {
                   } catch (err) {
                     toast.error(err instanceof Error ? err.message : "Image upload failed.");
                   } finally {
+                    inputEl.value = "";
                     setUploading(false);
                   }
                 }}

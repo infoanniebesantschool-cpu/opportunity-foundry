@@ -336,6 +336,8 @@ export type NewsItem = {
   category: string;
   summary: string;
   body: string[];
+  image?: string | null;
+  imageAlt?: string;
 };
 
 export const news: NewsItem[] = [

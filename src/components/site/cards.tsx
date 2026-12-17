@@ -66,24 +66,37 @@ export function StoryCard({ story }: { story: Story }) {
 
 export function NewsCard({ item }: { item: NewsItem }) {
   return (
-    <article className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-soft transition-shadow hover:shadow-lift">
-      <div className="flex items-center gap-3">
-        <Badge variant="secondary">{item.category}</Badge>
-        <time dateTime={item.date} className="text-xs text-muted-foreground">
-          {new Date(item.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
-        </time>
+    <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-shadow hover:shadow-lift">
+      {item.image ? (
+        <div className="aspect-[16/10] overflow-hidden bg-muted">
+          <img
+            src={item.image}
+            alt={item.imageAlt || item.title}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover"
+          />
+        </div>
+      ) : null}
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center gap-3">
+          <Badge variant="secondary">{item.category}</Badge>
+          <time dateTime={item.date} className="text-xs text-muted-foreground">
+            {new Date(item.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+          </time>
+        </div>
+        <h3 className="mt-4 font-display text-xl text-foreground">{item.title}</h3>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+        <Link
+          to="/news/$slug"
+          params={{ slug: item.slug }}
+          className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+        >
+          Read more
+          <ArrowRight aria-hidden="true" className="size-4" />
+          <span className="sr-only">: {item.title}</span>
+        </Link>
       </div>
-      <h3 className="mt-4 font-display text-xl text-foreground">{item.title}</h3>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
-      <Link
-        to="/news/$slug"
-        params={{ slug: item.slug }}
-        className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-      >
-        Read more
-        <ArrowRight aria-hidden="true" className="size-4" />
-        <span className="sr-only">: {item.title}</span>
-      </Link>
     </article>
   );
 }
