@@ -207,18 +207,45 @@ export function upgradeBloggerImageUrl(rawUrl: string): string {
   return url;
 }
 
+function isHttpUrl(url: string): boolean {
+  return url.startsWith("http://") || url.startsWith("https://");
+}
+
+function isLikelyImageUrl(url: string): boolean {
+  return (
+    url.includes("blogger.googleusercontent.com") ||
+    url.includes("bp.blogspot.com") ||
+    /\.(?:jpe?g|png|gif|webp|avif|bmp)(?:$|[?#])/i.test(url)
+  );
+}
+
+function getAttr(tag: string, attrName: string): string | null {
+  const match = tag.match(new RegExp(`\\b${attrName}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"));
+  const raw = match?.[1] ?? match?.[2];
+  return raw !== undefined ? decodeHtmlEntities(raw).trim() : null;
+}
+
+function sanitizeImageAlt(alt: string | null | undefined, fallbackTitle: string): string {
+  const cleaned = cleanText(alt ?? "").replace(/[\[\]()\r\n]+/g, " ").trim();
+  if (cleaned) return cleaned;
+  return cleanText(fallbackTitle).replace(/[\[\]()\r\n]+/g, " ").trim();
+}
+
 export function extractBlogspotImage(entry: BlogspotFeedEntry, html: string): string | null {
   const anchorImgMatch = html.match(
-    /<a\b[^>]*href=["'](https?:\/\/[^"']*blogger\.googleusercontent\.com\/[^"']+)["'][^>]*>\s*<img\b/i,
+    /<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>\s*<img\b[^>]*>/i,
   );
   if (anchorImgMatch?.[1]) {
-    return upgradeBloggerImageUrl(decodeHtmlEntities(anchorImgMatch[1]));
+    const href = decodeHtmlEntities(anchorImgMatch[1]).trim();
+    if (isHttpUrl(href) && isLikelyImageUrl(href)) {
+      return upgradeBloggerImageUrl(href);
+    }
   }
 
-  const imgMatch = html.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
-  if (imgMatch?.[1]) {
-    const src = decodeHtmlEntities(imgMatch[1]);
-    if (src.startsWith("http://") || src.startsWith("https://")) {
+  const imgMatch = html.match(/<img\b[^>]*>/i);
+  if (imgMatch?.[0]) {
+    const src = getAttr(imgMatch[0], "src");
+    if (src && isHttpUrl(src)) {
       return upgradeBloggerImageUrl(src);
     }
   }
@@ -232,11 +259,53 @@ export function extractBlogspotImage(entry: BlogspotFeedEntry, html: string): st
   }
 
   const thumbUrl = entry.media$thumbnail?.url;
-  if (thumbUrl && (thumbUrl.startsWith("http://") || thumbUrl.startsWith("https://"))) {
+  if (thumbUrl && isHttpUrl(thumbUrl)) {
     return upgradeBloggerImageUrl(thumbUrl);
   }
 
   return null;
+}
+
+function convertHtmlImagesToMarkdown(
+  html: string,
+  title: string,
+  coverImageUrl: string | null,
+): string {
+  const seenImages = new Set<string>();
+  if (coverImageUrl) {
+    seenImages.add(normalizeUrlForComparison(coverImageUrl));
+  }
+
+  const toMarkdownImage = (rawUrl: string | null, rawAlt: string | null): string => {
+    if (!rawUrl || !isHttpUrl(rawUrl)) return "";
+    const upgraded = upgradeBloggerImageUrl(rawUrl);
+    const normalized = normalizeUrlForComparison(upgraded);
+    if (seenImages.has(normalized)) return "";
+    seenImages.add(normalized);
+    const alt = sanitizeImageAlt(rawAlt, title);
+    return `\n\n![${alt}](${upgraded})\n\n`;
+  };
+
+  // Convert Blogger image-wrapper anchors <a href="full"><img src="thumb"></a> first.
+  let out = html.replace(
+    /<a\b([^>]*)>\s*<img\b([^>]*)>\s*<\/a>/gi,
+    (_, anchorAttrs: string, imgAttrs: string) => {
+      const href = getAttr(`<a ${anchorAttrs}>`, "href");
+      const src = getAttr(`<img ${imgAttrs}>`, "src");
+      const alt = getAttr(`<img ${imgAttrs}>`, "alt");
+      const chosen = href && isHttpUrl(href) && isLikelyImageUrl(href) ? href : src;
+      return toMarkdownImage(chosen, alt);
+    },
+  );
+
+  // Convert any remaining standalone <img> tags.
+  out = out.replace(/<img\b([^>]*)>/gi, (_, imgAttrs: string) => {
+    const src = getAttr(`<img ${imgAttrs}>`, "src");
+    const alt = getAttr(`<img ${imgAttrs}>`, "alt");
+    return toMarkdownImage(src, alt);
+  });
+
+  return out;
 }
 
 function inlineHtmlToMarkdown(html: string): string {
@@ -247,9 +316,6 @@ function inlineHtmlToMarkdown(html: string): string {
     /<iframe\b[^>]*src=["']https?:\/\/(?:www\.)?youtube\.com\/embed\/([A-Za-z0-9_-]{6,})[^"']*["'][^>]*>[\s\S]*?<\/iframe>/gi,
     (_, id: string) => `\n\nWatch video: [YouTube Video](https://www.youtube.com/watch?v=${id})\n\n`,
   );
-
-  // Drop image tags and empty wrapper anchors around images.
-  out = out.replace(/<img\b[^>]*>/gi, "");
 
   out = out.replace(
     /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
@@ -283,8 +349,11 @@ export function htmlToArticleBlocks(
   html: string,
   title: string,
   alternateUrl: string | null,
+  coverImageUrl: string | null = null,
 ): string[] {
   let working = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "");
+
+  working = convertHtmlImagesToMarkdown(working, title, coverImageUrl);
 
   working = working.replace(
     /<iframe\b[^>]*src=["']https?:\/\/(?:www\.)?youtube\.com\/embed\/([A-Za-z0-9_-]{6,})[^"']*["'][^>]*>[\s\S]*?<\/iframe>/gi,
@@ -347,6 +416,7 @@ function buildExcerpt(blocks: string[], title: string): string {
   const plain = blocks
     .map((b) =>
       b
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
         .replace(/^#{1,3}\s+/gm, "")
         .replace(/^>\s+/gm, "")
         .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
@@ -500,7 +570,7 @@ export function extractNewBlogspotPosts(
       rawCategories.find((c) => !/^\d{4}$/.test(c)) ?? rawCategories[0] ?? "Journal";
 
     const imageUrl = extractBlogspotImage(entry, html);
-    const body = htmlToArticleBlocks(html, title, alternateUrl);
+    const body = htmlToArticleBlocks(html, title, alternateUrl, imageUrl);
     const excerpt = buildExcerpt(body, title);
 
     converted.push({

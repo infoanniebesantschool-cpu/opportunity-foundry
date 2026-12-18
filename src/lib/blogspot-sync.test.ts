@@ -153,4 +153,44 @@ describe("Blogspot new-post sync", () => {
       "Watch video: [YouTube Video](https://www.youtube.com/watch?v=AbCdEf12345)",
     ]);
   });
+
+  test("preserves all additional images in multi-image Blogspot posts without duplicating the cover image", () => {
+    const feed: BlogspotFeedResponse = {
+      feed: {
+        entry: [
+          {
+            id: { $t: "tag:blogger.com,1999:blog-7777461905177176129.post-123456789012345" },
+            published: { $t: "2026-12-18T12:00:00.000+05:30" },
+            title: { $t: "Exhibition Photo Gallery" },
+            content: {
+              $t: [
+                '<p class="mobile-photo"><a href="https://blogger.googleusercontent.com/img/a/COVER_IMG"><img src="https://blogger.googleusercontent.com/img/a/COVER_IMG=s320" alt="Cover photo" /></a></p>',
+                "<p>Opening ceremony with learners and parents.</p>",
+                '<p class="mobile-photo"><a href="https://blogger.googleusercontent.com/img/a/SECOND_IMG"><img src="https://blogger.googleusercontent.com/img/a/SECOND_IMG=s320" alt="Handloom stall" /></a></p>',
+                '<div class="separator"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/abc/s400/third.jpg" alt="Candle table" /></div>',
+              ].join(""),
+            },
+            link: [
+              {
+                rel: "alternate",
+                href: "https://anniebesantschool.blogspot.com/2026/12/exhibition-gallery.html",
+              },
+            ],
+          },
+        ],
+      },
+    };
+
+    const result = extractNewBlogspotPosts(feed, [], new Set());
+    assert.equal(result.length, 1);
+
+    const post = result[0]!;
+    assert.equal(post.row.image_url, "https://blogger.googleusercontent.com/img/a/COVER_IMG");
+    assert.equal(post.row.excerpt, "Opening ceremony with learners and parents.");
+    assert.deepEqual(post.row.body, [
+      "Opening ceremony with learners and parents.",
+      "![Handloom stall](https://blogger.googleusercontent.com/img/a/SECOND_IMG)",
+      "![Candle table](https://blogger.googleusercontent.com/img/b/R29vZ2xl/abc/s1600/third.jpg)",
+    ]);
+  });
 });

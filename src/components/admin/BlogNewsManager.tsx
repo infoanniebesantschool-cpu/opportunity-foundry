@@ -786,14 +786,14 @@ export function BlogNewsManager() {
               <Textarea
                 id="editor-body"
                 rows={draft.type === "blog" ? 12 : 6}
-                placeholder="Write paragraphs separated by a blank line. Supports ## Headings, > Quotes, - Bullet lists, **bold**, *italic*, and [links](https://...)."
+                placeholder="Write paragraphs separated by a blank line. Supports ## Headings, > Quotes, - Bullet lists, **bold**, *italic*, [links](https://...), and ![alt](image-url)."
                 value={draft.bodyText}
                 onChange={(e) => setDraft((d) => (d ? { ...d, bodyText: e.target.value } : d))}
               />
               <p className="text-xs text-muted-foreground">
                 Separate paragraphs with a blank line. Supports <code>## Heading</code>,{" "}
-                <code>&gt; Quote</code>, <code>- List</code>, <code>**bold**</code>, and{" "}
-                <code>[link](https://...)</code>.
+                <code>&gt; Quote</code>, <code>- List</code>, <code>**bold**</code>,{" "}
+                <code>[link](https://...)</code>, and <code>![alt](https://...)</code>.
               </p>
             </TabsContent>
             <TabsContent value="preview" className="mt-3">
