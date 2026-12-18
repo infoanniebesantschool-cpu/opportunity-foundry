@@ -23,8 +23,17 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 import { blogArchive } from "@/content/blog-archive";
 import { formatBlogDate, slugify, type PostType } from "@/lib/blog-types";
+import {
+  BLOGSPOT_SYNC_SECTION_KEY,
+  extractNewBlogspotPosts,
+  parseBlogspotSyncState,
+  type BlogspotSyncState,
+  type ExistingBlogPostRef,
+} from "@/lib/blogspot-sync";
+import { syncNewBlogspotPostsAdmin } from "@/lib/blogspot-sync.functions";
 import { resolveUploadImageContentType, sanitizeMediaFilename } from "@/lib/cms-media-access";
 
 type ManagedPost = {
@@ -127,6 +136,7 @@ export function BlogNewsManager() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [importingArchive, setImportingArchive] = useState(false);
+  const [syncingNewPosts, setSyncingNewPosts] = useState(false);
 
   const [typeFilter, setTypeFilter] = useState<"all" | PostType>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
@@ -184,9 +194,111 @@ export function BlogNewsManager() {
     setLoading(false);
   }, []);
 
+  const syncNewFromBlogspot = useCallback(
+    async ({ silent = false }: { silent?: boolean } = {}) => {
+      setSyncingNewPosts(true);
+      try {
+        const res = await syncNewBlogspotPostsAdmin();
+
+        if (res.mode === "server") {
+          if (res.result.error) {
+            if (!silent) toast.error(`Blogspot sync failed: ${res.result.error}`);
+            return;
+          }
+          if (res.result.addedCount > 0) {
+            toast.success(
+              `Pulled ${res.result.addedCount} new ${res.result.addedCount === 1 ? "post" : "posts"} from Blogspot.`,
+            );
+            await load();
+          } else if (!silent) {
+            toast.info("Already up to date — no new Blogspot posts found.");
+          }
+          return;
+        }
+
+        // Client fallback when SUPABASE_SERVICE_ROLE_KEY is absent on the server:
+        // uses the signed-in editor session (RLS) to insert only genuinely new posts.
+        const [syncRowRes, existingRowsRes] = await Promise.all([
+          supabase
+            .from("site_content")
+            .select("content")
+            .eq("section_key", BLOGSPOT_SYNC_SECTION_KEY)
+            .maybeSingle(),
+          supabase.from("cms_blog_posts").select("slug,title,published_at,body").limit(2000),
+        ]);
+
+        if (existingRowsRes.error) {
+          throw new Error(existingRowsRes.error.message);
+        }
+
+        const currentState = parseBlogspotSyncState(syncRowRes.data?.content);
+        const existingPosts: ExistingBlogPostRef[] = [
+          ...(existingRowsRes.data ?? []),
+          ...blogArchive.map((post) => ({
+            slug: post.slug,
+            title: post.title,
+            published_at: post.published,
+            body: post.body,
+          })),
+        ];
+
+        const newPosts = extractNewBlogspotPosts(
+          res.feed,
+          existingPosts,
+          new Set(currentState.importedPostIds),
+        );
+
+        if (newPosts.length > 0) {
+          const { error: upsertError } = await supabase
+            .from("cms_blog_posts")
+            .upsert(
+              newPosts.map((p) => p.row),
+              { onConflict: "slug", ignoreDuplicates: true },
+            );
+          if (upsertError) throw new Error(upsertError.message);
+        }
+
+        const nowIso = new Date().toISOString();
+        const nextState: BlogspotSyncState = {
+          lastCheckedAt: nowIso,
+          lastSyncedAt: newPosts.length > 0 ? nowIso : currentState.lastSyncedAt,
+          importedPostIds: Array.from(
+            new Set([...currentState.importedPostIds, ...newPosts.map((p) => p.externalId)]),
+          ),
+          lastImportedCount:
+            newPosts.length > 0 ? newPosts.length : currentState.lastImportedCount,
+        };
+
+        await supabase.from("site_content").upsert(
+          {
+            section_key: BLOGSPOT_SYNC_SECTION_KEY,
+            content: nextState as unknown as NonNullable<Json>,
+          },
+          { onConflict: "section_key" },
+        );
+
+        if (newPosts.length > 0) {
+          toast.success(
+            `Pulled ${newPosts.length} new ${newPosts.length === 1 ? "post" : "posts"} from Blogspot.`,
+          );
+          await load();
+        } else if (!silent) {
+          toast.info("Already up to date — no new Blogspot posts found.");
+        }
+      } catch (err) {
+        if (!silent) {
+          toast.error(err instanceof Error ? err.message : "Could not sync Blogspot feed.");
+        }
+      } finally {
+        setSyncingNewPosts(false);
+      }
+    },
+    [load],
+  );
+
   useEffect(() => {
-    void load();
-  }, [load]);
+    void load().then(() => syncNewFromBlogspot({ silent: true }));
+  }, [load, syncNewFromBlogspot]);
 
   const counts = useMemo(
     () => ({
@@ -393,6 +505,18 @@ export function BlogNewsManager() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            disabled={syncingNewPosts}
+            onClick={() => void syncNewFromBlogspot({ silent: false })}
+          >
+            {syncingNewPosts ? (
+              <Loader2 aria-hidden="true" className="animate-spin" />
+            ) : (
+              <RefreshCw aria-hidden="true" />
+            )}
+            Sync New Blogspot Posts
+          </Button>
           <Button
             variant="outline"
             disabled={importingArchive}

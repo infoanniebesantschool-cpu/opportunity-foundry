@@ -84,9 +84,19 @@ export const Route = createFileRoute("/api/public/media/$")({
         const path = (params as { _splat?: string })._splat ?? "";
         if (!isSafeCmsMediaPath(path)) return new Response("Not found", { status: 404 });
 
-        if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_SERVICE_ROLE_KEY"]) {
+        const supabaseUrl =
+          process.env["SUPABASE_URL"] ||
+          process.env["VITE_SUPABASE_URL"] ||
+          import.meta.env["VITE_SUPABASE_URL"];
+        const serviceRoleKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+
+        if (!supabaseUrl || !serviceRoleKey) {
           console.error("[public-media] Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
           return new Response("Media service unavailable", { status: 503 });
+        }
+
+        if (!process.env["SUPABASE_URL"]) {
+          process.env["SUPABASE_URL"] = supabaseUrl;
         }
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

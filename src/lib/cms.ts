@@ -27,6 +27,7 @@ import {
   type Story,
 } from "@/content/site";
 import type { BlogPost, BlogPostSummary, JournalEntry } from "@/lib/blog-types";
+import { autoSyncNewBlogspotPosts } from "@/lib/blogspot-sync.functions";
 
 export type CmsPage = {
   slug: string;
@@ -190,7 +191,23 @@ function staticNewsToJournalEntry(item: NewsItem): JournalEntry {
   };
 }
 
+function mergeTransientBlogPosts(
+  basePosts: BlogPost[],
+  transientPosts: BlogPost[] | undefined,
+): BlogPost[] {
+  if (!transientPosts?.length) return basePosts;
+  const existingSlugs = new Set(basePosts.map((p) => p.slug));
+  const fresh = transientPosts.filter((p) => !existingSlugs.has(p.slug));
+  if (!fresh.length) return basePosts;
+  return [...fresh, ...basePosts].sort((a, b) =>
+    (b.published || "").localeCompare(a.published || ""),
+  );
+}
+
 export async function getBlogPosts(): Promise<BlogPostSummary[]> {
+  const syncResult = await autoSyncNewBlogspotPosts().catch(() => null);
+  const transient = syncResult?.transientPosts;
+
   try {
     const { data, error } = await supabase
       .from("cms_blog_posts")
@@ -198,15 +215,17 @@ export async function getBlogPosts(): Promise<BlogPostSummary[]> {
       .eq("published", true)
       .order("published_at", { ascending: false });
     if (error) throw error;
-    if (!data?.length) return blogArchive;
-    return data.map(toBlogPost);
+    const base = data?.length ? data.map(toBlogPost) : blogArchive;
+    return mergeTransientBlogPosts(base, transient);
   } catch (err) {
     console.error("[CMS] Failed to fetch cms_blog_posts:", err);
-    return blogArchive;
+    return mergeTransientBlogPosts(blogArchive, transient);
   }
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  const syncResult = await autoSyncNewBlogspotPosts().catch(() => null);
+
   try {
     const { data, error } = await supabase
       .from("cms_blog_posts")
@@ -219,6 +238,8 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   } catch (err) {
     console.error("[CMS] Failed to fetch blog post by slug:", err);
   }
+  const transientMatch = syncResult?.transientPosts.find((p) => p.slug === slug);
+  if (transientMatch) return transientMatch;
   return blogArchive.find((b) => b.slug === slug) ?? null;
 }
 
@@ -228,7 +249,8 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
  * snippets (`cms_news`, falling back to bundled `staticNews`), sorted newest-first.
  */
 export async function getPublishedJournalEntries(): Promise<JournalEntry[]> {
-  const [blogRes, newsRes] = await Promise.allSettled([
+  const [syncRes, blogRes, newsRes] = await Promise.allSettled([
+    autoSyncNewBlogspotPosts(),
     supabase
       .from("cms_blog_posts")
       .select("slug,title,published_at,updated_at,category,excerpt,image_url,image_alt,body")
@@ -241,12 +263,16 @@ export async function getPublishedJournalEntries(): Promise<JournalEntry[]> {
       .order("published_at", { ascending: false }),
   ]);
 
+  const transient =
+    syncRes.status === "fulfilled" ? syncRes.value.transientPosts : undefined;
+
   const cmsBlogRows =
     blogRes.status === "fulfilled" && !blogRes.value.error ? (blogRes.value.data ?? []) : [];
 
-  const blogEntries: JournalEntry[] = (
-    cmsBlogRows.length > 0 ? cmsBlogRows.map(toBlogPost) : blogArchive
-  ).map((post) => ({ ...post, type: "blog" as const }));
+  const baseBlogs = cmsBlogRows.length > 0 ? cmsBlogRows.map(toBlogPost) : blogArchive;
+  const blogEntries: JournalEntry[] = mergeTransientBlogPosts(baseBlogs, transient).map(
+    (post) => ({ ...post, type: "blog" as const }),
+  );
 
   const cmsNewsRows =
     newsRes.status === "fulfilled" && !newsRes.value.error ? (newsRes.value.data ?? []) : [];
