@@ -60,106 +60,128 @@ export async function fetchBlogspotFeed(maxResults = 50): Promise<BlogspotFeedRe
   }
 }
 
+function normalizeEnvValue(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim() || undefined;
+  }
+  return trimmed || undefined;
+}
+
 function getServerSupabaseUrl(): string | undefined {
-  return (
+  return normalizeEnvValue(
     process.env["SUPABASE_URL"] ||
-    process.env["VITE_SUPABASE_URL"] ||
-    import.meta.env["VITE_SUPABASE_URL"]
+      process.env["VITE_SUPABASE_URL"] ||
+      import.meta.env["VITE_SUPABASE_URL"],
   );
+}
+
+async function runTransientFallback(
+  force: boolean,
+  serviceRoleAvailable: boolean,
+  adminError: string | null,
+): Promise<BlogspotSyncResult> {
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+
+  if (!force && nowMs - lastAutoCheckMs < BLOGSPOT_SYNC_COOLDOWN_MS) {
+    return {
+      serviceRoleAvailable,
+      checked: false,
+      addedCount: 0,
+      addedTitles: [],
+      addedSlugs: [],
+      syncState: {
+        lastCheckedAt: lastAutoCheckMs ? new Date(lastAutoCheckMs).toISOString() : null,
+        lastSyncedAt: null,
+        importedPostIds: [],
+        lastImportedCount: 0,
+      },
+      transientPosts: cachedTransientPosts,
+      error: adminError,
+    };
+  }
+
+  try {
+    const [feed, cmsRes] = await Promise.all([
+      fetchBlogspotFeed(50),
+      supabase
+        .from("cms_blog_posts")
+        .select("slug,title,published_at,body")
+        .eq("published", true)
+        .limit(1000),
+    ]);
+
+    const existingPosts: ExistingBlogPostRef[] = [
+      ...(cmsRes.data ?? []),
+      ...archiveAsExistingRefs(),
+    ];
+    const newPosts = extractNewBlogspotPosts(feed, existingPosts, new Set());
+    cachedTransientPosts = newPosts.map((p) => ({
+      slug: p.row.slug,
+      title: p.row.title,
+      published: p.row.published_at,
+      updated: p.updatedAt,
+      category: p.row.category,
+      excerpt: p.row.excerpt,
+      body: p.row.body,
+      image: p.row.image_url,
+      imageAlt: p.row.image_alt,
+    }));
+    lastAutoCheckMs = nowMs;
+
+    return {
+      serviceRoleAvailable,
+      checked: true,
+      addedCount: 0,
+      addedTitles: [],
+      addedSlugs: [],
+      syncState: {
+        lastCheckedAt: nowIso,
+        lastSyncedAt: null,
+        importedPostIds: [],
+        lastImportedCount: 0,
+      },
+      transientPosts: cachedTransientPosts,
+      error: adminError,
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to fetch Blogspot feed.";
+    console.error("[blogspot-sync] Fallback feed fetch failed:", message);
+    return {
+      serviceRoleAvailable,
+      checked: false,
+      addedCount: 0,
+      addedTitles: [],
+      addedSlugs: [],
+      syncState: {
+        lastCheckedAt: null,
+        lastSyncedAt: null,
+        importedPostIds: [],
+        lastImportedCount: 0,
+      },
+      transientPosts: cachedTransientPosts,
+      error: adminError ?? message,
+    };
+  }
 }
 
 async function runSyncWithAdmin(force: boolean): Promise<BlogspotSyncResult> {
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
   const supabaseUrl = getServerSupabaseUrl();
-  const serviceRoleKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+  const serviceRoleKey = normalizeEnvValue(process.env["SUPABASE_SERVICE_ROLE_KEY"]);
 
   if (!supabaseUrl || !serviceRoleKey) {
-    if (!force && nowMs - lastAutoCheckMs < BLOGSPOT_SYNC_COOLDOWN_MS) {
-      return {
-        serviceRoleAvailable: false,
-        checked: false,
-        addedCount: 0,
-        addedTitles: [],
-        addedSlugs: [],
-        syncState: {
-          lastCheckedAt: lastAutoCheckMs ? new Date(lastAutoCheckMs).toISOString() : null,
-          lastSyncedAt: null,
-          importedPostIds: [],
-          lastImportedCount: 0,
-        },
-        transientPosts: cachedTransientPosts,
-        error: null,
-      };
-    }
-
-    try {
-      const [feed, cmsRes] = await Promise.all([
-        fetchBlogspotFeed(50),
-        supabase
-          .from("cms_blog_posts")
-          .select("slug,title,published_at,body")
-          .eq("published", true)
-          .limit(1000),
-      ]);
-
-      const existingPosts: ExistingBlogPostRef[] = [
-        ...(cmsRes.data ?? []),
-        ...archiveAsExistingRefs(),
-      ];
-      const newPosts = extractNewBlogspotPosts(feed, existingPosts, new Set());
-      cachedTransientPosts = newPosts.map((p) => ({
-        slug: p.row.slug,
-        title: p.row.title,
-        published: p.row.published_at,
-        updated: p.updatedAt,
-        category: p.row.category,
-        excerpt: p.row.excerpt,
-        body: p.row.body,
-        image: p.row.image_url,
-        imageAlt: p.row.image_alt,
-      }));
-      lastAutoCheckMs = nowMs;
-
-      return {
-        serviceRoleAvailable: false,
-        checked: true,
-        addedCount: 0,
-        addedTitles: [],
-        addedSlugs: [],
-        syncState: {
-          lastCheckedAt: nowIso,
-          lastSyncedAt: null,
-          importedPostIds: [],
-          lastImportedCount: 0,
-        },
-        transientPosts: cachedTransientPosts,
-        error: null,
-      };
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to fetch Blogspot feed.";
-      console.error("[blogspot-sync] Fallback feed fetch failed:", message);
-      return {
-        serviceRoleAvailable: false,
-        checked: false,
-        addedCount: 0,
-        addedTitles: [],
-        addedSlugs: [],
-        syncState: {
-          lastCheckedAt: null,
-          lastSyncedAt: null,
-          importedPostIds: [],
-          lastImportedCount: 0,
-        },
-        transientPosts: cachedTransientPosts,
-        error: message,
-      };
-    }
+    return runTransientFallback(force, false, null);
   }
 
-  if (!process.env["SUPABASE_URL"]) {
-    process.env["SUPABASE_URL"] = supabaseUrl;
-  }
+  process.env["SUPABASE_URL"] = supabaseUrl;
+  process.env["SUPABASE_SERVICE_ROLE_KEY"] = serviceRoleKey;
 
   if (!force && nowMs - lastAutoCheckMs < BLOGSPOT_SYNC_COOLDOWN_MS) {
     return {
@@ -273,21 +295,7 @@ async function runSyncWithAdmin(force: boolean): Promise<BlogspotSyncResult> {
   } catch (err) {
     const message = err instanceof Error ? err.message : "Blogspot sync failed.";
     console.error("[blogspot-sync] Server sync failed:", message);
-    return {
-      serviceRoleAvailable: true,
-      checked: false,
-      addedCount: 0,
-      addedTitles: [],
-      addedSlugs: [],
-      syncState: {
-        lastCheckedAt: null,
-        lastSyncedAt: null,
-        importedPostIds: [],
-        lastImportedCount: 0,
-      },
-      transientPosts: [],
-      error: message,
-    };
+    return runTransientFallback(force, false, message);
   }
 }
 

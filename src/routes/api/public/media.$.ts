@@ -77,6 +77,18 @@ async function isReferencedByPublishedContent(
   return results.some(({ error, data }) => !error && contentReferencesMediaPath(data, path));
 }
 
+function normalizeEnvValue(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim() || undefined;
+  }
+  return trimmed || undefined;
+}
+
 export const Route = createFileRoute("/api/public/media/$")({
   server: {
     handlers: {
@@ -84,20 +96,20 @@ export const Route = createFileRoute("/api/public/media/$")({
         const path = (params as { _splat?: string })._splat ?? "";
         if (!isSafeCmsMediaPath(path)) return new Response("Not found", { status: 404 });
 
-        const supabaseUrl =
+        const supabaseUrl = normalizeEnvValue(
           process.env["SUPABASE_URL"] ||
-          process.env["VITE_SUPABASE_URL"] ||
-          import.meta.env["VITE_SUPABASE_URL"];
-        const serviceRoleKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+            process.env["VITE_SUPABASE_URL"] ||
+            import.meta.env["VITE_SUPABASE_URL"],
+        );
+        const serviceRoleKey = normalizeEnvValue(process.env["SUPABASE_SERVICE_ROLE_KEY"]);
 
         if (!supabaseUrl || !serviceRoleKey) {
           console.error("[public-media] Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
           return new Response("Media service unavailable", { status: 503 });
         }
 
-        if (!process.env["SUPABASE_URL"]) {
-          process.env["SUPABASE_URL"] = supabaseUrl;
-        }
+        process.env["SUPABASE_URL"] = supabaseUrl;
+        process.env["SUPABASE_SERVICE_ROLE_KEY"] = serviceRoleKey;
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         if (!(await isReferencedByPublishedContent(supabaseAdmin, path))) {

@@ -39,7 +39,13 @@ export const syncNewBlogspotPostsAdmin = createServerFn({ method: "POST" })
 
     if (supabaseUrl && serviceRoleKey) {
       const result = await syncNewBlogspotPostsServer({ force: true });
-      return { mode: "server", result };
+      if (!result.error) {
+        return { mode: "server", result };
+      }
+      console.warn(
+        "[blogspot-sync] Server sync failed, falling back to authenticated editor session:",
+        result.error,
+      );
     }
 
     const feed = await fetchBlogspotFeed(50);
