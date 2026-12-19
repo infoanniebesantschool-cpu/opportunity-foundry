@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { org, volunteerRoles, whatsappLink } from "@/content/site";
+import { volunteerRoles } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Volunteer | Give time and skills at Dr. Annie Besant Special School";
 const description =
@@ -31,6 +32,7 @@ const steps = [
 ];
 
 function Volunteer() {
+  const { primaryPhone, whatsappUrl } = useSiteContent();
   return (
     <>
       <PageHero
@@ -43,7 +45,7 @@ function Volunteer() {
           <a href="#volunteer-form">Apply to volunteer</a>
         </Button>
         <Button asChild variant="outline" size="lg">
-          <a href={whatsappLink("Hello, I would like to volunteer at Dr. Annie Besant Special School.")} target="_blank" rel="noreferrer noopener">
+          <a href={whatsappUrl("Hello, I would like to volunteer at Dr. Annie Besant Special School.")} target="_blank" rel="noreferrer noopener">
             Ask on WhatsApp
           </a>
         </Button>
@@ -94,10 +96,11 @@ function Volunteer() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
+              enquiryType="volunteer"
               event="volunteer_application"
               submitLabel="Send volunteer application"
               successTitle="Thank you for offering your time."
-              successBody={`Please also call ${org.phones[0]} or message the office on WhatsApp so the team can arrange a conversation.`}
+              successBody={`Our office has logged your application. If you'd like to follow up sooner, call ${primaryPhone} or message us on WhatsApp.`}
               fields={[
                 { name: "name", label: "Full name", required: true, maxLength: 100 },
                 { name: "email", label: "Email", type: "email", required: true },

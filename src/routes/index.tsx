@@ -5,9 +5,9 @@ import { Section, SectionHeading, StatCard } from "@/components/site/primitives"
 import { CampaignCard, ProgramCard, StoryCard } from "@/components/site/cards";
 import { LatestUpdatesSection } from "@/components/site/LatestUpdatesSection";
 import { HeroProductSlider } from "@/components/site/HeroProductSlider";
-import { approach, campaigns, org, pillars, stories } from "@/content/site";
+import { approach, campaigns, org } from "@/content/site";
 import { useSiteContent } from "@/hooks/useSiteContent";
-import { getPublishedJournalEntries } from "@/lib/cms";
+import { getPrograms, getPublishedJournalEntries, getStories } from "@/lib/cms";
 import { track } from "@/lib/analytics";
 
 const title = "Dr. Annie Besant Special School | Special Education & Skill Development, Narmadapuram";
@@ -16,8 +16,12 @@ const description =
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const entries = await getPublishedJournalEntries();
-    return { latestEntries: entries.slice(0, 3) };
+    const [entries, pillars, stories] = await Promise.all([
+      getPublishedJournalEntries(),
+      getPrograms(),
+      getStories(),
+    ]);
+    return { latestEntries: entries.slice(0, 3), pillars, stories };
   },
   head: () => ({
     meta: [
@@ -64,7 +68,7 @@ const ways = [
 ];
 
 function Home() {
-  const { latestEntries } = Route.useLoaderData();
+  const { latestEntries, pillars, stories } = Route.useLoaderData();
   const { content, whoWeSupportImage } = useSiteContent();
   const { hero, stats } = content;
   const featured = campaigns[0];

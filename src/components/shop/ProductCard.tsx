@@ -2,12 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { Loader2, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { useCartStore } from "@/stores/cartStore";
 import { formatMoney } from "@/lib/shopify";
 import { hasConfirmedPrice } from "@/lib/product-pricing";
 import { getProductPublicUrl, type ShopProduct } from "@/lib/shop";
 
 export function ProductCard({ product }: { product: ShopProduct }) {
+  const { whatsappUrl } = useSiteContent();
   const addItem = useCartStore((state) => state.addItem);
   const isLoading = useCartStore((state) => state.isLoading);
 
@@ -20,7 +22,7 @@ export function ProductCard({ product }: { product: ShopProduct }) {
   const productReference = variant?.sku?.trim() || node.id;
   const productUrl = getProductPublicUrl(node.handle);
   const availabilityMessage = `Hi, I am interested in ${node.title}. Could you please share its current availability and price? Product SKU/ID: ${productReference}. Product page: ${productUrl}`;
-  const whatsappUrl = `https://wa.me/918234019329?text=${encodeURIComponent(availabilityMessage)}`;
+  const whatsappHref = whatsappUrl(availabilityMessage);
 
   const handleAddToCart = async () => {
     if (!variant || !priced || !variant.availableForSale) return;
@@ -82,7 +84,7 @@ export function ProductCard({ product }: { product: ShopProduct }) {
           </Button>
         </div>
         <Button asChild variant="outline" className="mt-2 w-full">
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
             <MessageCircle aria-hidden="true" />
             Check Availability &amp; Price on WhatsApp
           </a>

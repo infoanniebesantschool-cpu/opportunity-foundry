@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Loader2, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Breadcrumbs, Section, SectionHeading } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { useCartStore } from "@/stores/cartStore";
 import { formatMoney } from "@/lib/shopify";
 import { hasConfirmedPrice } from "@/lib/product-pricing";
@@ -19,11 +20,17 @@ export const Route = createFileRoute("/product/$handle")({
   errorComponent: () => (
     <Section>
       <SectionHeading title="We couldn't load this product" lead="Please head back to the shop and try again." />
+      <Button asChild className="mt-6">
+        <Link to="/shop">Back to shop</Link>
+      </Button>
     </Section>
   ),
   notFoundComponent: () => (
     <Section>
       <SectionHeading title="Product not found" lead="This item may have sold out or been removed from the shop." />
+      <Button asChild className="mt-6">
+        <Link to="/shop">Back to shop</Link>
+      </Button>
     </Section>
   ),
   head: ({ loaderData }) => {
@@ -57,6 +64,7 @@ export const Route = createFileRoute("/product/$handle")({
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
+  const { whatsappUrl } = useSiteContent();
   const node = product.node;
   const variants = node.variants.edges.map((edge) => edge.node);
   const defaultVariantId = variants.find((v) => v.availableForSale)?.id ?? variants[0]?.id ?? "";
@@ -76,7 +84,7 @@ function ProductPage() {
   const productReference = variant?.sku?.trim() || node.id;
   const productUrl = getProductPublicUrl(node.handle);
   const availabilityMessage = `Hi, I am interested in ${node.title}. Could you please share its current availability and price? Product SKU/ID: ${productReference}. Product page: ${productUrl}`;
-  const whatsappUrl = `https://wa.me/918234019329?text=${encodeURIComponent(availabilityMessage)}`;
+  const whatsappHref = whatsappUrl(availabilityMessage);
 
   const addItem = useCartStore((state) => state.addItem);
   const isLoading = useCartStore((state) => state.isLoading);
@@ -105,11 +113,13 @@ function ProductPage() {
             ) : null}
           </div>
           {images.length > 1 ? (
-            <div className="grid grid-cols-4 gap-3">
-              {images.slice(0, 5).map((img, idx) => (
+            <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
+              {images.map((img, idx) => (
                 <button
                   key={`${img.url}-${idx}`}
                   type="button"
+                  aria-label={`View image ${idx + 1} of ${images.length} for ${node.title}`}
+                  aria-pressed={idx === imageIdx}
                   onClick={() => setImageIdx(idx)}
                   className={`overflow-hidden rounded-md border-2 transition-colors ${
                     idx === imageIdx ? "border-primary" : "border-transparent"
@@ -175,7 +185,7 @@ function ProductPage() {
               )}
             </Button>
             <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                 <MessageCircle aria-hidden="true" />
                 Check Availability &amp; Price on WhatsApp
               </a>

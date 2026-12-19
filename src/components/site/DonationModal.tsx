@@ -13,16 +13,12 @@ import { CopyButton } from "@/components/site/CopyButton";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { track } from "@/lib/analytics";
 
-const WELCOME_DELAY_MS = 3500;
-const MOBILE_MIN_ENGAGEMENT_MS = 1500;
-const RAPID_SCROLL_MIN_Y = 200;
-const RAPID_SCROLL_DELTA = 120;
-const RAPID_SCROLL_WINDOW_MS = 250;
+const MIN_ENGAGEMENT_MS = 15000;
+const SCROLL_TRIGGER_RATIO = 0.6;
 
 const STORAGE_KEYS = {
   dismissed: "abs_donation_modal_dismissed",
-  welcomeFired: "abs_donation_modal_welcome_fired",
-  exitFired: "abs_donation_modal_exit_fired",
+  autoFired: "abs_donation_modal_auto_fired",
 } as const;
 
 function getSessionFlag(key: string): boolean {
@@ -49,7 +45,11 @@ function isMobileViewport(): boolean {
 }
 
 function isExcludedPath(pathname: string): boolean {
-  return pathname.startsWith("/donate") || pathname.startsWith("/admin");
+  return (
+    pathname.startsWith("/donate") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/contact")
+  );
 }
 
 export interface DonationModalProps {
@@ -75,7 +75,8 @@ export function DonationModal({ open: controlledOpen, onOpenChange }: DonationMo
   const { content, upiQrImage } = useSiteContent();
   const bank = content.donate_details;
   const shortName = content.contact_info.shortName;
-  const popupDisabled = !isControlled && !bank.popupEnabled;
+  const hasConfiguredUpi = Boolean(bank.upiId?.trim() || upiQrImage);
+  const popupDisabled = !isControlled && (!bank.popupEnabled || !hasConfiguredUpi);
   const excluded = isExcludedPath(pathname) || popupDisabled;
 
   const handleOpenChange = useCallback(
@@ -101,96 +102,48 @@ export function DonationModal({ open: controlledOpen, onOpenChange }: DonationMo
     }
   }, [isControlled, pathname]);
 
-  // Welcome trigger: opens 3.5s after initial site landing outside excluded routes.
-  useEffect(() => {
-    if (isControlled || excluded || open) return;
-    if (getSessionFlag(STORAGE_KEYS.dismissed) || getSessionFlag(STORAGE_KEYS.welcomeFired)) {
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      if (
-        openRef.current ||
-        getSessionFlag(STORAGE_KEYS.dismissed) ||
-        getSessionFlag(STORAGE_KEYS.welcomeFired)
-      ) {
-        return;
-      }
-      setSessionFlag(STORAGE_KEYS.welcomeFired);
-      setInternalOpen(true);
-    }, WELCOME_DELAY_MS);
-
-    return () => window.clearTimeout(timer);
-  }, [excluded, isControlled, open]);
-
-  // Exit-intent trigger: desktop top-edge mouseleave and mobile scroll-up / visibility fallback.
+  // Auto-open once per session after meaningful engagement (60% scroll depth or
+  // desktop exit-intent), and never immediately on landing or on mobile app switches.
   useEffect(() => {
     if (isControlled || excluded) return;
-    if (getSessionFlag(STORAGE_KEYS.dismissed) || getSessionFlag(STORAGE_KEYS.exitFired)) {
+    if (getSessionFlag(STORAGE_KEYS.dismissed) || getSessionFlag(STORAGE_KEYS.autoFired)) {
       return;
     }
 
     const mountedAt = Date.now();
-    let lastScrollY = window.scrollY;
-    let lastScrollAt = Date.now();
 
-    const triggerExitIntent = () => {
+    const triggerOnce = () => {
       if (
         openRef.current ||
+        Date.now() - mountedAt < MIN_ENGAGEMENT_MS ||
         getSessionFlag(STORAGE_KEYS.dismissed) ||
-        getSessionFlag(STORAGE_KEYS.exitFired)
+        getSessionFlag(STORAGE_KEYS.autoFired)
       ) {
         return;
       }
-      setSessionFlag(STORAGE_KEYS.exitFired);
+      setSessionFlag(STORAGE_KEYS.autoFired);
       setInternalOpen(true);
     };
 
     const handleMouseLeave = (event: MouseEvent) => {
-      if (event.clientY <= 0) {
-        triggerExitIntent();
+      if (!isMobileViewport() && event.clientY <= 0) {
+        triggerOnce();
       }
     };
 
     const handleScroll = () => {
-      if (!isMobileViewport()) return;
-      const now = Date.now();
-      const currentY = window.scrollY;
-
-      if (now - mountedAt >= MOBILE_MIN_ENGAGEMENT_MS) {
-        const deltaY = lastScrollY - currentY;
-        const elapsed = now - lastScrollAt;
-        if (
-          lastScrollY > RAPID_SCROLL_MIN_Y &&
-          deltaY > RAPID_SCROLL_DELTA &&
-          elapsed <= RAPID_SCROLL_WINDOW_MS
-        ) {
-          triggerExitIntent();
-        }
-      }
-
-      lastScrollY = currentY;
-      lastScrollAt = now;
-    };
-
-    const handleVisibilityChange = () => {
-      if (!isMobileViewport()) return;
-      if (
-        document.visibilityState === "hidden" &&
-        Date.now() - mountedAt >= MOBILE_MIN_ENGAGEMENT_MS
-      ) {
-        triggerExitIntent();
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 200 && window.scrollY / scrollable >= SCROLL_TRIGGER_RATIO) {
+        triggerOnce();
       }
     };
 
     document.addEventListener("mouseleave", handleMouseLeave);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       document.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("scroll", handleScroll);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [excluded, isControlled, pathname]);
 

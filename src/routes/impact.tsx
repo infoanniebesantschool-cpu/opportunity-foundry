@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { InfoNote, PageHero, Section, SectionHeading, StatCard } from "@/components/site/primitives";
 import { StoryCard } from "@/components/site/cards";
-import { stories } from "@/content/site";
+import { getStories } from "@/lib/cms";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Impact | Dr. Annie Besant Special School, Narmadapuram";
@@ -10,6 +10,7 @@ const description =
   "Impact is more than a number. Skills learned, confidence built, work produced and sold, and families brought into the process — with only verified figures published.";
 
 export const Route = createFileRoute("/impact")({
+  loader: async () => ({ stories: await getStories() }),
   head: () => ({
     meta: [
       { title },
@@ -51,6 +52,7 @@ const qualitative = [
 ];
 
 function Impact() {
+  const { stories } = Route.useLoaderData();
   const { content } = useSiteContent();
   return (
     <>

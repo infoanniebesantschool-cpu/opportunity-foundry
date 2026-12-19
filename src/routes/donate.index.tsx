@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Banknote, Landmark, ShieldCheck, Smartphone } from "lucide-react";
 import { z } from "zod";
@@ -72,6 +73,29 @@ function BankDetail({
 function Donate() {
   const { content } = useSiteContent();
   const { donate_details } = content;
+  const [tab, setTab] = useState<"upi" | "bank">("upi");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncFromHash = () => {
+      if (window.location.hash === "#receipt-details") {
+        setTab("bank");
+        window.setTimeout(() => {
+          document.getElementById("receipt-details")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  const openBankReceiptForm = () => {
+    setTab("bank");
+    window.setTimeout(() => {
+      document.getElementById("receipt-details")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
 
   return (
     <>
@@ -85,7 +109,7 @@ function Donate() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.95fr] lg:gap-14">
           <div>
-            <Tabs defaultValue="upi" className="w-full">
+            <Tabs value={tab} onValueChange={(v) => setTab(v as "upi" | "bank")} className="w-full">
               <TabsList className="h-auto w-full flex-col gap-1.5 p-1.5 sm:grid sm:grid-cols-2">
                 <TabsTrigger value="upi" className="h-auto w-full whitespace-normal py-2.5 text-sm leading-snug">
                   <Smartphone aria-hidden="true" className="size-4 shrink-0" />
@@ -97,11 +121,22 @@ function Donate() {
                 </TabsTrigger>
               </TabsList>
 
-              <TabsContent value="upi" className="mt-6">
+              <TabsContent value="upi" className="mt-6 space-y-4">
                 <DynamicUpiDonationCard />
+                <p className="text-center text-xs text-muted-foreground">
+                  Already transferred via NEFT, RTGS, IMPS, or cheque?{" "}
+                  <button
+                    type="button"
+                    onClick={openBankReceiptForm}
+                    className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
+                  >
+                    Submit details in the Bank Transfer &amp; 80G tab
+                  </button>
+                  .
+                </p>
               </TabsContent>
 
-              <TabsContent value="bank" className="mt-6">
+              <TabsContent value="bank" className="mt-6 space-y-8">
                 <div className="rounded-xl border border-border bg-card p-6 shadow-soft md:p-8">
                   <h2 className="font-display text-2xl text-foreground">Direct Bank Transfer</h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -148,6 +183,17 @@ function Donate() {
                     for institutional documentation and MoU alignment.
                   </p>
                 </div>
+
+                <div id="receipt-details" className="scroll-mt-24">
+                  <SectionHeading
+                    eyebrow="Bank Transfer / Offline 80G Receipt"
+                    title="Already paid via NEFT, IMPS, or cheque?"
+                    lead="Share your transaction reference and PAN here so the office can reconcile it and issue your 80G receipt."
+                  />
+                  <div className="mt-6">
+                    <ReceiptForm />
+                  </div>
+                </div>
               </TabsContent>
             </Tabs>
           </div>
@@ -188,17 +234,6 @@ function Donate() {
               </div>
             </div>
           </aside>
-        </div>
-      </Section>
-
-      <Section id="receipt-details">
-        <SectionHeading
-          eyebrow="Bank Transfer / Offline 80G Receipt"
-          title="Already paid via NEFT, IMPS, or cheque?"
-          lead="If you transferred directly via bank transfer or cheque outside the UPI flow above, share your transaction reference and PAN here so the office can issue your 80G receipt."
-        />
-        <div className="mt-10 max-w-3xl">
-          <ReceiptForm />
         </div>
       </Section>
 

@@ -41,6 +41,7 @@ import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
+import { Route as ApiBlogspotSyncRouteImport } from './routes/api/blogspot/sync'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -203,6 +204,11 @@ const StoriesSlugRoute = StoriesSlugRouteImport.update({
   path: '/stories/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiBlogspotSyncRoute = ApiBlogspotSyncRouteImport.update({
+  id: '/api/blogspot/sync',
+  path: '/api/blogspot/sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
@@ -242,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
+  '/api/blogspot/sync': typeof ApiBlogspotSyncRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesByTo {
@@ -276,6 +283,7 @@ export interface FileRoutesByTo {
   '/programs': typeof ProgramsIndexRoute
   '/shop': typeof ShopIndexRoute
   '/stories': typeof StoriesIndexRoute
+  '/api/blogspot/sync': typeof ApiBlogspotSyncRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesById {
@@ -312,6 +320,7 @@ export interface FileRoutesById {
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
+  '/api/blogspot/sync': typeof ApiBlogspotSyncRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRouteTypes {
@@ -349,6 +358,7 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/shop/'
     | '/stories/'
+    | '/api/blogspot/sync'
     | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -383,6 +393,7 @@ export interface FileRouteTypes {
     | '/programs'
     | '/shop'
     | '/stories'
+    | '/api/blogspot/sync'
     | '/api/public/media/$'
   id:
     | '__root__'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/shop/'
     | '/stories/'
+    | '/api/blogspot/sync'
     | '/api/public/media/$'
   fileRoutesById: FileRoutesById
 }
@@ -451,6 +463,7 @@ export interface RootRouteChildren {
   ProgramsIndexRoute: typeof ProgramsIndexRoute
   ShopIndexRoute: typeof ShopIndexRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
+  ApiBlogspotSyncRoute: typeof ApiBlogspotSyncRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
@@ -680,6 +693,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/blogspot/sync': {
+      id: '/api/blogspot/sync'
+      path: '/api/blogspot/sync'
+      fullPath: '/api/blogspot/sync'
+      preLoaderRoute: typeof ApiBlogspotSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
@@ -734,6 +754,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProgramsIndexRoute: ProgramsIndexRoute,
   ShopIndexRoute: ShopIndexRoute,
   StoriesIndexRoute: StoriesIndexRoute,
+  ApiBlogspotSyncRoute: ApiBlogspotSyncRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport

@@ -6,7 +6,6 @@ import { compliance, org, resources, staffRoles } from "@/content/site";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Transparency & Governance | Dr. Annie Besant Special School";
-const construct = "";
 const description =
   "Registration, 80G status, banking details, staffing and published documents for Dr. Anni Besant Special Samiti, Narmadapuram — stated plainly, with nothing invented.";
 
@@ -26,9 +25,9 @@ export const Route = createFileRoute("/transparency")({
 });
 
 function Transparency() {
-  void construct;
   const { content } = useSiteContent();
   const { donate_details, contact_info, stats } = content;
+  const societyReg = contact_info.societyRegistration || compliance.societyRegistrationNumber;
 
   return (
     <>
@@ -57,8 +56,8 @@ function Transparency() {
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <dl className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Legal entity", compliance.legalEntity],
-              ["Society registration no.", compliance.societyRegistrationNumber],
+              ["Legal entity", contact_info.legalName || compliance.legalEntity],
+              ["Society registration no.", societyReg],
               ["MCA CSR-1 registration no.", compliance.csr1Number],
               ["NITI Aayog Darpan ID", compliance.darpanId],
               ["Income Tax 12A", compliance.incomeTax12A],
@@ -90,7 +89,7 @@ function Transparency() {
         </div>
       </Section>
 
-      <Section tone="sand">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
             <SectionHeading eyebrow="Legal standing" title="Registration & credentials" />
@@ -154,15 +153,15 @@ function Transparency() {
             </p>
             <div className="mt-6">
               <InfoNote>
-                Audited financial statements and annual reports have not been published online yet. Administrators can
-                upload them to the resources page as soon as they are available.
+                Audited financial statements and annual reports have not been published online yet. Please contact the
+                office if you need a copy for due diligence.
               </InfoNote>
             </div>
           </div>
         </div>
       </Section>
 
-      <Section>
+      <Section tone="sand">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
             <SectionHeading eyebrow="People" title="Who works here" />

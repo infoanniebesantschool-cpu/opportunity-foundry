@@ -3,7 +3,8 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { inKindItems, org, whatsappLink } from "@/content/site";
+import { inKindItems } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Give in Kind | Materials, equipment and expertise";
 const description =
@@ -25,6 +26,8 @@ export const Route = createFileRoute("/give-in-kind")({
 });
 
 function GiveInKind() {
+  const { content, primaryPhone, primaryPhoneHref, whatsappUrl } = useSiteContent();
+  const c = content.contact_info;
   return (
     <>
       <PageHero
@@ -38,7 +41,7 @@ function GiveInKind() {
         </Button>
         <Button asChild variant="outline" size="lg">
           <a
-            href={whatsappLink("Hello, I would like to donate materials or equipment to Dr. Annie Besant Special School.")}
+            href={whatsappUrl("Hello, I would like to donate materials or equipment to Dr. Annie Besant Special School.")}
             target="_blank"
             rel="noreferrer noopener"
           >
@@ -76,18 +79,18 @@ function GiveInKind() {
             <address className="mt-8 space-y-2 text-sm not-italic leading-relaxed text-muted-foreground">
               <p className="font-semibold text-foreground">Delivery address</p>
               <p>
-                {org.address.line1}
+                {c.addressLine1}
                 <br />
-                {org.address.line2}
+                {c.addressLine2}
                 <br />
-                {org.address.region} – {org.address.postalCode}, {org.address.country}
+                {c.region} – {c.postalCode}, {c.country}
               </p>
               <p>
                 <a
-                  href={`tel:${org.phones[0]?.replace(/\s/g, "")}`}
+                  href={primaryPhoneHref}
                   className="font-semibold text-primary hover:underline"
                 >
-                  {org.phones[0]}
+                  {primaryPhone}
                 </a>
               </p>
             </address>
@@ -102,10 +105,11 @@ function GiveInKind() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
+              enquiryType="in_kind"
               event="in_kind_enquiry"
               submitLabel="Send in-kind offer"
-              successTitle="Thank you — the office will be in touch."
-              successBody={`Please also call ${org.phones[0]} to confirm what can be used and arrange delivery or collection.`}
+              successTitle="Thank you — your offer has been received."
+              successBody={`Our office has logged your message. For quick coordination, you can also call ${primaryPhone} to confirm delivery or collection.`}
               fields={[
                 { name: "name", label: "Your name", required: true, maxLength: 100 },
                 { name: "email", label: "Email", type: "email" },

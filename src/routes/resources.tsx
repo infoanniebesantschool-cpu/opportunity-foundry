@@ -3,7 +3,8 @@ import { Download, FileQuestion } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { faqs, org, resources } from "@/content/site";
+import { faqs, resources } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "Resources | Documents, checklists and answers for families";
 const description =
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/resources")({
 const categories = Array.from(new Set(resources.map((r) => r.category)));
 
 function Resources() {
+  const { primaryPhone, primaryPhoneHref } = useSiteContent();
   return (
     <>
       <PageHero
@@ -43,7 +45,7 @@ function Resources() {
       <Section>
         {categories.map((cat) => (
           <div key={cat} className="mb-14 last:mb-0">
-            <SectionHeading eyebrow={cat} title={cat} as="h2" />
+            <SectionHeading eyebrow="Documents & guides" title={cat} as="h2" />
             <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {resources
                 .filter((r) => r.category === cat)
@@ -74,7 +76,8 @@ function Resources() {
 
         <div className="max-w-3xl">
           <InfoNote>
-            Administrators can publish new documents by adding them to the content layer — no page changes are needed.
+            Additional documents are added here as soon as the office publishes them. Contact the school office if you
+            need a certified copy right away.
           </InfoNote>
         </div>
       </Section>
@@ -93,8 +96,8 @@ function Resources() {
         </div>
         <p className="mt-10 text-sm text-muted-foreground">
           Still unsure? Call{" "}
-          <a href={`tel:${org.phones[0]?.replace(/\s/g, "")}`} className="font-semibold text-primary hover:underline">
-            {org.phones[0]}
+          <a href={primaryPhoneHref} className="font-semibold text-primary hover:underline">
+            {primaryPhone}
           </a>{" "}
           or{" "}
           <Link to="/contact" className="font-semibold text-primary hover:underline">

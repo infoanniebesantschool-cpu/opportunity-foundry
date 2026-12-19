@@ -155,10 +155,11 @@ function Contact() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
+              enquiryType="contact"
               event="contact_submit"
               submitLabel="Send message"
-              successTitle="Thank you — your message has been noted."
-              successBody={`For anything urgent, please call ${primaryPhone} or message the office on WhatsApp.`}
+              successTitle="Thank you — your message has been received."
+              successBody={`Our office has logged your enquiry. For anything urgent, please call ${primaryPhone} or message us on WhatsApp.`}
               fields={[
                 { name: "name", label: "Your name", required: true, maxLength: 100 },
                 { name: "email", label: "Email", type: "email" },

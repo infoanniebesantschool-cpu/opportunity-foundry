@@ -2,13 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { ProgramCard } from "@/components/site/cards";
-import { images, pillars } from "@/content/site";
+import { images } from "@/content/site";
+import { getPrograms } from "@/lib/cms";
 
 const title = "What We Do | Education, Care & Skills for Intellectual Disability";
 const description =
   "Special education, residential care, rehabilitation and awareness, vocational and work skills, music training and educator development in Narmadapuram, MP.";
 
 export const Route = createFileRoute("/what-we-do")({
+  loader: async () => ({ pillars: await getPrograms() }),
   head: () => ({
     meta: [
       { title },
@@ -34,6 +36,7 @@ const skillAreas = [
 ];
 
 function WhatWeDo() {
+  const { pillars } = Route.useLoaderData();
   return (
     <>
       <PageHero
