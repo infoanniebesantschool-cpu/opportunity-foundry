@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -36,6 +36,19 @@ function Gallery() {
   const categories = ["All", ...Array.from(new Set(gallery.map((g) => g.category)))];
   const items = filter === "All" ? gallery : gallery.filter((g) => g.category === filter);
   const active = open != null ? items[open] : null;
+
+  useEffect(() => {
+    if (open == null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        setOpen((o) => (o == null ? o : Math.max(0, o - 1)));
+      } else if (e.key === "ArrowRight") {
+        setOpen((o) => (o == null ? o : Math.min(items.length - 1, o + 1)));
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [items.length, open]);
 
   return (
     <>
@@ -100,7 +113,7 @@ function Gallery() {
                 <DialogTitle className="font-display text-lg">{active.caption}</DialogTitle>
                 <DialogDescription className="sr-only">{active.alt}</DialogDescription>
                 <img src={active.src} alt={active.alt} className="w-full rounded-md object-contain" />
-                <div className="flex justify-between gap-3">
+                <div className="flex items-center justify-between gap-3">
                   <Button
                     variant="outline"
                     size="sm"
@@ -109,6 +122,9 @@ function Gallery() {
                   >
                     Previous
                   </Button>
+                  <span className="text-xs font-medium text-muted-foreground" aria-live="polite">
+                    {(open ?? 0) + 1} / {items.length}
+                  </span>
                   <Button
                     variant="outline"
                     size="sm"

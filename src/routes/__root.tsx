@@ -20,9 +20,12 @@ import { DonationModal } from "@/components/site/DonationModal";
 import { HelpNavigator } from "@/components/site/HelpNavigator";
 import { Toaster } from "@/components/ui/sonner";
 import { org } from "@/content/site";
+import { PUBLIC_SITE_ORIGIN } from "@/lib/shop";
 import { useCartSync } from "@/hooks/useCartSync";
 import { SiteContentProvider } from "@/hooks/useSiteContent";
+import { LanguageProvider } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
+import { getPages } from "@/lib/cms";
 
 function NotFoundComponent() {
   return (
@@ -90,6 +93,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async () => {
+    const cmsPages = await getPages().catch(() => ({}));
+    return { cmsPages };
+  },
+  staleTime: 60_000,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -107,7 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
@@ -121,7 +129,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           alternateName: org.legalName,
           description: org.summary,
           foundingDate: "2002",
-          url: "/",
+          url: PUBLIC_SITE_ORIGIN,
           email: org.emails[1],
           telephone: org.phones[0],
           address: {
@@ -159,6 +167,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { cmsPages } = Route.useLoaderData();
   const navigate = useNavigate();
   useCartSync();
 
@@ -179,18 +188,20 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteContentProvider>
-        <Header />
-        <main id="main">
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </main>
-        <Footer />
-        <MobileCtaBar />
-        <DonationModal />
-        <HelpNavigator />
-        <Toaster />
-      </SiteContentProvider>
+      <LanguageProvider>
+        <SiteContentProvider initialCmsPages={cmsPages}>
+          <Header />
+          <main id="main">
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          <Footer />
+          <MobileCtaBar />
+          <DonationModal />
+          <HelpNavigator />
+          <Toaster />
+        </SiteContentProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

@@ -2,13 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { InfoNote, PageHero, Section } from "@/components/site/primitives";
 import { StoryCard } from "@/components/site/cards";
-import { stories } from "@/content/site";
+import { getStories } from "@/lib/cms";
 
 const title = "Stories | Dr. Annie Besant Special School, Narmadapuram";
 const description =
   "Real accounts from the organisation's own record: the first four enrolments, the handloom project, and temple flowers turned into work.";
 
 export const Route = createFileRoute("/stories/")({
+  loader: async () => ({ stories: await getStories() }),
   head: () => ({
     meta: [
       { title },
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/stories/")({
 });
 
 function Stories() {
+  const { stories } = Route.useLoaderData();
   return (
     <>
       <PageHero

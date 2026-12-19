@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { z } from "zod";
 import { JournalEntryCard } from "@/components/site/LatestUpdatesSection";
@@ -15,6 +15,7 @@ const description =
 
 const searchSchema = z.object({
   type: z.enum(["all", "blog", "news"]).optional(),
+  q: z.string().optional(),
 });
 
 export const Route = createFileRoute("/blog/")({
@@ -45,9 +46,24 @@ export const Route = createFileRoute("/blog/")({
 function Blog() {
   const { entries } = Route.useLoaderData();
   const searchParams = Route.useSearch();
+  const navigate = useNavigate({ from: "/blog/" });
 
-  const [filter, setFilter] = useState<"all" | PostType>(searchParams.type ?? "all");
-  const [query, setQuery] = useState("");
+  const filter: "all" | PostType = searchParams.type ?? "all";
+  const query = searchParams.q ?? "";
+
+  const updateSearch = (patch: { type?: "all" | PostType; q?: string }) => {
+    void navigate({
+      search: (prev) => {
+        const nextType = patch.type !== undefined ? patch.type : prev.type;
+        const nextQ = patch.q !== undefined ? patch.q : prev.q;
+        return {
+          type: nextType && nextType !== "all" ? nextType : undefined,
+          q: nextQ && nextQ.length > 0 ? nextQ : undefined,
+        };
+      },
+      replace: true,
+    });
+  };
 
   const counts = useMemo(
     () => ({
@@ -81,7 +97,7 @@ function Blog() {
       />
       <Section>
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Tabs value={filter} onValueChange={(v) => setFilter(v as "all" | PostType)}>
+          <Tabs value={filter} onValueChange={(v) => updateSearch({ type: v as "all" | PostType })}>
             <TabsList className="h-auto flex-wrap p-1">
               <TabsTrigger value="all">All ({counts.all})</TabsTrigger>
               <TabsTrigger value="blog">Articles ({counts.blog})</TabsTrigger>
@@ -100,7 +116,7 @@ function Blog() {
               placeholder="Search articles & news…"
               className="h-9 pl-9"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => updateSearch({ q: e.target.value })}
             />
           </div>
         </div>

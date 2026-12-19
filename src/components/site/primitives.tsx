@@ -1,8 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { getPage } from "@/lib/cms";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function Section({
@@ -107,14 +107,11 @@ export function PageHero({
   children?: ReactNode;
 }) {
   const { pathname } = useLocation();
+  const { cmsPages } = useSiteContent();
+  const { locale } = useLanguage();
   const pathParts = pathname.split("/").filter(Boolean);
   const pageSlug = pathParts.length === 1 ? pathParts[0] : null;
-  const { data: cmsPage } = useQuery({
-    queryKey: ["cms-page", pageSlug],
-    queryFn: () => (pageSlug ? getPage(pageSlug) : Promise.resolve(null)),
-    enabled: Boolean(pageSlug),
-    staleTime: 30_000,
-  });
+  const cmsPage = locale === "en" && pageSlug ? cmsPages[pageSlug] : undefined;
 
   return (
     <div className="border-b border-border bg-sand">

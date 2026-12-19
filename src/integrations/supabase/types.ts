@@ -394,6 +394,58 @@ export type Database = {
         }
         Relationships: []
       }
+      enquiries: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          details: NonNullable<Json>
+          email: string | null
+          enquiry_type: string
+          id: string
+          message: string
+          name: string
+          organisation: string | null
+          phone: string | null
+          status: string
+          topic: string | null
+          updated_at: string
+          website: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          email?: string | null
+          enquiry_type: string
+          id?: string
+          message: string
+          name: string
+          organisation?: string | null
+          phone?: string | null
+          status?: string
+          topic?: string | null
+          updated_at?: string
+          website?: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          email?: string | null
+          enquiry_type?: string
+          id?: string
+          message?: string
+          name?: string
+          organisation?: string | null
+          phone?: string | null
+          status?: string
+          topic?: string | null
+          updated_at?: string
+          website?: string
+        }
+        Relationships: []
+      }
       donation_receipts: {
         Row: {
           amount: number

@@ -22,6 +22,7 @@ import { Route as GiveInKindRouteImport } from './routes/give-in-kind'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
@@ -41,6 +42,7 @@ import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
+import { Route as ApiBlogspotSyncRouteImport } from './routes/api/blogspot/sync'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -106,6 +108,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TransparencyRoute = TransparencyRouteImport.update({
@@ -203,6 +210,11 @@ const StoriesSlugRoute = StoriesSlugRouteImport.update({
   path: '/stories/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiBlogspotSyncRoute = ApiBlogspotSyncRouteImport.update({
+  id: '/api/blogspot/sync',
+  path: '/api/blogspot/sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
@@ -223,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/impact': typeof ImpactRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -242,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
+  '/api/blogspot/sync': typeof ApiBlogspotSyncRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesByTo {
@@ -257,6 +271,7 @@ export interface FileRoutesByTo {
   '/impact': typeof ImpactRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -276,6 +291,7 @@ export interface FileRoutesByTo {
   '/programs': typeof ProgramsIndexRoute
   '/shop': typeof ShopIndexRoute
   '/stories': typeof StoriesIndexRoute
+  '/api/blogspot/sync': typeof ApiBlogspotSyncRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesById {
@@ -293,6 +309,7 @@ export interface FileRoutesById {
   '/impact': typeof ImpactRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -312,6 +329,7 @@ export interface FileRoutesById {
   '/programs/': typeof ProgramsIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/stories/': typeof StoriesIndexRoute
+  '/api/blogspot/sync': typeof ApiBlogspotSyncRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRouteTypes {
@@ -330,6 +348,7 @@ export interface FileRouteTypes {
     | '/impact'
     | '/privacy'
     | '/resources'
+    | '/sitemap.xml'
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
@@ -349,6 +368,7 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/shop/'
     | '/stories/'
+    | '/api/blogspot/sync'
     | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -364,6 +384,7 @@ export interface FileRouteTypes {
     | '/impact'
     | '/privacy'
     | '/resources'
+    | '/sitemap.xml'
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
@@ -383,6 +404,7 @@ export interface FileRouteTypes {
     | '/programs'
     | '/shop'
     | '/stories'
+    | '/api/blogspot/sync'
     | '/api/public/media/$'
   id:
     | '__root__'
@@ -399,6 +421,7 @@ export interface FileRouteTypes {
     | '/impact'
     | '/privacy'
     | '/resources'
+    | '/sitemap.xml'
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
@@ -418,6 +441,7 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/shop/'
     | '/stories/'
+    | '/api/blogspot/sync'
     | '/api/public/media/$'
   fileRoutesById: FileRoutesById
 }
@@ -435,6 +459,7 @@ export interface RootRouteChildren {
   ImpactRoute: typeof ImpactRoute
   PrivacyRoute: typeof PrivacyRoute
   ResourcesRoute: typeof ResourcesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TransparencyRoute: typeof TransparencyRoute
   VolunteerRoute: typeof VolunteerRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
@@ -451,6 +476,7 @@ export interface RootRouteChildren {
   ProgramsIndexRoute: typeof ProgramsIndexRoute
   ShopIndexRoute: typeof ShopIndexRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
+  ApiBlogspotSyncRoute: typeof ApiBlogspotSyncRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
@@ -545,6 +571,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/transparency': {
@@ -680,6 +713,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/blogspot/sync': {
+      id: '/api/blogspot/sync'
+      path: '/api/blogspot/sync'
+      fullPath: '/api/blogspot/sync'
+      preLoaderRoute: typeof ApiBlogspotSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
@@ -718,6 +758,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImpactRoute: ImpactRoute,
   PrivacyRoute: PrivacyRoute,
   ResourcesRoute: ResourcesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TransparencyRoute: TransparencyRoute,
   VolunteerRoute: VolunteerRoute,
   WhatWeDoRoute: WhatWeDoRoute,
@@ -734,6 +775,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProgramsIndexRoute: ProgramsIndexRoute,
   ShopIndexRoute: ShopIndexRoute,
   StoriesIndexRoute: StoriesIndexRoute,
+  ApiBlogspotSyncRoute: ApiBlogspotSyncRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport

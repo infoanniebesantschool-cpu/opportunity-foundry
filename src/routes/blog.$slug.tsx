@@ -10,6 +10,7 @@ import { org } from "@/content/site";
 import { track } from "@/lib/analytics";
 import { formatBlogDate } from "@/lib/blog-types";
 import { getPublishedEntryBySlug } from "@/lib/cms";
+import { PUBLIC_SITE_ORIGIN } from "@/lib/shop";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     const title = `${post.title} | ${org.shortName}`;
     const description = post.excerpt || `An update from ${org.shortName}.`;
+    const postUrl = `${PUBLIC_SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}`;
     return {
       meta: [
         { title },
@@ -43,7 +45,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:title", content: post.title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `/blog/${post.slug}` },
+        { property: "og:url", content: postUrl },
         { property: "article:published_time", content: post.published },
         { name: "twitter:card", content: post.image ? "summary_large_image" : "summary" },
         ...(post.image?.startsWith("https://")
@@ -53,7 +55,7 @@ export const Route = createFileRoute("/blog/$slug")({
             ]
           : []),
       ],
-      links: [{ rel: "canonical", href: `/blog/${post.slug}` }],
+      links: [{ rel: "canonical", href: postUrl }],
       scripts: [
         {
           type: "application/ld+json",
@@ -61,6 +63,7 @@ export const Route = createFileRoute("/blog/$slug")({
             "@context": "https://schema.org",
             "@type": post.type === "news" ? "NewsArticle" : "BlogPosting",
             headline: post.title,
+            url: postUrl,
             datePublished: post.published,
             dateModified: post.updated,
             description,

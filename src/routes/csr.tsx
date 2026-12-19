@@ -3,7 +3,8 @@ import { BadgeCheck, FileCheck2, Handshake, Mail, MessageCircle, Phone, ShieldCh
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
-import { compliance, csrGrantPackages, csrWhatsappMessage, org, whatsappLink } from "@/content/site";
+import { compliance, csrGrantPackages, csrWhatsappMessage, org } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const title = "CSR Implementing Partner | Schedule VII | Dr. Annie Besant Special School";
 const description =
@@ -50,14 +51,17 @@ const whyPartner = [
 ];
 
 function Csr() {
-  const email = org.corporateEmail ?? org.emails[0];
+  const { content, primaryPhone, primaryPhoneHref, whatsappUrl } = useSiteContent();
+  const c = content.contact_info;
+  const email = content.donate_details.corporateEmail || c.emails[0] || org.corporateEmail || org.emails[0];
+  const societyReg = c.societyRegistration || compliance.societyRegistrationNumber;
   return (
     <>
       <PageHero
         breadcrumbs={[{ label: "CSR & Partnerships" }]}
         eyebrow="CSR Implementing Partner · Companies Act, 2013"
         title="Fund disability inclusion with a certified grassroots Implementing Partner."
-        lead={`${org.shortName} (${org.descriptor}) is eligible to receive corporate CSR funds under Schedule VII — with transparent compliance, measurable outcomes and a campus you can visit.`}
+        lead={`${c.shortName} (${org.descriptor}) is eligible to receive corporate CSR funds under Schedule VII — with transparent compliance, measurable outcomes and a campus you can visit.`}
       >
         <Button asChild size="lg">
           <a href="#csr-application">Apply for a CSR partnership</a>
@@ -117,8 +121,8 @@ function Csr() {
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <dl className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Legal entity", compliance.legalEntity],
-              ["Society registration no.", compliance.societyRegistrationNumber],
+              ["Legal entity", c.legalName || compliance.legalEntity],
+              ["Society registration no.", societyReg],
               ["MCA CSR-1 registration no.", compliance.csr1Number],
               ["NITI Aayog Darpan ID", compliance.darpanId],
               ["Income Tax 12A", compliance.incomeTax12A],
@@ -168,11 +172,11 @@ function Csr() {
               <a href={`mailto:${email}`} className="flex items-center gap-2 font-semibold text-primary hover:underline">
                 <Mail aria-hidden="true" className="size-4" /> {email}
               </a>
-              <a href={`tel:${org.phones[0]?.replace(/\s/g, "")}`} className="flex items-center gap-2 font-semibold text-primary hover:underline">
-                <Phone aria-hidden="true" className="size-4" /> {org.phones[0]}
+              <a href={primaryPhoneHref} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                <Phone aria-hidden="true" className="size-4" /> {primaryPhone}
               </a>
               <a
-                href={whatsappLink(csrWhatsappMessage)}
+                href={whatsappUrl(csrWhatsappMessage)}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="flex items-center gap-2 font-semibold text-leaf hover:underline"
@@ -187,10 +191,11 @@ function Csr() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft md:p-8">
             <EnquiryForm
+              enquiryType="csr"
               event="csr_enquiry"
               submitLabel="Submit CSR application"
-              successTitle="Thank you — your application has been noted."
-              successBody={`Please also email ${email} or call ${org.phones[0]} so the director can respond directly.`}
+              successTitle="Thank you — your CSR application has been received."
+              successBody={`Our office has logged your submission. For urgent proposals, you can also email ${email} or call ${primaryPhone}.`}
               fields={[
                 { name: "organisation", label: "Company / Foundation", required: true, maxLength: 120 },
                 { name: "name", label: "Contact person", required: true, maxLength: 100 },

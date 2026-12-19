@@ -71,9 +71,13 @@ function Success() {
 
       <div className="mx-auto mt-6 max-w-2xl">
         <InfoNote>
-          No payment gateway is connected yet, so this page records your declared contribution rather than a processed
-          transaction. Please contact the office with your transfer reference so a receipt and 80G documentation can be
-          issued.
+          Contributions submitted via Direct UPI or Bank Transfer are reconciled by the office against the school's bank
+          statement before your official receipt and 80G documentation are emailed. If you haven't shared your UTR or
+          transfer reference yet, please{" "}
+          <Link to="/donate" className="font-semibold text-primary underline">
+            submit it on the Donate page
+          </Link>{" "}
+          or contact the office directly.
         </InfoNote>
       </div>
 

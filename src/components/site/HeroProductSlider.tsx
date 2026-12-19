@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, ShoppingBag } from "lucide-react";
 import { images } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -86,6 +86,7 @@ export function HeroProductSlider({
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
@@ -114,16 +115,16 @@ export function HeroProductSlider({
   }, [count]);
 
   useEffect(() => {
-    if (count <= 1 || isPaused || prefersReducedMotion) return;
+    if (count <= 1 || isPaused || userPaused || prefersReducedMotion) return;
     const timer = window.setInterval(goToNext, AUTOPLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [count, goToNext, isPaused, prefersReducedMotion]);
+  }, [count, goToNext, isPaused, prefersReducedMotion, userPaused]);
 
   if (!activeSlide) return null;
 
   return (
     <div
-      className="relative"
+      className="relative isolate"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -198,7 +199,7 @@ export function HeroProductSlider({
           className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
         />
 
-        {/* Top-left shop badge */}
+        {/* Top-left shop badge + top-right pause toggle */}
         <Link
           to="/shop"
           className="absolute left-3.5 top-3.5 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/65"
@@ -206,6 +207,17 @@ export function HeroProductSlider({
           <ShoppingBag aria-hidden="true" className="size-3.5 text-gold" />
           Made in our vocational units
         </Link>
+        {count > 1 && !prefersReducedMotion ? (
+          <button
+            type="button"
+            onClick={() => setUserPaused((p) => !p)}
+            aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
+            aria-pressed={userPaused}
+            className="absolute right-3.5 top-3.5 z-30 inline-flex size-8 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+          >
+            {userPaused ? <Play aria-hidden="true" className="size-3.5" /> : <Pause aria-hidden="true" className="size-3.5" />}
+          </button>
+        ) : null}
 
         {/* Bottom bar: active product title + pagination dots */}
         <div className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-3 p-4">
@@ -223,22 +235,25 @@ export function HeroProductSlider({
           </Link>
 
           {count > 1 ? (
-            <div className="flex shrink-0 items-center gap-1.5 pb-1" role="tablist" aria-label="Choose slide">
+            <div className="flex shrink-0 items-center gap-0.5 pb-0.5" role="group" aria-label="Choose slide">
               {slides.map((slide, index) => {
                 const isActive = index === safeIndex;
                 return (
                   <button
                     key={slide.handle}
                     type="button"
-                    role="tab"
-                    aria-selected={isActive}
+                    aria-pressed={isActive}
                     aria-label={`Show ${slide.title} (${index + 1} of ${count})`}
                     onClick={() => setActiveIndex(index)}
-                    className={cn(
-                      "h-2 rounded-full transition-all duration-300",
-                      isActive ? "w-6 bg-gold" : "w-2 bg-white/55 hover:bg-white/85",
-                    )}
-                  />
+                    className="flex min-h-7 min-w-5 items-center justify-center px-0.5"
+                  >
+                    <span
+                      className={cn(
+                        "block h-2 rounded-full transition-all duration-300",
+                        isActive ? "w-6 bg-gold" : "w-2 bg-white/55 hover:bg-white/85",
+                      )}
+                    />
+                  </button>
                 );
               })}
             </div>

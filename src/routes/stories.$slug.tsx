@@ -2,13 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { StoryCard } from "@/components/site/cards";
-import { stories } from "@/content/site";
+import { getStories } from "@/lib/cms";
 
 export const Route = createFileRoute("/stories/$slug")({
-  loader: ({ params }) => {
-    const story = stories.find((s) => s.slug === params.slug);
+  loader: async ({ params }) => {
+    const allStories = await getStories();
+    const story = allStories.find((s) => s.slug === params.slug);
     if (!story) throw notFound();
-    return { story };
+    return { story, others: allStories.filter((s) => s.slug !== story.slug) };
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Story unavailable" }, { name: "robots", content: "noindex" }] };
@@ -52,8 +53,7 @@ function StoryNotFound() {
 }
 
 function StoryDetail() {
-  const { story } = Route.useLoaderData();
-  const others = stories.filter((s) => s.slug !== story.slug);
+  const { story, others } = Route.useLoaderData();
 
   return (
     <>

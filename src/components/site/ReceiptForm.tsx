@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
-import { org, whatsappLink } from "@/content/site";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { track } from "@/lib/analytics";
 
 const methods = [
@@ -53,10 +53,12 @@ function validate(values: typeof empty): Errors {
 }
 
 export function ReceiptForm() {
+  const { content, whatsappUrl } = useSiteContent();
+  const corporateEmail = content.donate_details.corporateEmail || content.contact_info.emails[0] || "";
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
+  const [submitted, setSubmitted] = useState<{ donorName: string; amount: number; utr: string } | null>(null);
 
   const set = (key: keyof typeof empty) => (value: string) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -72,12 +74,15 @@ export function ReceiptForm() {
       return;
     }
     setBusy(true);
+    const donorName = values.donor_name.trim();
+    const amount = Number(values.amount);
+    const utr = values.utr.trim();
     const { error } = await supabase.from("donation_receipts").insert({
-      donor_name: values.donor_name.trim(),
+      donor_name: donorName,
       contact: values.contact.trim(),
       pan: values.pan.trim().toUpperCase(),
-      amount: Number(values.amount),
-      utr: values.utr.trim(),
+      amount,
+      utr,
       transaction_date: values.transaction_date || null,
       method: values.method,
       notes: values.notes.trim() || null,
@@ -88,12 +93,12 @@ export function ReceiptForm() {
       toast.error("We couldn't send that just now. Please use WhatsApp or email instead.");
       return;
     }
-    track("receipt_submission", { amount: Number(values.amount), method: values.method });
-    setDone(true);
+    track("receipt_submission", { amount, method: values.method });
+    setSubmitted({ donorName, amount, utr });
     setValues(empty);
   };
 
-  if (done) {
+  if (submitted) {
     return (
       <div className="rounded-xl border border-leaf/35 bg-leaf/10 p-7">
         <h3 className="flex items-center gap-2 font-display text-xl text-foreground">
@@ -102,13 +107,13 @@ export function ReceiptForm() {
         </h3>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Your submission is with the office. 80G receipts are issued by the team, so please allow a few working days.
-          If it is urgent, send the same details to {org.corporateEmail} or on WhatsApp.
+          If it is urgent, send the same details{corporateEmail ? ` to ${corporateEmail}` : ""} or on WhatsApp.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Button asChild size="sm" variant="outline">
             <a
-              href={whatsappLink(
-                `Hello, I have just submitted my donation details on the website (name: ${values.donor_name || "—"}). Please confirm the 80G receipt.`,
+              href={whatsappUrl(
+                `Hello, I have just submitted my donation details on the website (name: ${submitted.donorName}, amount: ₹${submitted.amount.toLocaleString("en-IN")}, UTR: ${submitted.utr}). Please confirm the 80G receipt.`,
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -117,7 +122,7 @@ export function ReceiptForm() {
               Follow up on WhatsApp
             </a>
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => setDone(false)}>
+          <Button size="sm" variant="ghost" onClick={() => setSubmitted(null)}>
             Submit another contribution
           </Button>
         </div>
@@ -215,7 +220,7 @@ export function ReceiptForm() {
           Submit details for my receipt
         </Button>
         <Button asChild size="lg" variant="outline">
-          <a href={whatsappLink(`Hello, I would like to submit my donation details for the 80G receipt.\n\nName: ${values.donor_name}`)} target="_blank" rel="noopener noreferrer">
+          <a href={whatsappUrl(`Hello, I would like to submit my donation details for the 80G receipt.\n\nName: ${values.donor_name}`)} target="_blank" rel="noopener noreferrer">
             <MessageCircle aria-hidden="true" />
             Send on WhatsApp instead
           </a>

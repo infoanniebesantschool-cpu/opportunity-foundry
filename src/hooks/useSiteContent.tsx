@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { facts, images, org } from "@/content/site";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { mediaUrl } from "@/lib/cms";
+import { mediaUrl, type CmsPage } from "@/lib/cms";
 
 export type HeroContent = {
   eyebrow: string;
@@ -306,6 +306,7 @@ type SiteContentContextValue = {
   mapsEmbedUrl: string;
   mapsLinkUrl: string;
   whatsappUrl: (message?: string) => string;
+  cmsPages: Record<string, CmsPage>;
 };
 
 const SiteContentContext = createContext<SiteContentContextValue | null>(null);
@@ -315,6 +316,7 @@ function buildDerivedValue(
   isLoading: boolean,
   isFromDatabase: boolean,
   refresh: () => Promise<void>,
+  cmsPages: Record<string, CmsPage> = {},
 ): SiteContentContextValue {
   const phones = content.contact_info.phones.filter(Boolean);
   const primaryPhone = phones[0] ?? org.phones[0] ?? "";
@@ -340,10 +342,17 @@ function buildDerivedValue(
     whatsappUrl: (
       msg = "Hello, I would like to know more about Dr. Annie Besant Special School.",
     ) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,
+    cmsPages,
   };
 }
 
-export function SiteContentProvider({ children }: { children: ReactNode }) {
+export function SiteContentProvider({
+  children,
+  initialCmsPages = {},
+}: {
+  children: ReactNode;
+  initialCmsPages?: Record<string, CmsPage>;
+}) {
   const queryClient = useQueryClient();
   const { data, isLoading, isFetched } = useQuery({
     queryKey: ["site-content"],
@@ -361,8 +370,9 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         async () => {
           await queryClient.invalidateQueries({ queryKey: ["site-content"] });
         },
+        initialCmsPages,
       ),
-    [data, isFetched, isLoading, queryClient],
+    [data, initialCmsPages, isFetched, isLoading, queryClient],
   );
 
   return <SiteContentContext.Provider value={value}>{children}</SiteContentContext.Provider>;
