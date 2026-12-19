@@ -2,9 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, FileQuestion } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { AdmissionChecklist } from "@/components/site/AdmissionChecklist";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { faqs, resources } from "@/content/site";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useLanguage } from "@/lib/i18n";
 
 const title = "Resources | Documents, checklists and answers for families";
 const description =
@@ -29,6 +31,7 @@ const categories = Array.from(new Set(resources.map((r) => r.category)));
 
 function Resources() {
   const { primaryPhone, primaryPhoneHref } = useSiteContent();
+  const { t } = useLanguage();
   return (
     <>
       <PageHero
@@ -82,7 +85,18 @@ function Resources() {
         </div>
       </Section>
 
-      <Section tone="sand">
+      <Section id="admission-checklist" tone="sand">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+          <SectionHeading
+            eyebrow={t.checklist.eyebrow}
+            title={t.checklist.title}
+            lead={t.checklist.lead}
+          />
+          <AdmissionChecklist />
+        </div>
+      </Section>
+
+      <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
           <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
           <Accordion type="single" collapsible>

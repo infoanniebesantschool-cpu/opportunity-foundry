@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { org } from "@/content/site";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useLanguage } from "@/lib/i18n";
 
 const title = "Donate | Help Create Opportunities, Skills and Independence";
 const description =
@@ -72,6 +73,8 @@ function BankDetail({
 
 function Donate() {
   const { content } = useSiteContent();
+  const { locale, t } = useLanguage();
+  const isHi = locale === "hi";
   const { donate_details } = content;
   const [tab, setTab] = useState<"upi" | "bank">("upi");
 
@@ -100,10 +103,10 @@ function Donate() {
   return (
     <>
       <PageHero
-        breadcrumbs={[{ label: "Donate" }]}
-        eyebrow={donate_details.heroEyebrow}
-        title={donate_details.heroTitle}
-        lead={donate_details.heroLead}
+        breadcrumbs={[{ label: t.footer.give }]}
+        eyebrow={isHi ? t.donate.heroEyebrow : donate_details.heroEyebrow}
+        title={isHi ? t.donate.heroTitle : donate_details.heroTitle}
+        lead={isHi ? t.donate.heroLead : donate_details.heroLead}
       />
 
       <Section>
@@ -113,24 +116,24 @@ function Donate() {
               <TabsList className="h-auto w-full flex-col gap-1.5 p-1.5 sm:grid sm:grid-cols-2">
                 <TabsTrigger value="upi" className="h-auto w-full whitespace-normal py-2.5 text-sm leading-snug">
                   <Smartphone aria-hidden="true" className="size-4 shrink-0" />
-                  Dynamic UPI &amp; QR (Zero Fee)
+                  {t.donate.tabUpi}
                 </TabsTrigger>
                 <TabsTrigger value="bank" className="h-auto w-full whitespace-normal py-2.5 text-sm leading-snug">
                   <Landmark aria-hidden="true" className="size-4 shrink-0" />
-                  Bank Transfer (NEFT / IMPS / CSR)
+                  {t.donate.tabBank}
                 </TabsTrigger>
               </TabsList>
 
               <TabsContent value="upi" className="mt-6 space-y-4">
                 <DynamicUpiDonationCard />
                 <p className="text-center text-xs text-muted-foreground">
-                  Already transferred via NEFT, RTGS, IMPS, or cheque?{" "}
+                  {t.donate.alreadyTransferred}{" "}
                   <button
                     type="button"
                     onClick={openBankReceiptForm}
                     className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
                   >
-                    Submit details in the Bank Transfer &amp; 80G tab
+                    {t.donate.switchBankTab}
                   </button>
                   .
                 </p>
@@ -138,15 +141,14 @@ function Donate() {
 
               <TabsContent value="bank" className="mt-6 space-y-8">
                 <div className="rounded-xl border border-border bg-card p-6 shadow-soft md:p-8">
-                  <h2 className="font-display text-2xl text-foreground">Direct Bank Transfer</h2>
+                  <h2 className="font-display text-2xl text-foreground">{t.donate.bankTitle}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Prefer net banking, NEFT, RTGS, or IMPS? Transfer directly to the society's Canara Bank account
-                    below, then share your transfer reference in the{" "}
+                    {t.donate.bankLeadBefore}
                     <a
                       href="#receipt-details"
                       className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
                     >
-                      80G receipt form below
+                      {t.donate.bankLeadLink}
                     </a>
                     .
                   </p>
@@ -186,9 +188,9 @@ function Donate() {
 
                 <div id="receipt-details" className="scroll-mt-24">
                   <SectionHeading
-                    eyebrow="Bank Transfer / Offline 80G Receipt"
-                    title="Already paid via NEFT, IMPS, or cheque?"
-                    lead="Share your transaction reference and PAN here so the office can reconcile it and issue your 80G receipt."
+                    eyebrow={t.donate.receiptEyebrow}
+                    title={t.donate.receiptTitle}
+                    lead={t.donate.receiptLead}
                   />
                   <div className="mt-6">
                     <ReceiptForm />
@@ -202,7 +204,7 @@ function Donate() {
             <div className="rounded-lg border border-border bg-card p-7">
               <h2 className="flex items-center gap-2 font-display text-lg text-foreground">
                 <ShieldCheck aria-hidden="true" className="size-5 text-leaf" />
-                Donate with confidence
+                {t.donate.confidenceTitle}
               </h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {org.credentials.map((c) => (
@@ -212,24 +214,22 @@ function Donate() {
                 ))}
               </ul>
               <Button asChild variant="outline" className="mt-5 w-full">
-                <Link to="/transparency">See transparency &amp; documents</Link>
+                <Link to="/transparency">{t.donate.seeDocs}</Link>
               </Button>
             </div>
 
             <div className="rounded-lg border border-border bg-card p-7">
               <h2 className="flex items-center gap-2 font-display text-lg text-foreground">
                 <Banknote aria-hidden="true" className="size-5 text-gold" />
-                Giving a larger amount?
+                {t.donate.largerTitle}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Program and project sponsorship is handled as a conversation, not a checkout.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.donate.largerBody}</p>
               <div className="mt-5 flex flex-col gap-2">
                 <Button asChild variant="outline">
-                  <Link to="/csr">Sponsor a program or project</Link>
+                  <Link to="/csr">{t.donate.sponsorBtn}</Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link to="/give-in-kind">Give equipment or materials</Link>
+                  <Link to="/give-in-kind">{t.donate.inKindBtn}</Link>
                 </Button>
               </div>
             </div>
@@ -239,15 +239,11 @@ function Donate() {
 
       <Section tone="sand">
         <SectionHeading
-          eyebrow="Monthly giving"
-          title="Regular support is what keeps a school running."
-          lead="A monthly contribution lets the organisation plan — teaching, care, transport and workshop materials all recur every single month."
+          eyebrow={t.donate.monthlyEyebrow}
+          title={t.donate.monthlyTitle}
+          lead={t.donate.monthlyLead}
         />
-        <p className="mt-8 max-w-3xl prose-body">
-          The organisation intends to build a recurring supporter community with impact updates, stories and the annual
-          report. The name and any details of that programme will be confirmed by the organisation before launch — we do
-          not promise benefits that cannot yet be delivered.
-        </p>
+        <p className="mt-8 max-w-3xl prose-body">{t.donate.monthlyBody}</p>
       </Section>
     </>
   );

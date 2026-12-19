@@ -1,45 +1,46 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
-
-const columns = [
-  {
-    title: "The organisation",
-    links: [
-      { to: "/about", label: "About us" },
-      { to: "/what-we-do", label: "What we do" },
-      { to: "/programs", label: "Programs" },
-      { to: "/impact", label: "Impact" },
-      { to: "/stories", label: "Stories" },
-    ],
-  },
-  {
-    title: "Support",
-    links: [
-      { to: "/donate", label: "Give" },
-      { to: "/campaigns", label: "Campaigns" },
-      { to: "/csr", label: "CSR & partnerships" },
-      { to: "/volunteer", label: "Volunteer" },
-      { to: "/give-in-kind", label: "Give in kind" },
-    ],
-  },
-  {
-    title: "Stay informed",
-    links: [
-      { to: "/blog", label: "Blog & news" },
-      { to: "/news", label: "Announcements" },
-      { to: "/events", label: "Events & activities" },
-      { to: "/gallery", label: "Gallery" },
-      { to: "/transparency", label: "Transparency" },
-      { to: "/resources", label: "Resources" },
-    ],
-  },
-] as const;
+import { useLanguage } from "@/lib/i18n";
 
 export function Footer() {
   const { content } = useSiteContent();
+  const { locale, t } = useLanguage();
   const c = content.contact_info;
   const primaryEmail = c.emails[1] ?? c.emails[0] ?? "";
+
+  const columns = [
+    {
+      title: t.footer.orgHeading,
+      links: [
+        { to: "/about", label: t.nav.about },
+        { to: "/what-we-do", label: t.nav.whatWeDo },
+        { to: "/programs", label: t.nav.programs },
+        { to: "/impact", label: t.nav.impact },
+        { to: "/stories", label: t.nav.stories },
+      ],
+    },
+    {
+      title: t.footer.supportHeading,
+      links: [
+        { to: "/donate", label: t.footer.give },
+        { to: "/campaigns", label: t.nav.campaigns },
+        { to: "/csr", label: t.nav.csr },
+        { to: "/volunteer", label: t.nav.volunteer },
+        { to: "/give-in-kind", label: locale === "hi" ? "सामग्री दान" : "Give in kind" },
+      ],
+    },
+    {
+      title: t.footer.informedHeading,
+      links: [
+        { to: "/blog", label: t.nav.blogNews },
+        { to: "/events", label: t.nav.events },
+        { to: "/gallery", label: t.nav.gallery },
+        { to: "/transparency", label: t.nav.transparency },
+        { to: "/resources", label: t.nav.resources },
+      ],
+    },
+  ] as const;
 
   return (
     <footer className="mt-24 bg-ink text-ink-foreground">
@@ -99,20 +100,20 @@ export function Footer() {
       <div className="border-t border-ink-foreground/15">
         <div className="container-page flex flex-col gap-3 py-6 text-xs text-ink-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {c.legalName}. A registered non-profit voluntary organisation.
+            © {new Date().getFullYear()} {c.legalName}. {t.footer.tagline}
           </p>
           <div className="flex flex-wrap gap-4">
             <Link to="/privacy" className="hover:text-ink-foreground">
-              Privacy & photo consent
+              {t.footer.privacy}
             </Link>
             <Link to="/transparency" className="hover:text-ink-foreground">
-              Transparency
+              {t.nav.transparency}
             </Link>
             <Link to="/contact" className="hover:text-ink-foreground">
-              Contact
+              {t.nav.contact}
             </Link>
             <Link to="/admin" className="hover:text-ink-foreground">
-              Staff editor
+              {t.footer.staffEditor}
             </Link>
           </div>
         </div>

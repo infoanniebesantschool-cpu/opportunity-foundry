@@ -22,6 +22,7 @@ import { Route as GiveInKindRouteImport } from './routes/give-in-kind'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
@@ -107,6 +108,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TransparencyRoute = TransparencyRouteImport.update({
@@ -229,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/impact': typeof ImpactRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -264,6 +271,7 @@ export interface FileRoutesByTo {
   '/impact': typeof ImpactRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -301,6 +309,7 @@ export interface FileRoutesById {
   '/impact': typeof ImpactRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transparency': typeof TransparencyRoute
   '/volunteer': typeof VolunteerRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -339,6 +348,7 @@ export interface FileRouteTypes {
     | '/impact'
     | '/privacy'
     | '/resources'
+    | '/sitemap.xml'
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
@@ -374,6 +384,7 @@ export interface FileRouteTypes {
     | '/impact'
     | '/privacy'
     | '/resources'
+    | '/sitemap.xml'
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/impact'
     | '/privacy'
     | '/resources'
+    | '/sitemap.xml'
     | '/transparency'
     | '/volunteer'
     | '/what-we-do'
@@ -447,6 +459,7 @@ export interface RootRouteChildren {
   ImpactRoute: typeof ImpactRoute
   PrivacyRoute: typeof PrivacyRoute
   ResourcesRoute: typeof ResourcesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TransparencyRoute: typeof TransparencyRoute
   VolunteerRoute: typeof VolunteerRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
@@ -558,6 +571,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/transparency': {
@@ -738,6 +758,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImpactRoute: ImpactRoute,
   PrivacyRoute: PrivacyRoute,
   ResourcesRoute: ResourcesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TransparencyRoute: TransparencyRoute,
   VolunteerRoute: VolunteerRoute,
   WhatWeDoRoute: WhatWeDoRoute,

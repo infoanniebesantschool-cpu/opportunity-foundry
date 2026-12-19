@@ -1,8 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays, CalendarPlus } from "lucide-react";
 import type { Campaign, EventItem, NewsItem, Pillar, Story } from "@/content/site";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { downloadEventIcs } from "@/lib/calendar";
 
 export function ProgramCard({ pillar }: { pillar: Pillar }) {
   return (
@@ -102,6 +105,10 @@ export function NewsCard({ item }: { item: NewsItem }) {
 }
 
 export function EventCard({ item }: { item: EventItem }) {
+  const { content } = useSiteContent();
+  const c = content.contact_info;
+  const location = `${c.shortName}, ${c.addressLine1}, ${c.addressLine2}, ${c.region} ${c.postalCode}`;
+
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft">
       <div className="aspect-[16/9] overflow-hidden bg-muted">
@@ -125,7 +132,19 @@ export function EventCard({ item }: { item: EventItem }) {
           </span>
         </div>
         <h3 className="mt-4 font-display text-lg text-foreground">{item.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+        {item.date ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="mt-5 w-fit"
+            onClick={() => downloadEventIcs(item, location)}
+          >
+            <CalendarPlus aria-hidden="true" />
+            Add to calendar
+          </Button>
+        ) : null}
       </div>
     </article>
   );

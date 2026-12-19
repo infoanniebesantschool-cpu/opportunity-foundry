@@ -56,6 +56,15 @@ const fallbackImage = (slug: string, kind: "program" | "story" | "event" | "gall
 const galleryFallback = (caption: string) =>
   staticGallery.find((g) => g.caption === caption)?.src ?? images.campus;
 
+export async function getPages(): Promise<Record<string, CmsPage>> {
+  const { data } = await supabase
+    .from("cms_pages")
+    .select("slug,title,seo_title,seo_description,hero_eyebrow,hero_title,hero_lead")
+    .eq("published", true);
+  if (!data?.length) return {};
+  return Object.fromEntries(data.map((row) => [row.slug, row as CmsPage]));
+}
+
 export async function getPage(slug: string): Promise<CmsPage | null> {
   const { data } = await supabase
     .from("cms_pages")

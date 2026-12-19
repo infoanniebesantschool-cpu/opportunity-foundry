@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InfoNote, PageHero, Section, SectionHeading } from "@/components/site/primitives";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useLanguage } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 
 const title = "Contact | Visit, call or write to Dr. Annie Besant Special School";
@@ -27,15 +28,17 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const { content, primaryPhone, primaryPhoneHref, mapsEmbedUrl, mapsLinkUrl, whatsappUrl } = useSiteContent();
+  const { locale, t } = useLanguage();
+  const isHi = locale === "hi";
   const c = content.contact_info;
 
   return (
     <>
       <PageHero
-        breadcrumbs={[{ label: "Contact" }]}
-        eyebrow={c.heroEyebrow}
-        title={c.heroTitle}
-        lead={c.heroLead}
+        breadcrumbs={[{ label: t.nav.contact }]}
+        eyebrow={isHi ? t.contactPage.heroEyebrow : c.heroEyebrow}
+        title={isHi ? t.contactPage.heroTitle : c.heroTitle}
+        lead={isHi ? t.contactPage.heroLead : c.heroLead}
       >
         <Button asChild size="lg">
           <a
@@ -45,7 +48,7 @@ function Contact() {
             onClick={() => track("whatsapp_click", { source: "contact_hero" })}
           >
             <MessageCircle aria-hidden="true" />
-            Message on WhatsApp
+            {t.contactPage.whatsappBtn}
           </a>
         </Button>
         <Button asChild variant="outline" size="lg">
@@ -63,7 +66,7 @@ function Contact() {
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft">
             <Phone aria-hidden="true" className="size-5 text-primary" />
-            <h2 className="mt-4 font-display text-lg text-foreground">Phone</h2>
+            <h2 className="mt-4 font-display text-lg text-foreground">{t.contactPage.phoneTitle}</h2>
             <ul className="mt-3 space-y-1.5 text-sm">
               {c.phones.map((p) => (
                 <li key={p}>
@@ -78,13 +81,13 @@ function Contact() {
               ))}
             </ul>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              For Niramaya insurance assistance: {c.niramayaPhone}
+              {t.contactPage.niramayaNote}: {c.niramayaPhone}
             </p>
           </div>
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft">
             <Mail aria-hidden="true" className="size-5 text-primary" />
-            <h2 className="mt-4 font-display text-lg text-foreground">Email</h2>
+            <h2 className="mt-4 font-display text-lg text-foreground">{t.contactPage.emailTitle}</h2>
             <ul className="mt-3 space-y-1.5 text-sm">
               {c.emails.map((e) => (
                 <li key={e}>
@@ -98,7 +101,7 @@ function Contact() {
 
           <div className="rounded-lg border border-border bg-card p-6 shadow-soft">
             <MapPin aria-hidden="true" className="size-5 text-primary" />
-            <h2 className="mt-4 font-display text-lg text-foreground">Campus</h2>
+            <h2 className="mt-4 font-display text-lg text-foreground">{t.contactPage.campusTitle}</h2>
             <address className="mt-3 text-sm not-italic leading-relaxed text-muted-foreground">
               {c.addressLine1}
               <br />
@@ -112,14 +115,12 @@ function Contact() {
               rel="noreferrer noopener"
               className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
             >
-              Open in Google Maps
+              {t.contactPage.openMaps}
             </a>
             {c.hours ? (
               <p className="mt-3 text-sm text-muted-foreground">{c.hours}</p>
             ) : (
-              <p className="mt-3 text-xs text-muted-foreground">
-                Office hours have not been published — please call before visiting.
-              </p>
+              <p className="mt-3 text-xs text-muted-foreground">{t.contactPage.hoursFallback}</p>
             )}
           </div>
         </div>
@@ -129,15 +130,19 @@ function Contact() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div>
             <SectionHeading
-              eyebrow="Send a message"
-              title="Tell us what you need and we will point you to the right person."
-              lead="Enrolment, donations, partnerships, volunteering or a campus visit — one form reaches the office."
+              eyebrow={t.contactPage.formEyebrow}
+              title={t.contactPage.formTitle}
+              lead={t.contactPage.formLead}
             />
             <div className="mt-8 space-y-4">
               <InfoNote>
-                For enrolment, keep the document checklist ready:{" "}
-                <Link to="/news/$slug" params={{ slug: "enrolments-2026-27" }} className="font-semibold text-primary hover:underline">
-                  see what is required
+                {t.contactPage.checklistPrefix}{" "}
+                <Link
+                  to="/resources"
+                  hash="admission-checklist"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  {t.contactPage.checklistLink}
                 </Link>
                 .
               </InfoNote>
@@ -157,8 +162,8 @@ function Contact() {
             <EnquiryForm
               enquiryType="contact"
               event="contact_submit"
-              submitLabel="Send message"
-              successTitle="Thank you — your message has been received."
+              submitLabel={t.contactPage.submitLabel}
+              successTitle={t.contactPage.successTitle}
               successBody={`Our office has logged your enquiry. For anything urgent, please call ${primaryPhone} or message us on WhatsApp.`}
               fields={[
                 { name: "name", label: "Your name", required: true, maxLength: 100 },

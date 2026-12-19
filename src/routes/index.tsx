@@ -7,6 +7,7 @@ import { LatestUpdatesSection } from "@/components/site/LatestUpdatesSection";
 import { HeroProductSlider } from "@/components/site/HeroProductSlider";
 import { approach, campaigns, org } from "@/content/site";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useLanguage } from "@/lib/i18n";
 import { getPrograms, getPublishedJournalEntries, getStories } from "@/lib/cms";
 import { track } from "@/lib/analytics";
 
@@ -70,8 +71,41 @@ const ways = [
 function Home() {
   const { latestEntries, pillars, stories } = Route.useLoaderData();
   const { content, whoWeSupportImage } = useSiteContent();
+  const { locale, t } = useLanguage();
+  const isHi = locale === "hi";
   const { hero, stats } = content;
   const featured = campaigns[0];
+
+  const localizedWays = [
+    {
+      icon: HandCoins,
+      title: t.home.ways.give.title,
+      text: t.home.ways.give.text,
+      to: "/donate" as const,
+      cta: t.home.ways.give.cta,
+    },
+    {
+      icon: HandHeart,
+      title: t.home.ways.sponsor.title,
+      text: t.home.ways.sponsor.text,
+      to: "/get-involved" as const,
+      cta: t.home.ways.sponsor.cta,
+    },
+    {
+      icon: Building2,
+      title: t.home.ways.partner.title,
+      text: t.home.ways.partner.text,
+      to: "/csr" as const,
+      cta: t.home.ways.partner.cta,
+    },
+    {
+      icon: Users,
+      title: t.home.ways.volunteer.title,
+      text: t.home.ways.volunteer.text,
+      to: "/volunteer" as const,
+      cta: t.home.ways.volunteer.cta,
+    },
+  ];
 
   return (
     <>
@@ -80,18 +114,18 @@ function Home() {
         <div className="container-page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
             <p className="eyebrow text-gold">
-              {hero.eyebrow}
+              {isHi ? t.home.heroEyebrow : hero.eyebrow}
             </p>
             <h1 className="mt-5 text-balance font-display text-4xl leading-[1.08] md:text-6xl">
-              {hero.title}
+              {isHi ? t.home.heroTitle : hero.title}
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-foreground/80">
-              {hero.lead}
+              {isHi ? t.home.heroLead : hero.lead}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="secondary">
                 <Link to="/what-we-do">
-                  Explore our work
+                  {t.home.exploreWork}
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
@@ -101,7 +135,7 @@ function Home() {
                 className="bg-gold text-gold-foreground hover:bg-gold/90"
                 onClick={() => track("donate_cta_click", { source: "hero" })}
               >
-                <Link to="/donate">Support our mission</Link>
+                <Link to="/donate">{t.home.supportMission}</Link>
               </Button>
               <Button
                 asChild
@@ -109,7 +143,7 @@ function Home() {
                 variant="ghost"
                 className="text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"
               >
-                <Link to="/contact">Talk to us</Link>
+                <Link to="/contact">{t.home.talkToUs}</Link>
               </Button>
             </div>
           </div>
@@ -122,16 +156,21 @@ function Home() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <SectionHeading
-            eyebrow={hero.whoWeAreEyebrow}
-            title={hero.whoWeAreTitle}
-            lead={hero.whoWeAreLead}
+            eyebrow={isHi ? t.home.whoWeAreEyebrow : hero.whoWeAreEyebrow}
+            title={isHi ? t.home.whoWeAreTitle : hero.whoWeAreTitle}
+            lead={isHi ? t.home.whoWeAreLead : hero.whoWeAreLead}
           />
           <div className="space-y-5 prose-body">
-            {hero.whoWeAreParagraphs.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
+            {isHi ? (
+              <>
+                <p>{t.home.whoWeAreP1}</p>
+                <p>{t.home.whoWeAreP2}</p>
+              </>
+            ) : (
+              hero.whoWeAreParagraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)
+            )}
             <Link to="/about" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
-              Read our full story
+              {t.home.readStory}
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
@@ -148,12 +187,12 @@ function Home() {
       <Section tone="sand">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="What we do"
-            title="Six areas of work, one direction."
-            lead="Education, care and skills that move a young person from learning towards independence."
+            eyebrow={t.home.whatWeDoEyebrow}
+            title={t.home.whatWeDoTitle}
+            lead={t.home.whatWeDoLead}
           />
           <Button asChild variant="outline">
-            <Link to="/programs">All programs</Link>
+            <Link to="/programs">{t.home.allPrograms}</Link>
           </Button>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -176,21 +215,21 @@ function Home() {
           />
           <div>
             <SectionHeading
-              eyebrow={hero.whoWeSupportEyebrow}
-              title={hero.whoWeSupportTitle}
-              lead={hero.whoWeSupportLead}
+              eyebrow={isHi ? t.home.whoWeSupportEyebrow : hero.whoWeSupportEyebrow}
+              title={isHi ? t.home.whoWeSupportTitle : hero.whoWeSupportTitle}
+              lead={isHi ? t.home.whoWeSupportLead : hero.whoWeSupportLead}
             />
             <ul className="mt-8 space-y-4">
-              {hero.whoWeSupportBullets.map((t, idx) => (
+              {(isHi ? t.home.whoWeSupportBullets : hero.whoWeSupportBullets).map((text, idx) => (
                 <li key={idx} className="flex gap-3 text-[0.975rem] leading-relaxed text-muted-foreground">
                   <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
-                  {t}
+                  {text}
                 </li>
               ))}
             </ul>
-            {hero.whoWeSupportQuote ? (
+            {(isHi ? t.home.whoWeSupportQuote : hero.whoWeSupportQuote) ? (
               <p className="mt-8 border-l-2 border-gold pl-5 font-display text-lg italic leading-relaxed text-foreground">
-                {hero.whoWeSupportQuote}
+                {isHi ? t.home.whoWeSupportQuote : hero.whoWeSupportQuote}
               </p>
             ) : null}
           </div>
@@ -201,9 +240,9 @@ function Home() {
       <Section tone="ink">
         <SectionHeading
           invert
-          eyebrow="Our approach"
-          title="From identification to independence."
-          lead="A sequence the organisation has followed for more than two decades — not a slogan."
+          eyebrow={t.home.approachEyebrow}
+          title={t.home.approachTitle}
+          lead={t.home.approachLead}
         />
         <ol className="mt-14 grid gap-px overflow-hidden rounded-lg bg-ink-foreground/15 md:grid-cols-2 lg:grid-cols-4">
           {approach.map((a, i) => (
@@ -220,12 +259,12 @@ function Home() {
       <Section>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="Stories"
-            title="Impact is more than a number."
-            lead="Accounts drawn from the organisation's own record of its work."
+            eyebrow={t.home.storiesEyebrow}
+            title={t.home.storiesTitle}
+            lead={t.home.storiesLead}
           />
           <Button asChild variant="outline">
-            <Link to="/stories">All stories</Link>
+            <Link to="/stories">{t.home.allStories}</Link>
           </Button>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -240,16 +279,16 @@ function Home() {
         <Section tone="sand">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
             <div>
-              <SectionHeading eyebrow="Current campaign" title={featured.title} lead={featured.summary} />
+              <SectionHeading eyebrow={t.home.currentCampaign} title={featured.title} lead={featured.summary} />
               <p className="mt-6 prose-body">{featured.why}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg">
                   <Link to="/campaign/$slug" params={{ slug: featured.slug }}>
-                    See this campaign
+                    {t.home.seeCampaign}
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link to="/campaigns">All campaigns</Link>
+                  <Link to="/campaigns">{t.home.allCampaigns}</Link>
                 </Button>
               </div>
             </div>
@@ -262,14 +301,14 @@ function Home() {
       <Section>
         <SectionHeading
           align="center"
-          eyebrow="Get involved"
-          title="There are many ways to make a difference."
-          lead="Choose the one that fits how you want to contribute."
+          eyebrow={t.home.getInvolvedEyebrow}
+          title={t.home.getInvolvedTitle}
+          lead={t.home.getInvolvedLead}
         />
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {ways.map((w) => (
+          {localizedWays.map((w) => (
             <div
-              key={w.title}
+              key={w.to}
               className="flex flex-col rounded-lg border border-border bg-card p-7 shadow-soft transition-shadow hover:shadow-lift"
             >
               <w.icon aria-hidden="true" className="size-7 text-gold" />
@@ -287,9 +326,9 @@ function Home() {
       <Section tone="sand">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <SectionHeading
-            eyebrow="Transparency"
-            title="Give with confidence."
-            lead="We publish what we can verify, and say plainly when something has not been published yet."
+            eyebrow={t.home.transparencyEyebrow}
+            title={t.home.transparencyTitle}
+            lead={t.home.transparencyLead}
           />
           <div className="space-y-5">
             {org.credentials.map((c) => (
@@ -304,7 +343,7 @@ function Home() {
               </div>
             ))}
             <Button asChild variant="outline">
-              <Link to="/transparency">See transparency & documents</Link>
+              <Link to="/transparency">{t.home.seeTransparency}</Link>
             </Button>
           </div>
         </div>
@@ -318,10 +357,10 @@ function Home() {
         <div className="container-page max-w-3xl text-center">
           <HeartHandshake aria-hidden="true" className="mx-auto size-9 text-gold" />
           <h2 className="mt-6 text-balance font-display text-3xl leading-tight md:text-[2.6rem]">
-            {hero.closingCtaTitle}
+            {isHi ? t.home.closingCtaTitle : hero.closingCtaTitle}
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-pretty leading-relaxed text-ink-foreground/75">
-            {hero.closingCtaDescription}
+            {isHi ? t.home.closingCtaDesc : hero.closingCtaDescription}
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Button
@@ -330,10 +369,10 @@ function Home() {
               className="bg-gold text-gold-foreground hover:bg-gold/90"
               onClick={() => track("donate_cta_click", { source: "home_footer_cta" })}
             >
-              <Link to="/donate">Support our work</Link>
+              <Link to="/donate">{t.supportOurWork}</Link>
             </Button>
             <Button asChild size="lg" variant="secondary">
-              <Link to="/get-involved">Other ways to help</Link>
+              <Link to="/get-involved">{t.home.otherWays}</Link>
             </Button>
           </div>
         </div>

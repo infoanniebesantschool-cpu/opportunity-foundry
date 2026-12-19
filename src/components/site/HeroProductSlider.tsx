@@ -124,7 +124,7 @@ export function HeroProductSlider({
 
   return (
     <div
-      className="relative"
+      className="relative isolate"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
