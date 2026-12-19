@@ -178,7 +178,11 @@ function Home() {
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.items.map((f, idx) => (
-            <StatCard key={`${f.label}-${idx}`} value={f.value} label={f.label} />
+            <StatCard
+              key={`${f.label}-${idx}`}
+              value={f.value}
+              label={t.home.statLabels[f.label] ?? f.label}
+            />
           ))}
         </div>
       </Section>
@@ -245,7 +249,7 @@ function Home() {
           lead={t.home.approachLead}
         />
         <ol className="mt-14 grid gap-px overflow-hidden rounded-lg bg-ink-foreground/15 md:grid-cols-2 lg:grid-cols-4">
-          {approach.map((a, i) => (
+          {(isHi && t.home.approachSteps.length > 0 ? t.home.approachSteps : approach).map((a, i) => (
             <li key={a.step} className="bg-ink p-7">
               <span className="font-display text-sm font-semibold text-gold">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-display text-xl text-ink-foreground">{a.step}</h3>
@@ -279,8 +283,14 @@ function Home() {
         <Section tone="sand">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
             <div>
-              <SectionHeading eyebrow={t.home.currentCampaign} title={featured.title} lead={featured.summary} />
-              <p className="mt-6 prose-body">{featured.why}</p>
+              <SectionHeading
+                eyebrow={t.home.currentCampaign}
+                title={t.home.campaignText[featured.slug]?.title ?? featured.title}
+                lead={t.home.campaignText[featured.slug]?.summary ?? featured.summary}
+              />
+              <p className="mt-6 prose-body">
+                {t.home.campaignText[featured.slug]?.why ?? featured.why}
+              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg">
                   <Link to="/campaign/$slug" params={{ slug: featured.slug }}>
@@ -331,7 +341,7 @@ function Home() {
             lead={t.home.transparencyLead}
           />
           <div className="space-y-5">
-            {org.credentials.map((c) => (
+            {(isHi && t.home.credentialsText.length > 0 ? t.home.credentialsText : org.credentials).map((c) => (
               <div key={c.label} className="rounded-lg border border-border bg-card p-6">
                 <div className="flex items-start gap-3">
                   <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-leaf" />

@@ -4,8 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/site/primitives";
 import { formatBlogDate, type JournalEntry } from "@/lib/blog-types";
+import { useLanguage } from "@/lib/i18n";
 
 export function JournalEntryCard({ entry }: { entry: JournalEntry }) {
+  const { t } = useLanguage();
   const isBlog = entry.type === "blog";
 
   return (
@@ -30,7 +32,7 @@ export function JournalEntryCard({ entry }: { entry: JournalEntry }) {
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={isBlog ? "default" : "secondary"} className="text-[0.68rem]">
-            {isBlog ? "Article" : "News Snippet"}
+            {isBlog ? t.updates.article : t.updates.newsSnippet}
           </Badge>
           {entry.category ? (
             <span className="text-xs font-semibold uppercase tracking-[0.08em] text-primary">
@@ -62,7 +64,7 @@ export function JournalEntryCard({ entry }: { entry: JournalEntry }) {
         ) : null}
 
         <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-primary">
-          {isBlog ? "Read article" : "Read update"}
+          {isBlog ? t.updates.readArticle : t.updates.readUpdate}
           <ArrowRight
             aria-hidden="true"
             className="size-4 transition-transform group-hover:translate-x-0.5"
@@ -84,19 +86,20 @@ export function LatestUpdatesSection({
   entries: JournalEntry[];
   tone?: "default" | "sand" | "ink" | "card";
 }) {
+  const { t } = useLanguage();
   if (entries.length === 0) return null;
 
   return (
     <Section tone={tone}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
-          eyebrow="Blog & News"
-          title="Latest news & updates"
-          lead="Stories from our classrooms, project milestones and official school announcements."
+          eyebrow={t.updates.eyebrow}
+          title={t.updates.title}
+          lead={t.updates.lead}
         />
         <Button asChild variant="outline">
           <Link to="/blog">
-            All articles &amp; news
+            {t.updates.allBtn}
             <ArrowRight aria-hidden="true" />
           </Link>
         </Button>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, ShoppingBag } from "lucide-react";
 import { images } from "@/content/site";
+import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export type HeroShopSlide = {
@@ -91,9 +92,11 @@ export function HeroProductSlider({
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
+  const { t } = useLanguage();
   const count = slides.length;
   const safeIndex = count > 0 ? activeIndex % count : 0;
   const activeSlide = slides[safeIndex];
+  const localizedActive = activeSlide ? t.slider.slides[activeSlide.handle] : undefined;
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -205,13 +208,13 @@ export function HeroProductSlider({
           className="absolute left-3.5 top-3.5 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/65"
         >
           <ShoppingBag aria-hidden="true" className="size-3.5 text-gold" />
-          Made in our vocational units
+          {t.slider.badge}
         </Link>
         {count > 1 && !prefersReducedMotion ? (
           <button
             type="button"
             onClick={() => setUserPaused((p) => !p)}
-            aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
+            aria-label={userPaused ? t.slider.play : t.slider.pause}
             aria-pressed={userPaused}
             className="absolute right-3.5 top-3.5 z-30 inline-flex size-8 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
           >
@@ -227,10 +230,10 @@ export function HeroProductSlider({
             className="min-w-0 text-white hover:underline"
           >
             <p className="text-[11px] font-semibold uppercase tracking-wider text-gold">
-              {activeSlide.category}
+              {localizedActive?.category ?? activeSlide.category}
             </p>
             <p className="truncate font-display text-base leading-snug sm:text-lg">
-              {activeSlide.title}
+              {localizedActive?.title ?? activeSlide.title}
             </p>
           </Link>
 
@@ -266,7 +269,7 @@ export function HeroProductSlider({
             <button
               type="button"
               onClick={goToPrev}
-              aria-label="Previous handmade item"
+              aria-label={t.slider.prev}
               className="absolute left-3 top-1/2 z-30 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white opacity-90 backdrop-blur-sm transition-all hover:bg-black/70 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
             >
               <ChevronLeft aria-hidden="true" className="size-4" />
@@ -274,7 +277,7 @@ export function HeroProductSlider({
             <button
               type="button"
               onClick={goToNext}
-              aria-label="Next handmade item"
+              aria-label={t.slider.next}
               className="absolute right-3 top-1/2 z-30 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white opacity-90 backdrop-blur-sm transition-all hover:bg-black/70 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
             >
               <ChevronRight aria-hidden="true" className="size-4" />
@@ -285,12 +288,12 @@ export function HeroProductSlider({
 
       {/* Caption strip below hero frame */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-ink-foreground/15 bg-ink-foreground/5 px-4 py-3 text-sm text-ink-foreground/80">
-        <p className="min-w-0 flex-1">{activeSlide.caption || fallbackCaption}</p>
+        <p className="min-w-0 flex-1">{localizedActive?.caption ?? activeSlide.caption ?? fallbackCaption}</p>
         <Link
           to="/shop"
           className="inline-flex shrink-0 items-center gap-1 font-semibold text-gold hover:underline"
         >
-          Visit the shop
+          {t.slider.visitShop}
           <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       </div>

@@ -6,8 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { downloadEventIcs } from "@/lib/calendar";
+import { useLanguage } from "@/lib/i18n";
 
 export function ProgramCard({ pillar }: { pillar: Pillar }) {
+  const { t } = useLanguage();
+  const localized = t.home.pillarText[pillar.slug];
+  const displayTitle = localized?.title ?? pillar.title;
+  const displayShort = localized?.short ?? pillar.short;
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-shadow hover:shadow-lift">
       <div className="aspect-[4/3] overflow-hidden bg-muted">
@@ -21,16 +27,16 @@ export function ProgramCard({ pillar }: { pillar: Pillar }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl text-foreground">{pillar.title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{pillar.short}</p>
+        <h3 className="font-display text-xl text-foreground">{displayTitle}</h3>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{displayShort}</p>
         <Link
           to="/programs/$slug"
           params={{ slug: pillar.slug }}
           className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
-          Learn more
+          {t.cards.learnMore}
           <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
-          <span className="sr-only">about {pillar.title}</span>
+          <span className="sr-only">about {displayTitle}</span>
         </Link>
       </div>
     </article>
@@ -38,6 +44,11 @@ export function ProgramCard({ pillar }: { pillar: Pillar }) {
 }
 
 export function StoryCard({ story }: { story: Story }) {
+  const { t } = useLanguage();
+  const localized = t.home.storyText[story.slug];
+  const displayTitle = localized?.title ?? story.title;
+  const displaySummary = localized?.summary ?? story.summary;
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-shadow hover:shadow-lift">
       <div className="aspect-[16/10] overflow-hidden bg-muted">
@@ -51,16 +62,16 @@ export function StoryCard({ story }: { story: Story }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl text-foreground">{story.title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{story.summary}</p>
+        <h3 className="font-display text-xl text-foreground">{displayTitle}</h3>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{displaySummary}</p>
         <Link
           to="/stories/$slug"
           params={{ slug: story.slug }}
           className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
-          Read the story
+          {t.cards.readStory}
           <ArrowRight aria-hidden="true" className="size-4" />
-          <span className="sr-only">: {story.title}</span>
+          <span className="sr-only">: {displayTitle}</span>
         </Link>
       </div>
     </article>
@@ -151,6 +162,10 @@ export function EventCard({ item }: { item: EventItem }) {
 }
 
 export function CampaignCard({ campaign }: { campaign: Campaign }) {
+  const { t } = useLanguage();
+  const localized = t.home.campaignText[campaign.slug];
+  const displayTitle = localized?.title ?? campaign.title;
+  const displaySummary = localized?.summary ?? campaign.summary;
   const pct =
     campaign.goal && campaign.raised != null ? Math.min(100, Math.round((campaign.raised / campaign.goal) * 100)) : null;
 
@@ -168,10 +183,10 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
       </div>
       <div className="flex flex-1 flex-col p-6">
         <Badge variant={campaign.status === "active" ? "default" : "secondary"} className="w-fit capitalize">
-          {campaign.status}
+          {campaign.status === "active" ? t.cards.statusActive : campaign.status}
         </Badge>
-        <h3 className="mt-4 font-display text-xl text-foreground">{campaign.title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{campaign.summary}</p>
+        <h3 className="mt-4 font-display text-xl text-foreground">{displayTitle}</h3>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{displaySummary}</p>
 
         <div className="mt-5">
           {pct != null ? (
@@ -183,9 +198,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
               </p>
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              A funding target has not been published for this campaign yet.
-            </p>
+            <p className="text-sm text-muted-foreground">{t.cards.noTargetNote}</p>
           )}
         </div>
 
@@ -194,9 +207,9 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
           params={{ slug: campaign.slug }}
           className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
-          See this campaign
+          {t.cards.seeCampaign}
           <ArrowRight aria-hidden="true" className="size-4" />
-          <span className="sr-only">: {campaign.title}</span>
+          <span className="sr-only">: {displayTitle}</span>
         </Link>
       </div>
     </article>
