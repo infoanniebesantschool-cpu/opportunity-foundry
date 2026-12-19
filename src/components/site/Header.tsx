@@ -18,14 +18,15 @@ import logoUrl from "@/assets/annie-besant-logo.jpg";
 
 function Wordmark() {
   const { content } = useSiteContent();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const c = content.contact_info;
+  const displayName = locale === "hi" ? t.orgShortName : c.shortName;
 
   return (
-    <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${c.shortName} — home`}>
+    <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${displayName} — home`}>
       <img
         src={logoUrl}
-        alt={`${c.shortName} logo`}
+        alt={`${displayName} logo`}
         width={64}
         height={64}
         className="size-11 shrink-0 rounded-sm object-contain sm:size-12"
@@ -33,7 +34,7 @@ function Wordmark() {
 
       <span className="min-w-0 leading-tight">
         <span className="block truncate font-display text-base font-semibold text-foreground sm:text-lg">
-          {c.shortName}
+          {displayName}
         </span>
         <span className="mt-0.5 block truncate text-[0.68rem] font-medium text-muted-foreground sm:text-xs">
           ({t.descriptor})
@@ -46,7 +47,7 @@ function Wordmark() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const { content, primaryPhone, primaryPhoneHref } = useSiteContent();
-  const { t, toggleLocale } = useLanguage();
+  const { t, locale, toggleLocale } = useLanguage();
   const c = content.contact_info;
   const headerEmails = c.headerEmails.length > 0 ? c.headerEmails : c.emails.slice(0, 2);
 
@@ -107,7 +108,7 @@ export function Header() {
               </span>
             </span>
             <span className="hidden text-ink-foreground/60 xl:inline">
-              · {t.registeredWith} {org.registeredWith}
+              · {t.registeredWith} {locale === "hi" ? t.registeredWithOrg : org.registeredWith}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">

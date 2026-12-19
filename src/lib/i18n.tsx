@@ -5,7 +5,8 @@ export type Locale = "en" | "hi";
 const STORAGE_KEY = "abs_locale";
 
 type Dictionary = {
-  // Header & navigation
+  orgShortName: string;
+  registeredWithOrg: string;
   skipToContent: string;
   openMenu: string;
   menuTitle: string;
@@ -36,7 +37,6 @@ type Dictionary = {
     transparency: string;
     contact: string;
   };
-  // Footer
   footer: {
     orgHeading: string;
     supportHeading: string;
@@ -46,13 +46,37 @@ type Dictionary = {
     staffEditor: string;
     tagline: string;
   };
-  // Mobile CTA bar
   mobileBar: {
     give: string;
     whatsapp: string;
     call: string;
   };
-  // Help navigator widget
+  cards: {
+    learnMore: string;
+    readStory: string;
+    seeCampaign: string;
+    statusActive: string;
+    noTargetNote: string;
+  };
+  updates: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    allBtn: string;
+    article: string;
+    newsSnippet: string;
+    readArticle: string;
+    readUpdate: string;
+  };
+  slider: {
+    badge: string;
+    visitShop: string;
+    pause: string;
+    play: string;
+    prev: string;
+    next: string;
+    slides: Record<string, { title: string; category: string; caption: string }>;
+  };
   help: {
     launcherOpen: string;
     launcherClose: string;
@@ -73,7 +97,6 @@ type Dictionary = {
       contact: { label: string; hint: string; body: string; cta1: string };
     };
   };
-  // Homepage
   home: {
     heroEyebrow: string;
     heroTitle: string;
@@ -87,10 +110,12 @@ type Dictionary = {
     whoWeAreP1: string;
     whoWeAreP2: string;
     readStory: string;
+    statLabels: Record<string, string>;
     whatWeDoEyebrow: string;
     whatWeDoTitle: string;
     whatWeDoLead: string;
     allPrograms: string;
+    pillarText: Record<string, { title: string; short: string }>;
     whoWeSupportEyebrow: string;
     whoWeSupportTitle: string;
     whoWeSupportLead: string;
@@ -99,13 +124,16 @@ type Dictionary = {
     approachEyebrow: string;
     approachTitle: string;
     approachLead: string;
+    approachSteps: Array<{ step: string; text: string }>;
     storiesEyebrow: string;
     storiesTitle: string;
     storiesLead: string;
     allStories: string;
+    storyText: Record<string, { title: string; summary: string }>;
     currentCampaign: string;
     seeCampaign: string;
     allCampaigns: string;
+    campaignText: Record<string, { title: string; summary: string; why: string }>;
     getInvolvedEyebrow: string;
     getInvolvedTitle: string;
     getInvolvedLead: string;
@@ -119,11 +147,11 @@ type Dictionary = {
     transparencyTitle: string;
     transparencyLead: string;
     seeTransparency: string;
+    credentialsText: Array<{ label: string; detail: string }>;
     closingCtaTitle: string;
     closingCtaDesc: string;
     otherWays: string;
   };
-  // Donate page
   donate: {
     heroEyebrow: string;
     heroTitle: string;
@@ -149,7 +177,6 @@ type Dictionary = {
     monthlyLead: string;
     monthlyBody: string;
   };
-  // Contact page
   contactPage: {
     heroEyebrow: string;
     heroTitle: string;
@@ -169,7 +196,6 @@ type Dictionary = {
     submitLabel: string;
     successTitle: string;
   };
-  // Admission checklist
   checklist: {
     eyebrow: string;
     title: string;
@@ -186,6 +212,8 @@ type Dictionary = {
 };
 
 const en: Dictionary = {
+  orgShortName: "Dr. Annie Besant Special School",
+  registeredWithOrg: "Department of Social Justice, Government of Madhya Pradesh",
   skipToContent: "Skip to content",
   openMenu: "Open menu",
   menuTitle: "Menu",
@@ -229,6 +257,32 @@ const en: Dictionary = {
     give: "Give",
     whatsapp: "WhatsApp",
     call: "Call",
+  },
+  cards: {
+    learnMore: "Learn more",
+    readStory: "Read the story",
+    seeCampaign: "See this campaign",
+    statusActive: "active",
+    noTargetNote: "A funding target has not been published for this campaign yet.",
+  },
+  updates: {
+    eyebrow: "Blog & News",
+    title: "Latest news & updates",
+    lead: "Stories from our classrooms, project milestones and official school announcements.",
+    allBtn: "All articles & news",
+    article: "Article",
+    newsSnippet: "News Snippet",
+    readArticle: "Read article",
+    readUpdate: "Read update",
+  },
+  slider: {
+    badge: "Made in our vocational units",
+    visitShop: "Visit the shop",
+    pause: "Pause slideshow",
+    play: "Play slideshow",
+    prev: "Previous handmade item",
+    next: "Next handmade item",
+    slides: {},
   },
   help: {
     launcherOpen: "Need help?",
@@ -295,10 +349,12 @@ const en: Dictionary = {
     whoWeAreP1: "",
     whoWeAreP2: "",
     readStory: "Read our full story",
+    statLabels: {},
     whatWeDoEyebrow: "What we do",
     whatWeDoTitle: "Six areas of work, one direction.",
     whatWeDoLead: "Education, care and skills that move a young person from learning towards independence.",
     allPrograms: "All programs",
+    pillarText: {},
     whoWeSupportEyebrow: "Who we support",
     whoWeSupportTitle: "Supporting every individual's potential.",
     whoWeSupportLead: "",
@@ -307,13 +363,16 @@ const en: Dictionary = {
     approachEyebrow: "Our approach",
     approachTitle: "From identification to independence.",
     approachLead: "A sequence the organisation has followed for more than two decades — not a slogan.",
+    approachSteps: [],
     storiesEyebrow: "Stories",
     storiesTitle: "Impact is more than a number.",
     storiesLead: "Accounts drawn from the organisation's own record of its work.",
     allStories: "All stories",
+    storyText: {},
     currentCampaign: "Current campaign",
     seeCampaign: "See this campaign",
     allCampaigns: "All campaigns",
+    campaignText: {},
     getInvolvedEyebrow: "Get involved",
     getInvolvedTitle: "There are many ways to make a difference.",
     getInvolvedLead: "Choose the one that fits how you want to contribute.",
@@ -344,6 +403,7 @@ const en: Dictionary = {
     transparencyLead:
       "We publish what we can verify, and say plainly when something has not been published yet.",
     seeTransparency: "See transparency & documents",
+    credentialsText: [],
     closingCtaTitle: "There is ability here. Support helps create the conditions in which it grows.",
     closingCtaDesc: "",
     otherWays: "Other ways to help",
@@ -440,6 +500,8 @@ const en: Dictionary = {
 };
 
 const hi: Dictionary = {
+  orgShortName: "डॉ. एनी बेसेंट विशेष विद्यालय",
+  registeredWithOrg: "सामाजिक न्याय विभाग, मध्य प्रदेश शासन",
   skipToContent: "मुख्य सामग्री पर जाएँ",
   openMenu: "मेनू खोलें",
   menuTitle: "मेनू",
@@ -483,6 +545,63 @@ const hi: Dictionary = {
     give: "दान दें",
     whatsapp: "WhatsApp",
     call: "कॉल",
+  },
+  cards: {
+    learnMore: "अधिक जानें",
+    readStory: "कहानी पढ़ें",
+    seeCampaign: "यह अभियान देखें",
+    statusActive: "सक्रिय",
+    noTargetNote: "इस अभियान के लिए धनराशि लक्ष्य अभी प्रकाशित नहीं किया गया है।",
+  },
+  updates: {
+    eyebrow: "ब्लॉग व समाचार",
+    title: "ताज़ा समाचार एवं अपडेट",
+    lead: "हमारी कक्षाओं की कहानियाँ, परियोजना उपलब्धियाँ और विद्यालय की आधिकारिक सूचनाएँ।",
+    allBtn: "सभी लेख व समाचार",
+    article: "लेख",
+    newsSnippet: "समाचार झलक",
+    readArticle: "लेख पढ़ें",
+    readUpdate: "अपडेट पढ़ें",
+  },
+  slider: {
+    badge: "हमारी व्यावसायिक इकाइयों में निर्मित",
+    visitShop: "शॉप देखें",
+    pause: "स्लाइडशो रोकें",
+    play: "स्लाइडशो चलाएँ",
+    prev: "पिछला हस्तनिर्मित उत्पाद",
+    next: "अगला हस्तनिर्मित उत्पाद",
+    slides: {
+      "decorative-tree-candles": {
+        title: "सजावटी ट्री मोमबत्तियाँ",
+        category: "उत्सव एवं मोमबत्तियाँ",
+        caption: "हमारी उत्सव व्यावसायिक इकाई में हाथ से बनाई गई सजावटी मोमबत्तियाँ।",
+      },
+      "woven-flap-pouches": {
+        title: "बुने हुए फ़्लैप पाउच",
+        category: "हथकरघा",
+        caption: "गहरे बॉर्डर और फूलदार बटन के साथ केसरिया व रस्ट रंग के हथकरघा पाउच।",
+      },
+      "printed-handbags-with-statement-handles": {
+        title: "लकड़ी के हैंडल वाले प्रिंटेड हैंडबैग",
+        category: "व्यावसायिक शिल्प",
+        caption: "लोक कढ़ाई और मुड़े हुए लकड़ी के हैंडल वाले गहरे नीले प्रिंटेड बैग।",
+      },
+      "round-fabric-mats-bold-colours": {
+        title: "गोल कपड़े के मैट — चटक रंग",
+        category: "हथकरघा",
+        caption: "लाल, टेराकोटा और नीले प्रिंट में रज़ाईदार गोल टेबल मैट।",
+      },
+      "woven-panel-tote-bags": {
+        title: "बुने हुए पैनल टोट बैग",
+        category: "हथकरघा",
+        caption: "हथकरघा पैनल और ज्यामितीय ट्रिम से बने दैनिक उपयोग के टोट बैग।",
+      },
+      "neutral-fabric-pouches-mini-bags": {
+        title: "कपड़े के पाउच एवं मिनी बैग",
+        category: "व्यावसायिक शिल्प",
+        caption: "क्रीम क्विल्टेड ज़िप पाउच और कढ़ाईदार रोज़मर्रा के मिनी बैग।",
+      },
+    },
   },
   help: {
     launcherOpen: "सहायता चाहिए?",
@@ -552,10 +671,48 @@ const hi: Dictionary = {
     whoWeAreP2:
       "वर्ष 2001 से टीम हर साल ग्रामीण क्षेत्रों में घर-घर सर्वेक्षण करती है, ताकि उन परिवारों तक शिक्षा पहुँच सके जिन्हें इसकी जानकारी नहीं थी।",
     readStory: "हमारी पूरी कहानी पढ़ें",
+    statLabels: {
+      "Special school established": "विशेष विद्यालय की स्थापना",
+      "Sanctioned learner intake (50 day + 25 residential)": "स्वीकृत विद्यार्थी क्षमता (50 दिवस + 25 आवासीय)",
+      "Residential places at Samarth Vihar": "समर्थ विहार में आवासीय स्थान",
+      "Village surveys running every year since": "हर वर्ष ग्रामीण सर्वेक्षण प्रारंभ",
+    },
     whatWeDoEyebrow: "हमारा कार्य",
     whatWeDoTitle: "छह कार्य क्षेत्र, एक दिशा।",
     whatWeDoLead: "ऐसी शिक्षा, देखभाल और कौशल जो सीखने से स्वावलंबन तक की राह बनाते हैं।",
     allPrograms: "सभी कार्यक्रम",
+    pillarText: {
+      "special-education": {
+        title: "विशेष शिक्षा",
+        short:
+          "प्रशिक्षित विशेष शिक्षकों द्वारा बौद्धिक दिव्यांग बच्चों के लिए व्यक्तिगत एवं आवश्यकता-आधारित शिक्षण।",
+      },
+      "residential-care": {
+        title: "आवासीय सुविधा — समर्थ (विकल्प) विहार",
+        short:
+          "24 घंटे देखभाल के साथ आवासीय व डे-बोर्डिंग सुविधा — जिले में अपनी तरह की एकमात्र संस्था।",
+      },
+      "rehabilitation-and-awareness": {
+        title: "पुनर्वास, स्वास्थ्य एवं जागरूकता",
+        short:
+          "ग्रामीण क्षेत्रों में घर-घर सर्वेक्षण, जागरूकता शिविर तथा नियमित स्वास्थ्य व मनोचिकित्सकीय परीक्षण।",
+      },
+      "vocational-training": {
+        title: "व्यावसायिक एवं कार्य कौशल",
+        short:
+          "पुराने कपड़ों से हथकरघा, अगरबत्ती, होली रंग, मोमबत्तियाँ, पेपर बैग और उत्सव सामग्री जैसे विपणन योग्य उत्पाद।",
+      },
+      "sangeet-academy": {
+        title: "डॉ. एनी बेसेंट संगीत अकादमी",
+        short:
+          "शास्त्रीय गायन, तबला, गिटार और हारमोनियम का प्रशिक्षण — दिव्यांग व सामान्य दोनों विद्यार्थियों के लिए।",
+      },
+      "teacher-training": {
+        title: "शिक्षक विकास एवं प्रशिक्षण",
+        short:
+          "भोज (मुक्त) विश्वविद्यालय से संबद्ध विशेष शिक्षा फाउंडेशन कोर्स (2005 से संचालित)।",
+      },
+    },
     whoWeSupportEyebrow: "हम किनका सहयोग करते हैं",
     whoWeSupportTitle: "प्रत्येक व्यक्ति की क्षमता का सम्मान और विकास।",
     whoWeSupportLead:
@@ -571,13 +728,68 @@ const hi: Dictionary = {
     approachEyebrow: "हमारा दृष्टिकोण",
     approachTitle: "पहचान से स्वावलंबन तक।",
     approachLead: "दो दशकों से अधिक समय से अपनाई जा रही एक ठोस और व्यावहारिक प्रक्रिया।",
+    approachSteps: [
+      {
+        step: "पहचान",
+        text: "भीतरी गाँवों में घर-घर सर्वेक्षण द्वारा उन बच्चों की पहचान जो किसी भी सहायता से वंचित हैं।",
+      },
+      {
+        step: "समझ",
+        text: "सबसे पहले स्वास्थ्य एवं मनोचिकित्सकीय परीक्षण और परिवार से संवाद किया जाता है।",
+      },
+      {
+        step: "शिक्षण",
+        text: "विशेष शिक्षक संवाद, व्यावहारिक शिक्षा और दैनिक स्व-देखभाल पर काम करते हैं।",
+      },
+      {
+        step: "अभ्यास",
+        text: "कक्षा, कार्यशाला और आवास में कौशलों का प्रतिदिन अभ्यास कराया जाता है।",
+      },
+      {
+        step: "कौशल विकास",
+        text: "हथकरघा, अगरबत्ती निर्माण, हस्तशिल्प और संगीत में व्यावसायिक प्रशिक्षण।",
+      },
+      {
+        step: "आत्मविश्वास",
+        text: "मंच प्रदर्शन, प्रदर्शनियाँ और स्टॉल विद्यार्थियों को समाज से जोड़ते हैं।",
+      },
+      {
+        step: "स्वावलंबन",
+        text: "आजीविका देने वाला कार्य, स्थायी दिनचर्या और समुदाय में सम्मानजनक स्थान।",
+      },
+    ],
     storiesEyebrow: "कहानियाँ",
     storiesTitle: "प्रभाव केवल एक संख्या नहीं है।",
     storiesLead: "संस्था के अपने कार्य-अनुभवों से जुड़ी वास्तविक गाथाएँ।",
     allStories: "सभी कहानियाँ",
+    storyText: {
+      "first-four-enrolments": {
+        title: "वे चार परिवार जिन्होंने संभव की नई राह खोली",
+        summary:
+          "वर्ष 2002 में विद्यालय चार विद्यार्थियों के साथ शुरू हुआ। उनके अभिभावकों ने दिव्यांगता के बावजूद शिक्षा की राह चुनी।",
+      },
+      "handloom-from-waste-cloth": {
+        title: "एक हथकरघा, पुरानी साड़ियाँ और पहली कमाई",
+        summary:
+          "2015 में शुरू हथकरघा परियोजना पुराने कपड़ों को चादर, मैट और टेबल कवर में बदलकर प्रशिक्षण को आय से जोड़ती है।",
+      },
+      "flowers-from-the-narmada": {
+        title: "मंदिर के फूल जो नदी में नहीं पहुँचते",
+        summary:
+          "ट्रैश फ़ॉर कैश सोसायटी के सहयोग से मंदिर के फूलों को अगरबत्ती व होली रंगों में बदला जाता है — रोज़गार भी और स्वच्छ नर्मदा भी।",
+      },
+    },
     currentCampaign: "वर्तमान अभियान",
     seeCampaign: "यह अभियान देखें",
     allCampaigns: "सभी अभियान",
+    campaignText: {
+      "vocational-workshop-materials": {
+        title: "व्यावसायिक कार्यशाला को निरंतर चलाएँ",
+        summary:
+          "हथकरघा, अगरबत्ती और शिल्प परियोजनाओं के लिए कच्चा माल, उपकरण और रखरखाव — वह कार्य जो प्रशिक्षण को कमाई में बदलता है।",
+        why: "यह कार्यक्रम का वह हिस्सा है जहाँ कौशल आय में बदलता है। कार्यशाला रुकने से विद्यार्थियों की दिनचर्या और कमाई दोनों प्रभावित होते हैं।",
+      },
+    },
     getInvolvedEyebrow: "हमारे साथ जुड़ें",
     getInvolvedTitle: "योगदान देने के कई माध्यम हैं।",
     getInvolvedLead: "वह तरीका चुनें जो आपके लिए सबसे उपयुक्त हो।",
@@ -608,6 +820,16 @@ const hi: Dictionary = {
     transparencyLead:
       "हम वही प्रकाशित करते हैं जिसे प्रमाणित किया जा सकता है, और जो विवरण अभी उपलब्ध नहीं है उसे स्पष्ट रूप से बताते हैं।",
     seeTransparency: "पारदर्शिता एवं दस्तावेज़ देखें",
+    credentialsText: [
+      {
+        label: "80G पंजीयन",
+        detail: "संस्था के अनुसार, दान पर आयकर अधिनियम की धारा 80G के अंतर्गत 50% कर छूट उपलब्ध है।",
+      },
+      {
+        label: "राज्य पंजीयन",
+        detail: "वर्ष 2003 में मध्य प्रदेश शासन के सामाजिक न्याय विभाग में पंजीकृत।",
+      },
+    ],
     closingCtaTitle: "यहाँ क्षमता मौजूद है। आपका सहयोग उसे बढ़ने का अवसर देता है।",
     closingCtaDesc:
       "शिक्षा, आवासीय देखभाल, परिवहन या व्यावसायिक प्रशिक्षण — आपका प्रत्येक योगदान सीधे विद्यार्थियों के भविष्य में निवेश है।",
